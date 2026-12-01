@@ -310,7 +310,7 @@ To use a value that comes from another tool, read it in your app with the SDK of
 [Custom events](custom-events) (SDK 6.2.0 and later) tell Purchasely that the user did something in the app. For example: `ARTICLE_READ` or `WORKOUT_COMPLETED`.
 
 - Declare the event and its properties in the Console. Purchasely drops an event that you did not declare.
-- Send the event with `Purchasely.emit`, or with the **Emit Event** action of a Screen button.
+- Send the event with `Purchasely.emit`, or with the **Emit event** action of a Screen button.
 - Use the event to trigger a [campaign](campaigns), with filters on its properties, and as the main KPI of an [experiment](measuring-experiment-impact).
 
 ## Custom Audiences API

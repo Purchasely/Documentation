@@ -39,7 +39,7 @@ A Custom Event is a business event of your app, for example `ARTICLE_READ`, `ART
 * **Change a rule without an app release**: once your app sends its events, you pick the trigger, the Audience and the capping in the Console.
 * **Target more precisely**: filter a trigger on the properties of the event, like `category = sport`, and build Audiences on how many times and how recently a user triggered an event.
 * **Measure the event** as the Success KPI of a campaign or of an A/B test.
-* **Send the event from a Screen** with the **Emit Event** action, without app code.
+* **Send the event from a Screen** with the **Emit event** action, without app code.
 
 This page uses one example from start to end: a news app sends `ARTICLE_READ` when the user reads an article, and `ARTICLE_SHARED` when the user shares it.
 
@@ -230,17 +230,17 @@ A Custom Event never opens the campaigns of a Purchasely event that has the same
 
 # 5. Send the event from a Screen
 
-The **Emit Event** [action](action-types#emit-event) of the Screen Composer sends one of your Custom Events when the user taps a component. You do not need app code for this action.
+The **Emit event** [action](action-types#emit-event) of the Screen Composer sends one of your Custom Events when the user taps a component. You do not need app code for this action.
 
 1. In the Screen Composer, select the component, for example a button.
-2. In **On tap > Action**, select **Emit Event**.
+2. In **On tap > Action**, select **Emit event**.
 
 
 > ❗️ TODO Nico
 >
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit Event**.
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
 
-<Image src="https://files.readme.io/15200e381c4a1626c677a1fd91b8350522374da4d2dc5f4c6ebc91b9a54d543e-9-action-list.png" align="center" caption="The Emit Event action in the Action list" border={true} />
+<Image src="https://files.readme.io/15200e381c4a1626c677a1fd91b8350522374da4d2dc5f4c6ebc91b9a54d543e-9-action-list.png" align="center" caption="The Emit event action in the Action list" border={true} />
 
 
 3. In **Custom event**, select the event.
@@ -248,9 +248,9 @@ The **Emit Event** [action](action-types#emit-event) of the Screen Composer send
 
 > ❗️ TODO Nico
 >
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit Event**.
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
 
-<Image src="https://files.readme.io/878b5d1d7097049916182e5498a825a39268ed457e517a09336fd26cc088b5c6-10-select-custom-event.png" align="center" caption="Select the custom event of the Emit Event action" border={true} />
+<Image src="https://files.readme.io/878b5d1d7097049916182e5498a825a39268ed457e517a09336fd26cc088b5c6-10-select-custom-event.png" align="center" caption="Select the custom event of the Emit event action" border={true} />
 
 
 4. Optionally, select a **Second action**, for example **Close/Back**.
@@ -258,7 +258,7 @@ The **Emit Event** [action](action-types#emit-event) of the Screen Composer send
 
 > ❗️ TODO Nico
 >
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit Event**.
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
 
 <Image src="https://files.readme.io/3326eb19ae01f4d5cfac0cb5a5abe0cb0d411a7c2259de0641d70092e8120a6a-11-track-event-action.png" align="center" caption="A Learn More button that sends ARTICLE_READ and then closes the Screen" border={true} />
 
@@ -378,8 +378,8 @@ The same action can reach your analytics tool by more than one path:
 
 For each event, use one path only. For example, if Purchasely sends the purchase server events to Amplitude, do not also send a purchase event to Amplitude from your app.
 
-## Know the limit of the Emit Event action
+## Know the limit of the Emit event action
 
-The **Emit Event** action of a Screen sends the event to Purchasely only. Your app receives no signal: the action does not go to your action interceptor or to your event listener. If you also need this event in another tool, send it from your app with your tracking class, not with this action.
+The **Emit event** action of a Screen sends the event to Purchasely only. Your app receives no signal: the action does not go to your action interceptor or to your event listener. If you also need this event in another tool, send it from your app with your tracking class, not with this action.
 
 <br />
