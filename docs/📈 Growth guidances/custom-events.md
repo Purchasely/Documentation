@@ -28,7 +28,7 @@ next:
   Custom Events are part of the **Extended Targeting** add-on. The add-on contains two features:
 
   * **Custom Events** (this page): your app tells the SDK what users do. In the Console, you decide which actions display a Screen or a Flow, for which Audience and how often. A Custom Event can also be the Success KPI of a campaign or of an A/B test.
-  * **[Custom Audiences](custom-audiences-api)**: the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
+  * [Custom Audiences](custom-audiences-api): the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
 
   If the add-on is not enabled on your account, open **Targeting > Custom Events** in the Console and click **Request access**, or contact your Purchasely account manager.
 </Callout>
@@ -277,11 +277,7 @@ A Custom Event can be the **Success KPI** of a [Campaign](campaigns): the metric
 2. In the section **2 · Success KPI**, select **Custom event**.
 3. Select the event in the list. In this example, the campaign is measured on the articles viewed.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-success-kpi-custom-event.png`
-
-<Image src="TODO-NICO-UPLOAD/campaign-form-success-kpi-custom-event.png" align="center" caption="The Success KPI section of a campaign, with a Custom Event selected" border={true} />
+<Image src="https://files.readme.io/b1485bd7c6eeec10acffb96875da3d50127587bf98f0d07c1ef364d271cb9973-image.png" border={true} />
 
 What the Console counts depends on the campaign:
 
