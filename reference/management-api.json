@@ -5907,6 +5907,15 @@
             }
           },
           {
+            "description": "Filter by source: sdk or server. Builtin properties are sdk. Needs the server user attributes feature, else ignored.",
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
             "explode": true,
             "in": "query",
@@ -5957,7 +5966,8 @@
                           "key": {},
                           "minimum_sdk_version": {},
                           "name": {},
-                          "position": {}
+                          "position": {},
+                          "source": {}
                         },
                         "type": "object"
                       },
@@ -6037,6 +6047,10 @@
                   "name": {
                     "description": "Display name shown in console.",
                     "type": "string"
+                  },
+                  "source": {
+                    "description": "Who sets the value: sdk (the app, default) or server (the client server, through the server user attributes API). Needs the server user attributes feature, else ignored.",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -6067,7 +6081,8 @@
                         "key": {},
                         "minimum_sdk_version": {},
                         "name": {},
-                        "position": {}
+                        "position": {},
+                        "source": {}
                       },
                       "type": "object"
                     }
@@ -6153,7 +6168,8 @@
                         "key": {},
                         "minimum_sdk_version": {},
                         "name": {},
-                        "position": {}
+                        "position": {},
+                        "source": {}
                       },
                       "type": "object"
                     }
@@ -6236,6 +6252,10 @@
                   "name": {
                     "description": "Display name shown in console.",
                     "type": "string"
+                  },
+                  "source": {
+                    "description": "Who sets the value: sdk (the app, default) or server (the client server, through the server user attributes API). Needs the server user attributes feature, else ignored.",
+                    "type": "string"
                   }
                 },
                 "type": "object"
@@ -6261,7 +6281,8 @@
                         "key": {},
                         "minimum_sdk_version": {},
                         "name": {},
-                        "position": {}
+                        "position": {},
+                        "source": {}
                       },
                       "type": "object"
                     }
@@ -20713,6 +20734,15 @@
         "operationId": "get_management_v1_custom_properties",
         "parameters": [
           {
+            "description": "Filter by source: sdk or server. Builtin properties are sdk. Needs the server user attributes feature, else ignored.",
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
             "explode": true,
             "in": "query",
@@ -20763,7 +20793,8 @@
                           "key": {},
                           "minimum_sdk_version": {},
                           "name": {},
-                          "position": {}
+                          "position": {},
+                          "source": {}
                         },
                         "type": "object"
                       },
