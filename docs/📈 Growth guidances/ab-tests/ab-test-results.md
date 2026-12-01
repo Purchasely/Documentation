@@ -18,11 +18,7 @@ next:
 
 Open the campaign in the **Campaigns** section and go to its **KPIs** tab. A campaign that is running, stopped or cancelled opens on this tab.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-ab-test-results.png` (no capture from production yet: needs a running A/B test created from a campaign)
-
-<Image align="center" className="border" border={true} src="TODO-NICO-UPLOAD/campaign-ab-test-results.png" />
+<Image src="https://files.readme.io/ed70ab5eed06c0b5cea34c74760cf2dc53b578f5e9a81b62e52b1e15c5aa0fc0-image.png" border={true} />
 
 ## Verdict
 
