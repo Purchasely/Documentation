@@ -39,7 +39,7 @@ See [Configuring an A/B test](ab-test-configuration) for the steps.
 ## What you can now measure
 
 * **Purchases made later.** The SDK remembers the variant of each user and sends it with every purchase. A purchase counts for the variant even when the user buys days later, from another Screen.
-* **KPIs beyond in-app purchases.** Choose a [Custom Event](custom-events) as the Success KPI of the test: an article read, a workout completed, a profile filled.
+* **KPIs beyond in-app purchases.** Choose a [Custom Event](custom-events) as the Success KPI of the test: an article read, a workout completed, a profile filled. Custom Events are part of the **Extended Targeting** add-on.
 * **The value of showing nothing.** A variant can show no Screen, and the control can be the default experience: what users get without the campaign. You measure whether an experience is worth showing at all.
 * **Tests wherever the campaign runs.** On its Placements, when the app starts, or when your app sends a Custom Event.
 * **Assignment and exposure, separately.** `EXPERIMENT_ASSIGNED` tells you who entered the test, `EXPERIMENT_EXPOSED` who reached their variant.

@@ -72,7 +72,7 @@ When the campaign has several Placements or several events, choose between **Sam
 The Success KPI of the campaign, in the section **2 · Success KPI**, decides the winner:
 
 * **Conversion to Offer Price**, **Conversion to Full Price**, **One-Time Purchase**, **Total Revenue**, **ARPU** or **ARPPU**: the test runs on every SDK version. On SDK versions before 6.3, only the purchases made right after the Screen are counted.
-* **Custom event**: the test only runs on SDK 6.3 or later.
+* **Custom event**: the test only runs on SDK 6.3 or later. Custom Events are part of the **Extended Targeting** add-on.
 
 A campaign with an A/B test has no attribution window. A purchase or a Custom Event counts for the variant of the user as long as the test runs.
 

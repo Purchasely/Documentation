@@ -23,7 +23,7 @@ This page walks you through every parameter available when creating or editing a
 
 <br />
 
-The form has seven sections: **1 · Brief**, **2 · Success KPI**, **3 · Scheduling**, **4 · Who**, **5 · Where or when**, **6 · What** and **7 · Advanced parameters** (only with an A/B test). A panel at the bottom of the form sums up the configuration: traffic split, measurement and lifecycle.
+The form has seven sections: **1 · Brief**, **2 · Success KPI**, **3 · Scheduling**, **4 · Who**, **5 · Where or when**, **6 · What** and **7 · Advanced parameters** (only with an A/B test). A panel beside the form (below it on a narrow window) sums up the configuration: traffic split, measurement and lifecycle.
 
 > ❗️ TODO Nico
 >
@@ -52,7 +52,7 @@ In the section **2 · Success KPI**, choose the metric that tells whether this c
 | Total Revenue             | Revenue generated.                                                            |
 | ARPU                      | Revenue divided by the number of unique viewers.                              |
 | ARPPU                     | Revenue divided by the number of paying users.                                |
-| Custom event              | One of your [Custom Events](custom-events): select the event in a second field. |
+| Custom event              | One of your [Custom Events](custom-events): select the event in a second field. Requires the **Extended Targeting** add-on. |
 
 A draft can leave the Success KPI empty.
 
@@ -113,9 +113,9 @@ The start and end dates are in the section **3 · Scheduling**.
 
 > ❗️ TODO Nico
 >
-> Image to insert here: `campaign-form-where-or-when.png`
+> Image to insert here: `campaign-form-trigger-event.png`
 
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-where-or-when.png" className="border" />
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-trigger-event.png" className="border" />
 
 ## Trigger
 
@@ -128,6 +128,8 @@ With the **Event** trigger, a campaign can start when the `APP_STARTED` event is
 > ℹ️ Custom Events as triggers (SDK 6.2.0 and later)
 >
 > From SDK 6.2.0 on iOS, Android, React Native, Flutter and Cordova, you can also select one of your [Custom Events](custom-events) as the trigger, with optional conditions on its properties. The same dates, capping and consent rules apply. With an older SDK, `APP_STARTED` is the only trigger.
+>
+> Custom Events are part of the **Extended Targeting** add-on. If it is not enabled on your account, click **Request access** in the **Custom Events** section of the Console.
 
 ## Scheduling (start & end date)
 
@@ -143,7 +145,11 @@ Control how often the campaign is displayed to prevent overexposure and user fat
 
 _Example: If set to trigger every 3 sessions, the campaign will appear at most once every 3 app launches._
 
-<Image align="center" border={true} src="https://files.readme.io/79a76de98e475eeb7b6f87a7cf4502b584181da11166167e052555be65036a62-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-frequency-cap-session.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-frequency-cap-session.png" className="border" />
 
 Note: the SDK generates a new session after 30 minutes of inactivity.
 
@@ -151,7 +157,11 @@ Note: the SDK generates a new session after 30 minutes of inactivity.
 
 _Example: If set to a 2-day interval, the campaign will not be shown again until at least 48 hours have passed since the last display._
 
-<Image align="center" border={true} src="https://files.readme.io/eac0d395868e99e591d7f9062d723345a35d57545e56d88ebb2b9edfb0a1e008-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-frequency-cap-period.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-frequency-cap-period.png" className="border" />
 
 ## Impression cap
 
@@ -159,7 +169,11 @@ Restricts the total number of times a user can see the campaign throughout its e
 
 _Example: If set to 3, the campaign will not be displayed to a user after they have seen it three times, regardless of trigger or frequency cap settings._
 
-<Image align="center" border={true} src="https://files.readme.io/131318f1eb1915ffaf86d87db20f74746d78bd086982a539b789fbfb986ff9cc-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-impression-cap.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-impression-cap.png" className="border" />
 
 ## Exposure window
 
@@ -169,7 +183,11 @@ It can be combined with a [countdown](countdown) component integrated into the C
 
 _Example: If set to 24 hours, the campaign will only be available to a user for 24 hours after their first exposure, even if the overall campaign period is longer._
 
-<Image align="center" border={true} src="https://files.readme.io/d8a6662f73141d9eb4541c10a897b8115b2d43113764eebd1e6cec850129e14e-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-exposure-window.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-exposure-window.png" className="border" />
 
 > ⚠️ **Capping applies to trigger-based delivery only**
 >
@@ -183,7 +201,11 @@ The **WHERE** section lets you associate the campaign with one or more [Placemen
 
 When a Placement is called by your app, the SDK evaluates every campaign targeting that Placement. If the current user matches the campaign's audience, the campaign's screen is displayed instead of the Placement's default rules.
 
-<Image align="center" border={true} src="https://files.readme.io/89cb51ce1236cf73fdfbf059f05faf0901282576dfed1528fc3462d7ea763642-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-where-or-when.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-where-or-when.png" className="border" />
 
 <br />
 

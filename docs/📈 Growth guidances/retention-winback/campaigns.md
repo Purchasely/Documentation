@@ -45,6 +45,10 @@ Each campaign comes with built-in monetization KPIs — screens displayed, uniqu
 
 Each campaign also has its own **Success KPI**: the metric that tells whether the campaign works. It can be a purchase KPI or one of your [Custom Events](custom-events).
 
+> 📘 Extended Targeting add-on
+>
+> Custom Events are part of the **Extended Targeting** add-on. You need it to use a Custom Event as the trigger or as the Success KPI of a campaign.
+
 A/B tests now start from a campaign: switch on **Run an A/B test on this campaign** to compare several variants with a control, and let the Success KPI decide the winner. See [Running A/B tests](ab-tests).
 
 # How Campaigns work
