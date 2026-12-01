@@ -57,11 +57,7 @@ Use **NONE** or **Default experience** to measure whether an experience is worth
 
 When the campaign has several Placements or several events, choose between **Same content for all** and **Specific per placement** (or **Specific per event**), to give each variant its own content on each of them.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-ab-test-variants.png`
-
-<Image align="center" className="border" border={true} src="TODO-NICO-UPLOAD/campaign-form-ab-test-variants.png" />
+<Image src="https://files.readme.io/0a7ee18b2844d083f8176ca4a4c393b543ad349cd000fc0fe049826f702de8cf-image.png" border={true} />
 
 > 🚧 Variants that only run on SDK 6.3 or later
 >
@@ -92,11 +88,9 @@ The section **7 · Advanced parameters** sets how this A/B test interacts with t
 * A skipped user is treated like a user who does not match the Audience: the campaign is ignored for them.
 * The SDK keeps the list of the A/B tests of a user on the device. It is erased when the user logs out and when the app is reinstalled.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-ab-test-advanced-parameters.png`
+<br />
 
-<Image align="center" className="border" border={true} src="TODO-NICO-UPLOAD/campaign-form-ab-test-advanced-parameters.png" />
+<Image src="https://files.readme.io/e5e9f5e2daa2b291a5e8725b5346abddb8b4ece8f7ef688fccab825f0d323a6a-image.png" border={true} />
 
 ### Start, stop or cancel the A/B test
 
