@@ -73,6 +73,8 @@ The attribution window says how long after the user saw the campaign a KPI event
 
 _Example: with D+7, a user sees the Screen of the campaign on Monday, closes it, and subscribes on Thursday from another Screen. The purchase counts for the campaign. With Direct only, it does not._
 
+Choose the window before you start the campaign: it cannot be changed once the campaign runs.
+
 > 📘 The attribution window applies to campaigns without A/B test
 >
 > With an A/B test, the form shows no attribution window. The variants are compared with each other over the same period: a purchase or a Custom Event counts for the variant of the user as long as the test runs.
@@ -232,6 +234,8 @@ The results of the A/B test are in the **KPIs** tab of the campaign: see [Identi
 ## What can be changed after a campaign is started?
 
 Once a campaign has been started, you can still adjust the capping parameters (**start/end date & time**, **frequency cap**, **impression cap**, **exposure window**) and the associated **Placements**, but you **cannot change** the campaign's **name**, **ID**, **Audience**, or **Screen**.
+
+The **attribution window** is also frozen as soon as the campaign starts: changing it while the campaign runs would mix results measured with two different windows.
 
 When the campaign runs an A/B test, the **Success KPI**, the **Audience**, the **Placements or events** and the **variants** are frozen until the test ends. You can still edit the brief and the end date.
 
