@@ -15,21 +15,13 @@ next:
 ---
 This page walks you through every parameter available when creating or editing a [Campaign](campaigns).
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-overview.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-overview.png" className="border" />
+<Image src="https://files.readme.io/cd59ade7c9bf013f219999eeec009fe64d6f933b1141c1b075ea1c660b19762c-image.png" border={true} />
 
 <br />
 
 The form has seven sections: **1 · Brief**, **2 · Success KPI**, **3 · Scheduling**, **4 · Who**, **5 · Where or when**, **6 · What** and **7 · Advanced parameters** (only with an A/B test). A panel beside the form (below it on a narrow window) sums up the configuration: traffic split, measurement and lifecycle.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-summary.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-summary.png" className="border" />
+<Image src="https://files.readme.io/c79647bf625fa607e69216b2852208f1ca258cd1c8d559e06501c3501d9ac252-image.png" border={true} />
 
 # Name and ID
 
@@ -56,11 +48,7 @@ In the section **2 · Success KPI**, choose the metric that tells whether this c
 
 A draft can leave the Success KPI empty.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-success-kpi.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-success-kpi.png" className="border" />
+<Image src="https://files.readme.io/8451ab8a1eb7b097448054666097a25174da4f711653d111a2f4d5ae3957b8c4-image.png" border={true} />
 
 ## Attribution window
 
@@ -90,11 +78,7 @@ Choose the window before you start the campaign: it cannot be changed once the c
 
 Choose the [Audience](audiences) you would like to target with this campaign.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-who.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-who.png" className="border" />
+![](https://files.readme.io/f06737f802d3c2f1c1439790cbf51f2b5578b9db6345aa46c146f52399b4937f-image.png)
 
 In the section **4 · Who**, select an existing Audience, or combine user attributes directly in the campaign. With no condition, the campaign targets everyone.
 
@@ -111,11 +95,7 @@ In the form, the section **5 · Where or when** asks you to choose the trigger o
 
 The start and end dates are in the section **3 · Scheduling**.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-trigger-event.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-trigger-event.png" className="border" />
+<Image src="https://files.readme.io/d895a92b7f0fab54e558f5ba43815e5b07fe5ea92dee653ae039e2e5d9e7d145-image.png" border={true} />
 
 ## Trigger
 
@@ -145,11 +125,7 @@ Control how often the campaign is displayed to prevent overexposure and user fat
 
 _Example: If set to trigger every 3 sessions, the campaign will appear at most once every 3 app launches._
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-frequency-cap-session.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-frequency-cap-session.png" className="border" />
+<Image src="https://files.readme.io/41cd2b09473fad0171f61b16c23eb40fcad0e71630e90b90d881d7164b2db7ff-image.png" border={true} />
 
 Note: the SDK generates a new session after 30 minutes of inactivity.
 
@@ -157,11 +133,7 @@ Note: the SDK generates a new session after 30 minutes of inactivity.
 
 _Example: If set to a 2-day interval, the campaign will not be shown again until at least 48 hours have passed since the last display._
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-frequency-cap-period.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-frequency-cap-period.png" className="border" />
+<Image src="https://files.readme.io/e01d8460bcf523e3b83574553b87d4181a7fec96d1f7a97a27bed8bbbc6a1f1a-image.png" border={true} />
 
 ## Impression cap
 
@@ -169,11 +141,7 @@ Restricts the total number of times a user can see the campaign throughout its e
 
 _Example: If set to 3, the campaign will not be displayed to a user after they have seen it three times, regardless of trigger or frequency cap settings._
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-impression-cap.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-impression-cap.png" className="border" />
+<Image src="https://files.readme.io/37ed84278926138d9eb2c3b86d0fe2834252ece0bc2ddee7a347330a8b52b8df-image.png" border={true} />
 
 ## Exposure window
 
@@ -183,11 +151,7 @@ It can be combined with a [countdown](countdown) component integrated into the C
 
 _Example: If set to 24 hours, the campaign will only be available to a user for 24 hours after their first exposure, even if the overall campaign period is longer._
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-exposure-window.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-exposure-window.png" className="border" />
+<Image src="https://files.readme.io/bfb5d7d2710d5d0ff26758821c82ca39b99f55b9d3b27a60a47323a9086948d4-image.png" border={true} />
 
 > ⚠️ **Capping applies to trigger-based delivery only**
 >
@@ -201,11 +165,7 @@ The **WHERE** section lets you associate the campaign with one or more [Placemen
 
 When a Placement is called by your app, the SDK evaluates every campaign targeting that Placement. If the current user matches the campaign's audience, the campaign's screen is displayed instead of the Placement's default rules.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-where-or-when.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-where-or-when.png" className="border" />
+![](https://files.readme.io/a617c848b60fab8cdba9c474eb9a75697cd27f96bb56d0a7e1dfe0086c728cde-image.png)
 
 <br />
 
@@ -224,7 +184,7 @@ When a Placement is called, the SDK resolves which screen to show in the followi
 
 In other words, campaigns associated with a Placement **override** the Placement's own rules for the audiences they target.
 
-# WHAT — Screen or A/B test
+# WHAT — Screen / Flow or A/B test
 
 In this section you select the Screen or the Flow to be displayed, or configure an A/B test.
 
@@ -232,11 +192,7 @@ The Screen does not need to be a paywall — it can also be an onboarding screen
 
 When the campaign has several Placements or several events, choose **Same content for all**, or **Specific per placement** / **Specific per event** to show a different content on each of them.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-form-what.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-what.png" className="border" />
+<Image src="https://files.readme.io/12c282ae81abaadaa92157d388b7d24934b21fb6b6469e330fff5cd2cf66ffcf-image.png" border={true} />
 
 ## Run an A/B test on the campaign
 
@@ -271,11 +227,7 @@ If a campaign is currently capped for a user, the SDK automatically moves to the
 
 You can reorder campaigns by drag-and-dropping them in the desired order. Campaigns higher in the list have a higher priority.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaigns-list-priority.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaigns-list-priority.png" className="border" />
+<Image src="https://files.readme.io/54d670883c121056a86570945710bc32892b1c3170f0740d7c535cd7addd9a09-image.png" border={true} />
 
 # Holdout
 
@@ -285,11 +237,7 @@ The holdout is the share of your users that no campaign reaches. It lets you mea
 
 The Campaigns feature allows you to follow monetization KPIs for each campaign you create.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `campaign-kpis-tab.png` (no capture from production yet: needs a running campaign created with the new form)
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-kpis-tab.png" className="border" />
+<Image src="https://files.readme.io/7e3cd6679b5249e14f64c9e3fc0b47f3a35f593fd88b5369bc5cef773eee2f0a-image.png" border={true} />
 
 The KPIs include the number of Screens displayed, Unique Viewers, Conversions, and Aggregated Revenue. Here is how each one is computed.
 
