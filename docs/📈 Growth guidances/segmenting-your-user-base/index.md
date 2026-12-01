@@ -47,7 +47,7 @@ Purchasely allows to segment your user base into different segments by creating 
 
 If you wish to reuse user lists or cohorts created in 3rd-party tools (such as Braze, Amplitude, or your own backend), you have two options:
 
-1. **Custom Audiences API** (recommended): Use the [Custom Audiences API](custom-audiences-api) to sync static lists of user identifiers directly from your external tools to Purchasely. Custom Audiences can then be used in <Glossary>Placement</Glossary>s just like Audiences.
+1. **Custom Audiences API** (recommended): Use the [Custom Audiences API](custom-audiences-api) to sync static lists of user identifiers directly from your external tools to Purchasely. Custom Audiences can then be used in <Glossary>Placement</Glossary>s just like Audiences. Custom Audiences are part of the **Extended Targeting** add-on.
 2. **Custom User Attributes**: Alternatively, the app can fetch a cohort identifier from the 3rd-party platform and inject it into the Purchasely SDK using a [Custom User Attribute](custom-user-attributes), then create an Audience matching that attribute.
 
 <br />
