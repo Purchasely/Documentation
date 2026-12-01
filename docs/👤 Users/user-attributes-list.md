@@ -23,6 +23,7 @@ The different types of attributes are:
   2. [Engagement attributes](#built-in-engagement-attributes)
   3. [Active Subscription attributes](#built-in-active-subscription-attributes)
   4. [Expired Subscription attributes](#built-in-expired-subscription-attributes)
+  5. [Acquisition attributes](#built-in-acquisition-attributes)
 * [Custom User Attributes](custom-user-attributes)
 
 ## Built-in Native attributes
@@ -98,6 +99,24 @@ This set of attributes are built-in (automatically gathered by the SDK) and conc
 
       <td>
 
+      </td>
+
+      <td>
+        `essential`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **Platform**
+      </td>
+
+      <td>
+        The platform of the app that requests the Screen: _**IOS**_ or _**ANDROID**_. Apps distributed on the Huawei AppGallery or the Amazon Appstore count as _**ANDROID**_. Use it to target one platform only.
+      </td>
+
+      <td>
+        
       </td>
 
       <td>
@@ -287,6 +306,25 @@ This set of attributes are built-in (automatically gathered by the SDK) and conc
 
       <td>
         `optional`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **Debug mode**
+      </td>
+
+      <td>
+        If [Debug Mode](debug-mode) is enabled on the device, from a preview QR code or `setDebugMode`.  
+        It can be either _**true**_ or _**false**_. Use it to show an experience to your testers only.
+      </td>
+
+      <td>
+        5.6.0
+      </td>
+
+      <td>
+        `essential`
       </td>
     </tr>
   </tbody>
@@ -720,6 +758,44 @@ You can leverage them to determine how engaged is a user how they've been expose
         `essential`
       </td>
     </tr>
+
+    <tr>
+      <td>
+        **Custom event trigger count**
+      </td>
+
+      <td>
+        Number of times a given [Custom Event](custom-events) was emitted on the device. Each declared Custom Event is counted individually.  
+        Eg: users who read at least 5 articles (`ARTICLE_READ` trigger count ≥ 5).
+      </td>
+
+      <td>
+        6.2.0
+      </td>
+
+      <td>
+        `optional`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **Custom event last triggered at**
+      </td>
+
+      <td>
+        Date and time at which a given [Custom Event](custom-events) was last emitted on the device. Each declared Custom Event is tracked individually.  
+        Eg: users who followed a journalist less than 3 days ago.
+      </td>
+
+      <td>
+        6.2.0
+      </td>
+
+      <td>
+        `optional`
+      </td>
+    </tr>
   </tbody>
 </Table>
 
@@ -937,6 +1013,24 @@ These attributes allow you to target any subscribers that have active subscripti
 
       <td>
         4.2.0
+      </td>
+
+      <td>
+        `essential`
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **Active subscription cumulated revenue (USD)**
+      </td>
+
+      <td>
+        The revenue that the active subscription generated since it started. The currency is in dollars only.
+      </td>
+
+      <td>
+        4.4.0
       </td>
 
       <td>
@@ -1202,6 +1296,22 @@ Depending on whether an import has been made or not and on the duration of the p
     </tr>
   </tbody>
 </Table>
+
+## Built-in Acquisition attributes
+
+_SDK requirement: 6.1 and above_
+
+These attributes carry the campaign parameters of a [Web2App funnel](web2app-continue-in-the-app). When a user subscribes on the web and opens the app, the SDK restores the `utm_*` parameters of the URL the visitor landed on. They stay empty for users who did not come through a Web2App funnel.
+
+Use them to greet each acquisition campaign with its own in-app experience.
+
+| Name             | Key            | Explanation                                                                                     |
+| ---------------- | -------------- | ----------------------------------------------------------------------------------------------- |
+| **UTM Source**   | `utm_source`   | Where the visitor came from, as set in the ad URL. Eg: _facebook_, _google_, _newsletter_.     |
+| **UTM Medium**   | `utm_medium`   | The type of channel. Eg: _paid_social_, _cpc_, _email_.                                        |
+| **UTM Campaign** | `utm_campaign` | The name of the campaign. Eg: _sleep_better_.                                                   |
+| **UTM Term**     | `utm_term`     | The keyword or the targeting of the ad, when your ads set it.                                   |
+| **UTM Content**  | `utm_content`  | The variant of the ad or the link, when your ads set it. Eg: _video_a_.                        |
 
 ## Clear Built-In Attributes
 
