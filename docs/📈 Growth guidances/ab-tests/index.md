@@ -20,11 +20,57 @@ next:
 
 A/B tests are a powerful tool to help you run growth experiments on your Screens and Paywalls.
 
-It is a method used to compare two versions of a Paywall to determine which one performs better in achieving a specific goal. 
+It is a method used to compare several versions of an experience to determine which one performs better in achieving a specific goal.
 
-It involves creating two variations (A and B) where A is the control (existing version) and B is the variant (modified version). 
+It involves a control and one or more variants. The control is the reference: the existing Screen, or no Screen at all. Each variant is a modified version: another Screen, another Flow, or nothing.
 
-Users are randomly assigned to one of these variations, and their interactions are measured to see which version yields better results.
+Users are randomly assigned to the control or to one of the variants, and their interactions are measured to see which version yields better results.
+
+# What's new with SDK v6.3?
+
+From SDK 6.3, an A/B test starts from a [Campaign](campaigns). You create the campaign, then you switch on **Run an A/B test on this campaign**. The campaign brings its Audience, its Placements or its trigger event, its dates and its Success KPI. The A/B test adds a control and one or more variants.
+
+See [Configuring an A/B test](ab-test-configuration) for the steps.
+
+> 🚧 Legacy A/B tests are deprecated
+>
+> The A/B tests created from the **A/B Tests** section of the Console are deprecated. Those that run keep running, and their results stay available in that section. This documentation describes the A/B tests started from a campaign.
+
+## What you can now measure
+
+* **Purchases made later.** The SDK remembers the variant of each user and sends it with every purchase. A purchase counts for the variant even when the user buys days later, from another Screen.
+* **KPIs beyond in-app purchases.** Choose a [Custom Event](custom-events) as the Success KPI of the test: an article read, a workout completed, a profile filled. Custom Events are part of the **Extended Targeting** add-on.
+* **The value of showing nothing.** A variant can show no Screen, and the control can be the default experience: what users get without the campaign. You measure whether an experience is worth showing at all.
+* **Tests wherever the campaign runs.** On its Placements, when the app starts, or when your app sends a Custom Event.
+* **Assignment and exposure, separately.** `EXPERIMENT_ASSIGNED` tells you who entered the test, `EXPERIMENT_EXPOSED` who reached their variant.
+* **Significance for every variant, and for revenue.** Each variant gets its probability to beat the control, whatever the number of variants. It is computed for conversions, Custom Events, one-time purchases, revenue, ARPU and ARPPU.
+
+## How users are split
+
+* **One independent draw per test.** A user who is in variant A of a test has the same chance to be in A or in B of the next one.
+* **Randomization groups.** Give the same group to several tests when the same users must be on the same side in all of them, for example a price test and its paywall test.
+* **A user keeps their variant** for the whole test, on every Placement and event of the campaign.
+* **`ply_ab_test_user_id` still works**, to keep one variant before and after sign-in.
+
+Details in [How does randomization work with multiple A/B tests?](#how-does-randomization-work-with-multiple-ab-tests)
+
+## Who enters a test
+
+* **Exclude the users of other tests.** For each test, select the A/B tests that are not compatible with it, running or finished. A user who took part in one of them does not enter the new test and gets what they would get without it. The exclusion works both ways.
+* **Holdout.** Keep a share of your users out of every campaign, to measure the overall impact of your campaigns. It is a setting of your app, 5 % by default: see [Set the holdout of your app](measuring-experiment-impact#set-the-holdout-of-your-app).
+
+> 🚧 The history of a user is kept on the device
+>
+> The SDK keeps the list of the A/B tests of a user on the device. This list is erased when the user logs out, and when the app is reinstalled. After that, the user can enter a test that excludes one they took part in before.
+
+## Which SDK versions take part
+
+| Your A/B test                                                                            | SDK 6.3 and later | Earlier SDK versions                                                                |
+| :--------------------------------------------------------------------------------------- | :---------------- | :---------------------------------------------------------------------------------- |
+| Every variant shows a Screen or a Flow, and the Success KPI is a purchase KPI            | Full measurement  | Users take part. Only the purchases made right after the Screen are counted.        |
+| A variant shows nothing or the default experience, or the Success KPI is a Custom Event  | Full measurement  | Users are left out of the test. They get what they would get without the campaign.  |
+
+The Console tells you which case applies, in the campaign form and in the results, with the share of your app starts on SDK 6.3 or later.
 
 # How do Purchasely A/B tests work?
 
@@ -50,7 +96,7 @@ Randomization is crucial for the following reasons:
 
 In Purchasely, when an end user is exposed to an A/B test, the cohort is assigned to the user by leveraging the `user ID` (if the user is logged-in) or the `anonymous user ID` otherwise. The Purchasely Platform is in charge of this assignment.
 
-The `user bucket value` is a number between 0 and 99, associated with the current `user ID` / `anonymous ID`, computed as follows:
+The `user bucket value` is a number between 0 and 99, associated with the current `user ID` / `anonymous ID`, computed as follows. The example hashes the `user ID` alone to show the computation; the value actually hashed also contains an identifier of the campaign: see [How does randomization work with multiple A/B tests?](#how-does-randomization-work-with-multiple-ab-tests).
 
 ```php User bucket value computation
 user_id = "abcd-efgh-ijkl-mnop"  
@@ -131,34 +177,19 @@ When set, the `ply_ab_test_user_id` will be used by the platform to compute the 
 
 ## How does randomization work with multiple A/B tests?
 
-When running multiple A/B tests, the operations performed are the same for each A/B test. The user bucket value used is the same for all the A/B tests.
+Each test has its own draw. The value hashed is an identifier of the campaign followed by the `user ID` (or the `anonymous user ID`, or `ply_ab_test_user_id` when it is set):
 
-In other words, if you run several A/B tests with the same weight for each variant (e.g.: 50/50), a user who is assigned to cohort A for the first A/B test will also be assigned to cohort A for the second A/B test. However, if the weight of each variant or the number of variants is not consistent across the different A/B tests, a user might be assigned to different cohort.
-
-```php Cohort assignment
-Case 1/
-  AB Test 1 - Split Variants A/B = 50/50
-  => Variant A range = [0-49]
-  => Variant B range = [50-99]
-  AB Test 2 - Split Variants A/B = 50/50
-  => Variant A range = [0-49]
-  => Variant B range = [50-99]
-  users with user_bucket_value = 21 are assigned to Variant A for both A/B tests
-  users with user_bucket_value = 51 are assigned to Variant B for both A/B tests
-
-Case 2/
-  AB Test 1 - Split Variants A/B = 50/50
-  => Variant A range = [0-49]
-  => Variant B range = [50-99]
-  AB Test 2 - Split Variants A/B/C = 30/30/40
-  => Variant A range = [0-29]
-  => Variant B range = [30-59]
-  => Variant C range = [60-99]
-  users with user_bucket_value = 21 are assigned to Variant A for both A/B tests
-  users with user_bucket_value = 61 are assigned to Variant B for A/B Test 1 and to Variant C for A/B Test 2
- 
-    
+```php User bucket value for one campaign
+Compute MD5Hash("<campaign identifier>_<user ID>")
+Take the first 8 hex digits, convert them from HEX to INT, apply MODULO 100
+=> user_bucket_value for this A/B test, between 0 and 99
 ```
+
+So the variant of a user in one test tells nothing about their variant in another test, even when the two tests have the same weights.
+
+When several tests must be read together, select **Synchronized with a group** in the **Advanced parameters** of each campaign and give them the same group. The value hashed is then the name of the group followed by the `user ID`. With the same weights in the same order, a user gets the same position (control, first variant, second variant...) in all the tests of the group.
+
+With SDK 6.3 and later, the SDK stores the variant of the user and sends it back with each request. The user keeps this variant until the test ends.
 
 <br />
 
@@ -173,6 +204,11 @@ The following events are captured:
 [UI / SDK Events](ui-sdk-events-list):
 
 * `PRESENTATION_VIEWED`
+* `EXPERIMENT_ASSIGNED` and `EXPERIMENT_EXPOSED` *(>= SDK v6.3)*
+
+[Custom Events](custom-events):
+
+* the Custom Event selected as the Success KPI of the campaign *(>= SDK v6.3)*
 
 [Lifecycle Events](lifecycle-events):
 
@@ -193,11 +229,20 @@ The following events are captured:
 
 <br />
 
+## How a purchase or an event is linked to a variant
+
+| SDK version                                      | How it is linked                                                                                                                                                                                                                              |
+| :----------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SDK 6.3 and later                                | The SDK stores the A/B tests of the user with their variant, and sends this list with every purchase and every Custom Event. A purchase or a Custom Event counts for the variant as long as the test runs, wherever it happens in the app. |
+| Earlier SDK versions                             | The SDK passes the variant from Screen to Screen, as described below. Only the purchases made right after the Screen of the test are counted.                                                                                                |
+
+An A/B test has no attribution window: the variants are compared with each other over the same period, so the test needs none. The [attribution window](campaign-configuration#attribution-window) only applies to a campaign without A/B test.
+
 ## Attributes `ab_test_id` and `ab_test_variant_id`
 
-When configuring your A/B test, you can define an `ab_test_id` and `ab_test_variant_id` for each variant. 
+The A/B test and each of its variants have an ID.
 
-All the events listed above will carry the attributes `ab_test_id` and `ab_test_variant_id` when they are triggered from a \{<Glossary>Placement</Glossary>, <Glossary>Audience</Glossary>} on which an A/B test is active. 
+All the events listed above will carry them, in the attributes `ab_test_id` and `ab_test_variant_id`, when they are triggered from a Screen displayed by an A/B test.
 
 The SDK and the backend are in charge of keeping things consistent:
 
@@ -216,83 +261,25 @@ When an experiment’s results are statistically significant, it implies that th
 
 ## How is the Statistical Significance computed?
 
-The Purchasely Platform uses a Bayesian test to compute the statistical significance for the A/B test run on the platform, **only for A/B tests with 2 variants**. 
+For each variant, the Purchasely Platform computes the **probability to beat the control**. It is computed whatever the number of variants: each variant is compared with the control. It is computed for every Success KPI, revenue included:
 
-In other words, the Statistical Significance is not computed by the Purchasely Platform when 3 variants or more have been created.
+| Success KPI                                                       | Method                                                                                                                                  |
+| :---------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| Conversion to Offer Price, Conversion to Full Price, Custom Event | Bayesian test on the conversion rate ([formula](https://www.evanmiller.org/bayesian-ab-testing.html#mjx-eqn-binary_ab_pr_alpha_b))                                           |
+| One-Time Purchase                                                 | Bayesian test on the number of purchases per user                                                                                       |
+| Total Revenue, ARPU, ARPPU                                        | Comparison of the average revenue of the variant with the average revenue of the control (Welch's test), from 30 users in each of them |
 
-The precise algorithm implemented is this one: [https://www.evanmiller.org/bayesian-ab-testing.html#mjx-eqn-binary\_ab\_pr\_alpha\_b](https://www.evanmiller.org/bayesian-ab-testing.html#mjx-eqn-binary_ab_pr_alpha_b)
+The probability is computed from the data up to 2 days ago, so the first one comes 2 days after the start of the test. The Console calls a winner when a variant stays above 95 % for 7 days in a row.
 
-It computes the likelihood of a variant to beat the other. For the sake of transparency, here is the code implementation of this algorithm on the Purchasely Platform:
+The Console also checks that the observed split between the variants matches their weights. When it does not, the results are marked **Unreliable** and must not be read.
 
-```javascript Statistical Significance implementation
-// implementation of https://www.evanmiller.org/bayesian-ab-testing.html#mjx-eqn-binary_ab_pr_alpha_b
-export function getBestProbWithBayesianMethod(
-  variantA: Variant,
-  variantB: Variant
-) {
-  if (
-    !variantA.viewers ||
-    !variantB.viewers ||
-    !(variantA.count > 0 && variantB.count > 0) ||
-    variantA.count > variantA.viewers ||
-    variantB.count > variantB.viewers
-  ) {
-    return null;
-  }
+See [Identifying your A/B test winner](ab-test-results) to read these results.
 
-  const cvr = {
-    a: variantA.count / variantA.viewers,
-    b: variantB.count / variantB.viewers,
-  };
-  const isVariantATheBest = cvr.a > cvr.b; // so result will keep being the same if we switch a and b
+### Revenue, ARPU and ARPPU
 
-  const alpha = {
-    a: (isVariantATheBest ? variantB.count : variantA.count) + 1,
-    b: (isVariantATheBest ? variantA.count : variantB.count) + 1,
-  };
-  const beta = {
-    a:
-      (isVariantATheBest
-        ? variantB.viewers - variantB.count
-        : variantA.viewers - variantA.count) + 1,
-    b:
-      (isVariantATheBest
-        ? variantA.viewers - variantA.count
-        : variantB.viewers - variantB.count) + 1,
-  };
+The `Revenue` is computed by aggregating the revenue carried by the all the sub-sequent `TRANSACTION_PROCESSED` events for each variant (linked to the variant as described above). `Revenue` include the VAT and App store fees.
 
-  let prob = 0.0;
-  for (let i = 0; i < alpha.b - 1; i++) {
-    prob += Math.exp(
-      betaln(alpha.a + i, beta.b + beta.a) -
-        Math.log(beta.b + i) -
-        betaln(1 + i, beta.b) -
-        betaln(alpha.a, beta.a)
-    );
-  }
-
-  return (prob > 0.5 ? prob : 1 - prob) * 100;
-}
-
-```
-
-<br />
-
-The `Statistical Significance` is computed by computing a `p-value` based on the number of occurrences for each variant of the same event.
-
-*E.g.:`# TRIAL_CONVERTED[variant A]` VS`# TRIAL_CONVERTED[variant B]`* 
-
-<Image alt="When the line Significance is in green, it means the p-value \< 0.05. In this case, the winning variant appears in green too." align="center" border={true} src="https://files.readme.io/a911258-image.png">
-  When the line Significance is in green, it means the p-value \< 0.05. In this case, the winning variant appears in green too.
-</Image>
-
-The Purchasely Console considers that an experiment is statistically significant when the `p-value` \< 0.05 and will put the winning variant and the statistical significance for the KPI in green.
-
-The Confidence Interval, which gives a range of values that is likely to contain the true effect of the variant and provides a sense of the precision of the estimated effect, is NOT computed by the Purchasely Platform.
-
-The `Revenue` is computed by aggregating the revenue carried by the all the sub-sequent `TRANSACTION_PROCESSED` events for each variant (carrying the attributes `ab_test_id` and `ab_test_variant_id`). `Revenue` include the VAT and App store fees.
-
-The `ARPU` (Average Revenue Per User) is computed by dividing the aggregated revenue by the number of unique viewers exposed to each variant.
+The `ARPU` (Average Revenue Per User) is computed by dividing the aggregated revenue by the number of users of each variant: exposed users or assigned users, as described in [Results by variant](ab-test-results#results-by-variant).
 
 The `ARPPU` (Average Revenue Per Paying User) is computed by dividing the aggregated revenue by the number of paying users associated with each variant.
 
@@ -300,19 +287,18 @@ The `ARPPU` (Average Revenue Per Paying User) is computed by dividing the aggreg
 
 The Purchasely Platform allow you to run the following A/B tests:
 
-* `UI A/B tests`: these are tests which involve different Screens.\
+* `In-App experience` A/B tests: each variant displays a Screen or a Flow, or displays nothing.\
   These Screens can be:
   * either configured via the Purchasely Screen Builder and rendered by the Purchasely SDK
   * either handled directly by your app, such as your existing / legacy Paywall, by leveraging the feature [Use Your Own Paywall](bring-your-own-paywall).\
-    [More information on UI A/B tests here](ab-test-configuration#ui-ab-tests).
-* `Price A/B tests`: these are tests leveraging the same Screen, where it is possible to remap the Plans associated to the each variants, allowing to associate SKU with different Regular Price or Introductory Offers.\
-  [More information on Price A/B tests here](ab-test-configuration#price-ab-tests).
+    [More information on the variants here](ab-test-configuration#variant-set-up).
+* `In-App pricing` A/B tests: each variant applies its own set of offerings in the app. The same Screens then present different Plans, which allows to associate SKU with different Regular Price or Introductory Offers.\
+  [More information on the A/B test types here](ab-test-configuration#switch-the-ab-test-on).
 
-> 📘 A/B tests results must be based on transactions
+> 📘 Which KPIs can decide an A/B test?
 >
-> Whatever A/B test you decide to run, the KPIs which will be used to compute the performance of each variant must be transaction related. 
->
-> With the version 4.4 of the SDK, it is not possible yet to asset variants performances on KPIs which are not related to an In-App Transaction (purchase of a One-Time Purchase or of an In-App Subscription).
+> * **SDK 6.3 and later**: a KPI related to an In-App Transaction (conversion, one-time purchase, revenue, ARPU, ARPPU) or a [Custom Event](custom-events) sent by your app.
+> * **SDK versions before 6.3**: the KPIs used to compute the performance of each variant must be related to an In-App Transaction (purchase of a One-Time Purchase or of an In-App Subscription).
 
 <br />
 
@@ -331,14 +317,14 @@ When running A/B test, we advise you to:
    When differences are too subtle, the Statistical Significance might be harder to get to, which will slow down your learning and growth pace.\
    Start with bold choices and refine in a second time once you are sure that you've been able to move the needle and you know that you are working in the good direction.\
    On the other hand, don't change everything between the different paywalls you are testing. If you do that, you will not be able to determine what was the key thing that you changed that made the difference.
-3. **Only configure 2 variants per A/B test**.\
-   \=> If you have more than 2 variants to test, run several A/B tests sequentially in time. Each new A/B test will try to beat the last winning variant.
-4. **Wait until you reach a statistical significance above 95%**.\
-   As long as the p-value is above 0.05%, the. fluctuations in the performance of each variant might be due to chance.\
+3. **Keep the number of variants low**.\
+   Each variant takes a share of your traffic, so each one needs more time to reach the Statistical Significance.
+4. **Wait until the Console calls a winner**.\
+   The Console calls a winner when the probability of a variant to beat the control stays above 95 % for 7 days in a row. Below that, the fluctuations in the performance of each variant might be due to chance.\
    Note: the time it takes to reach this depends on 2 things:
 
-* the number of Users exposed to each variant - the bigger the sample the smaller the p-value.
-* the gap of performance between the 2 variants - the bigger the gap, the smaller the p-value.
+* the number of Users exposed to each variant - the bigger the sample, the faster.
+* the gap of performance between the variant and the control - the bigger the gap, the faster.
 
 5. **Make sure that you run your A/B test on a period of time which is sufficiently representative of a typical business cycle**.\
    Even if you reach the statistical significance quickly, we advise you to wait between 1 and 2 extra weeks before making conclusions.\

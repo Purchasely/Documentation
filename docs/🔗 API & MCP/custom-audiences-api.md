@@ -12,6 +12,15 @@ metadata:
 next:
   description: ''
 ---
+> 📘 Extended Targeting add-on
+>
+> Custom Audiences are part of the **Extended Targeting** add-on. The add-on contains two features:
+>
+> * **Custom Audiences** (this page): the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
+> * **[Custom Events](custom-events)**: your app tells the SDK what users do. In the Console, you decide which actions display a Screen or a Flow, for which Audience and how often. A Custom Event can also be the Success KPI of a campaign or of an A/B test.
+>
+> To enable the add-on on your account, contact your Purchasely account manager or support.
+
 > 📘 Before you start — how to integrate the Custom Audiences API
 >
 > Custom Audiences rely on a Purchasely API, that needs to be implemented somewhere. There are three possible paths:
@@ -56,7 +65,7 @@ Once synced, Custom Audiences can be used in <Glossary>Placement</Glossary>s, Ca
 
 ### Feature access
 
-The Custom Audiences feature requires the `custom-audiences` permission to be enabled on your Purchasely account. Without it, all Custom Audiences API endpoints will return `403 FEATURE_NOT_ENABLED`.
+Custom Audiences are part of the **Extended Targeting** add-on. The Custom Audiences feature requires the `custom-audiences` permission to be enabled on your Purchasely account. Without it, all Custom Audiences API endpoints will return `403 FEATURE_NOT_ENABLED`.
 
 Contact your Purchasely account manager or support to get the pricing and access.
 

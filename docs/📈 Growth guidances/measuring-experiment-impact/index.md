@@ -49,9 +49,9 @@ A returning user who completed onboarding sees a different experience than a fir
 
 ## A/B Testing and Experimentation
 
-Every Placement supports [A/B testing](ab-tests) natively. You can test different Screens, different Flows, or even different content within the same screen structure.
+Every [Campaign](campaigns) supports [A/B testing](ab-tests) natively, on its Placements or on its trigger event. You can test different Screens, different Flows, or an experience against no experience at all.
 
-Purchasely uses a deterministic bucketing algorithm based on a hash of the user ID, ensuring consistent variant assignment across sessions. The platform computes statistical significance using a Bayesian method (p-value \< 0.05 threshold) and displays results directly in the Console.
+Purchasely uses a deterministic bucketing algorithm based on a hash of the campaign and of the user ID, ensuring consistent variant assignment across sessions and an independent draw for each test. The platform computes, for each variant, its probability to beat the control (95 % threshold) and displays results directly in the Console.
 
 > 📘 Key concept: Placements
 >
@@ -74,7 +74,8 @@ Purchasely captures a rich set of [UI/SDK events](ui-sdk-events-list) and Custom
 | Engagement | **CTA Click Rate**  | Percentage of viewers who tapped the primary call-to-action button                               |
 | Engagement | **Dismiss Rate**    | Percentage of users who closed the experience without engaging                                   |
 | Conversion | **Conversion Rate** | Percentage of users who completed the target action, measured via Custom Events                  |
-| Conversion | **A/B Test Uplift** | Performance delta between variants on the primary metric, with Bayesian statistical significance |
+| Conversion | **A/B Test Uplift** | Performance delta between each variant and the control on the Success KPI, with statistical significance |
+| Revenue    | **Revenue, ARPU, ARPPU** | Revenue of the in-app purchases processed by Purchasely, for each campaign and each A/B test variant |
 
 ## Flow Analytics
 
@@ -89,12 +90,12 @@ For multi-step journeys built with the Flow Composer, the Console provides a ded
 
 ## A/B Test Results Dashboard
 
-When an A/B test is active on a Placement, the Console displays a dedicated [results view](ab-test-results) comparing variants side by side. For each variant, you see:
+When a campaign runs an A/B test, its **KPIs** tab displays a dedicated [results view](ab-test-results) comparing variants side by side. For each variant, you see:
 
-* Unique viewers
-* Conversion rates on leading KPIs (CTA clicks, Custom Event conversions)
-* Statistical significance (Bayesian, highlighted in green when p-value \< 0.05)
-* The winning variant recommendation
+* Exposed users (or assigned users, when the control is the default experience)
+* The Success KPI of the campaign: a conversion, a Custom Event, one-time purchases, revenue, ARPU or ARPPU
+* The probability to beat the control, for every variant
+* A verdict: the winning variant, once it stays above 95 % for 7 days in a row
 
 ## Custom Events as Conversion Metrics
 
@@ -117,7 +118,7 @@ Lagging KPIs are business-outcome metrics that reflect the cumulative impact of 
 
 Some lagging KPIs can be inferred from SDK events: **retention** (D7, D14, D30) and **session frequency** can be derived from `APP_STARTED` events that Purchasely already captures.
 
-However, **revenue metrics** such as ARPU, LTV, and average order value require data that lives in your own systems (payment processors, backend databases, data warehouse).
+**Revenue from in-app purchases** is measured by Purchasely: the Console shows revenue, ARPU and ARPPU for each campaign and each A/B test variant. However, long-term metrics such as LTV, and revenue that does not go through in-app purchases (advertising, e-commerce, average order value), require data that lives in your own systems (payment processors, backend databases, data warehouse).
 
 > ⚠️ Important distinction
 >
@@ -134,7 +135,35 @@ The principle is straightforward:
 3. **Compare lagging KPIs** (retention, engagement, conversions, revenue) between the two populations over time
 4. **The statistically significant difference** is the proof of incremental impact
 
-This is the same methodology used by Braze, CleverTap, and Airship to demonstrate the business value of their engagement programs. Purchasely supports this natively through its audience and experiment assignment mechanisms.
+This is the same methodology used by Braze, CleverTap, and Airship to demonstrate the business value of their engagement programs.
+
+Purchasely supports this natively. The holdout is a setting of your app, not an Audience.
+
+### Set the holdout of your app
+
+1. In the Purchasely Console, open the **Settings** of your app.
+2. In the **General** tab, go to the **Campaigns** section.
+3. Set **Holdout (%)**: the share of your users that no campaign reaches, between 0 and 100. The default value is 5 %.
+4. Save your changes.
+
+> ❗️ TODO Nico
+>
+> Image to insert here: `app-settings-holdout.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/app-settings-holdout.png" className="border" />
+
+How it works:
+
+* The users of the holdout get no campaign and enter no A/B test. On a Placement, they get what the Placement shows without campaigns: its Audience rules and its default Screen.
+* A user is drawn once and keeps their state, in or out of the holdout. When you change the percentage, the new value applies to the users drawn after the change.
+* The state is kept on the device. It is drawn again after the user logs out or reinstalls the app.
+* The holdout applies to SDK 6.3 and later. Users on earlier SDK versions are never in the holdout.
+
+> 🚧 The comparison is not in the Console yet
+>
+> Purchasely records who is in the holdout on every event and every purchase, but the Console does not show the comparison between the holdout and the other users yet. A dedicated view of what your campaigns bring will come later. Set your holdout now: the comparison will then cover the whole period.
+>
+> The holdout measures all your campaigns together. To measure one campaign, run an A/B test on it with a **NONE** or a **Default experience** control.
 
 > 📘 Recommended duration
 >
@@ -152,13 +181,13 @@ The Purchasely SDK emits two standardized events following the existing naming c
 
 | Event                 | Description                                                                                                                                                                                                                                                          |
 | :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EXPERIMENT_ASSIGNED` | Fired when a user is bucketed into a variant (including holdout). This is the **assignment** event. It carries `experiment_id`, `variant_id`, `variant_name`, and `assignment_type` (variant, control, or holdout). This event enables **intent-to-treat analysis**. |
-| `EXPERIMENT_VIEWED`   | Fired when the user actually sees the experience on screen. Same payload as `EXPERIMENT_ASSIGNED` plus `placement_id`. This event enables **per-protocol analysis** and is the basis for exposure-based segmentation.                                                |
+| `EXPERIMENT_ASSIGNED` | Fired when a user enters an A/B test and gets a variant, control included. This is the **assignment** event. It carries `experiment_id` and `experiment_variant_id`, with the `placement_id` or the triggering event of the campaign. This event enables **intent-to-treat analysis**. *(>= SDK v6.3)* |
+| `EXPERIMENT_EXPOSED`  | Fired when the user reaches their variant: the SDK shows its Screen, or the variant shows nothing. Same payload as `EXPERIMENT_ASSIGNED`. This event enables **per-protocol analysis** and is the basis for exposure-based segmentation. *(>= SDK v6.3)*                                                |
 
 These two events serve different analytical purposes:
 
 * **EXPERIMENT_ASSIGNED** captures the moment of randomization. Use it when you want to analyze all users who were _intended_ to see an experience, regardless of whether they actually saw it. This avoids selection bias.
-* **EXPERIMENT_VIEWED** captures actual exposure. Use it when you want to analyze only users who were _actually exposed_ to the experience.
+* **EXPERIMENT_EXPOSED** captures actual exposure. Use it when you want to analyze only users who were _actually exposed_ to the experience.
 
 ## Data Export Channels
 
@@ -178,7 +207,7 @@ Purchasely has built-in [integrations](integrations) with Amplitude, Mixpanel, S
 
 ### 4. User Properties
 
-Persistent attributes are maintained on each user profile (holdout group membership, active experiment assignments, variant IDs). These properties are synced to your CRM and analytics tools via the same integration channels, enabling cohort-based analysis at any time.
+Persistent attributes are maintained on each user profile (active experiment assignments, variant IDs). These properties are synced to your CRM and analytics tools via the same integration channels, enabling cohort-based analysis at any time.
 
 > 📘 Practical example
 >
@@ -186,7 +215,7 @@ Persistent attributes are maintained on each user profile (holdout group members
 >
 > **In the Purchasely Console:** the team measures impressions, CTR, and `ARTICLE_READ` (Custom Event) directly — these are leading KPIs.
 >
-> **In Amplitude:** the `EXPERIMENT_ASSIGNED` and `EXPERIMENT_VIEWED` events flow via the native integration. The data team segments users by variant and compares D30 retention and articles-per-session to measure downstream business impact — these are lagging KPIs.
+> **In Amplitude:** the `EXPERIMENT_ASSIGNED` and `EXPERIMENT_EXPOSED` events flow via the native integration. The data team segments users by variant and compares D30 retention and articles-per-session to measure downstream business impact — these are lagging KPIs.
 
 ***
 
@@ -194,7 +223,7 @@ Persistent attributes are maintained on each user profile (holdout group members
 
 Transparency about boundaries is essential. Here is what falls outside the scope of the Purchasely platform:
 
-* **Revenue attribution** — Purchasely does not have access to your transaction data (unless you send purchase events as Custom Events). Revenue metrics like ARPU, LTV, and AOV must be computed in your own analytics stack by joining exposure data with your payment data.
+* **Revenue attribution outside in-app purchases** — Purchasely measures the revenue of the in-app purchases it processes (revenue, ARPU and ARPPU for each campaign and each A/B test variant). It does not have access to your other transaction data (unless you send purchase events as Custom Events). LTV, AOV and revenue from other sources must be computed in your own analytics stack by joining exposure data with your payment data.
 
 * **Full analytics replacement** — Purchasely is not a general-purpose analytics platform. It does not replace Amplitude, Mixpanel, or your data warehouse. It provides the experimentation and in-app experience layer that feeds into your existing analytics infrastructure.
 
@@ -212,8 +241,9 @@ Transparency about boundaries is essential. Here is what falls outside the scope
 | :-------------------------------------------------------------- | :----------------------- | :------------------------------------------ |
 | Leading KPIs (impressions, CTR, funnel, conversion, A/B uplift) | **Purchasely Console**   | Native SDK events + Custom Events           |
 | Retention & session frequency                                   | **Console + your stack** | `APP_STARTED` events (natively available)   |
-| Revenue KPIs (ARPU, LTV, AOV)                                   | **Your analytics stack** | Join exposure events with your payment data |
-| Incremental business impact                                     | **Your analytics stack** | Global Holdout Group comparison (3+ months) |
+| Revenue of in-app purchases (revenue, ARPU, ARPPU)              | **Purchasely Console**   | Purchases processed by Purchasely, per campaign and per variant |
+| Other revenue KPIs (LTV, AOV, revenue outside in-app purchases) | **Your analytics stack** | Join exposure events with your payment data |
+| Incremental business impact                                     | **Purchasely Console** (to come) | Global Holdout Group: set it now, the comparison view will come later |
 
 Purchasely gives you the full experimentation toolkit for native in-app experiences: a no-code composer, audience targeting, A/B testing with statistical significance, and real-time leading KPI dashboards. For lagging KPIs, we provide the plumbing: standardized exposure events, webhooks, and native integrations that let your data team prove the business impact in their own tools.
 

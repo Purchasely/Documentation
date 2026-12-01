@@ -70,7 +70,9 @@ In other words, if your app already calls Placements, Placement-based campaigns 
 >
 > SDK 6.3.0 and later, on iOS, Android, React Native, Flutter and Cordova.
 
-A campaign can run an experiment: Purchasely assigns each user to one arm of the experiment. An arm can have no Screen. The SDK then gets a presentation of type `DEACTIVATED` and shows nothing.
+A campaign can run an [A/B test](ab-tests), called an experiment in the SDK: Purchasely assigns each user to one arm of the experiment (the control or a variant). An arm can have no Screen. The SDK then gets a presentation of type `DEACTIVATED` and shows nothing.
+
+The SDK stores the experiments of the user with their arm, and sends them with every purchase and every Custom Event. This list is erased when the user logs out.
 
 ## SDK events
 

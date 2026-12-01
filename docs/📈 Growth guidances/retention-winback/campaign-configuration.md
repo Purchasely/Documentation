@@ -1,9 +1,9 @@
 ---
 title: Campaign configuration
 excerpt: >-
-  Learn how to configure a Campaign: define the audience, set triggers and
-  placements, schedule start/end dates, tune capping parameters, select a Screen
-  or A/B test, and manage campaign priority.
+  Learn how to configure a Campaign: choose its Success KPI, define the
+  audience, set triggers and placements, schedule start/end dates, tune capping
+  parameters, select a Screen or run an A/B test, and manage campaign priority.
 deprecated: false
 hidden: false
 metadata:
@@ -15,9 +15,21 @@ next:
 ---
 This page walks you through every parameter available when creating or editing a [Campaign](campaigns).
 
-<Image align="center" border={true} src="https://files.readme.io/041da95b672929ce4eddf605022c013b89ffee90e1617472094d991735a85412-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-overview.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-overview.png" className="border" />
 
 <br />
+
+The form has seven sections: **1 · Brief**, **2 · Success KPI**, **3 · Scheduling**, **4 · Who**, **5 · Where or when**, **6 · What** and **7 · Advanced parameters** (only with an A/B test). A panel beside the form (below it on a narrow window) sums up the configuration: traffic split, measurement and lifecycle.
+
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-summary.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-summary.png" className="border" />
 
 # Name and ID
 
@@ -25,21 +37,89 @@ Set the name and ID of your campaign. Both are used to track performance within 
 
 💡 Adding a **category** lets you better organize the list of campaigns.
 
+The section **1 · Brief** also lets you write down the objective of the campaign, a quick description, your assumptions, the expected learnings and the expected impact. These fields are optional. They keep the reason for the campaign next to its results.
+
+# Success KPI
+
+In the section **2 · Success KPI**, choose the metric that tells whether this campaign works:
+
+| Success KPI               | What it measures                                                              |
+| :------------------------ | :---------------------------------------------------------------------------- |
+| No KPI                    | Nothing: the campaign only reports its views and the built-in KPIs.           |
+| Conversion to Offer Price | Users who start a free trial, an intro offer, a promotional offer or a promo code. |
+| Conversion to Full Price  | Users who pay the regular price.                                              |
+| One-Time Purchase         | Purchases of consumables and non-consumables.                                 |
+| Total Revenue             | Revenue generated.                                                            |
+| ARPU                      | Revenue divided by the number of unique viewers.                              |
+| ARPPU                     | Revenue divided by the number of paying users.                                |
+| Custom event              | One of your [Custom Events](custom-events): select the event in a second field. Requires the **Extended Targeting** add-on. |
+
+A draft can leave the Success KPI empty.
+
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-success-kpi.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-success-kpi.png" className="border" />
+
+## Attribution window
+
+The attribution window says how long after the user saw the campaign a KPI event (a purchase or a Custom Event) still counts for the campaign.
+
+| Attribution window         | The KPI event counts when                                                      |
+| :------------------------- | :----------------------------------------------------------------------------- |
+| Direct only                | it happens right after a Screen of the campaign                                |
+| D+1, D+3, D+7, D+30, D+90  | it happens within 1, 3, 7, 30 or 90 days after the user last saw the campaign  |
+
+_Example: with D+7, a user sees the Screen of the campaign on Monday, closes it, and subscribes on Thursday from another Screen. The purchase counts for the campaign. With Direct only, it does not._
+
+Choose the window before you start the campaign: it cannot be changed once the campaign runs.
+
+> 📘 The attribution window applies to campaigns without A/B test
+>
+> With an A/B test, the form shows no attribution window. The variants are compared with each other over the same period: a purchase or a Custom Event counts for the variant of the user as long as the test runs.
+
+> ⚠️ **SDK versions**
+>
+> * A window of 1 day or more, and a Custom Event as Success KPI, are measured on SDK 6.3.1 and later.
+> * On earlier SDK versions, every user still gets the campaign, but only the purchases made right after its Screen are counted, whatever the window. A Custom Event is not counted.
+>
+> The form tells you when a Success KPI is measured on SDK 6.3 or later only, with the share of your app starts on these versions.
+
 # WHO — Audience
 
 Choose the [Audience](audiences) you would like to target with this campaign.
 
-<Image align="center" border={true} src="https://files.readme.io/39f15535bfa0e07b78da0bb8dd36249eebe44661cc65c629cbf5d5d0bea21add-who.gif" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-who.png`
 
-If you haven't configured the desired audience yet, click `+ Create new audience` and define it directly from the modal.
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-who.png" className="border" />
+
+In the section **4 · Who**, select an existing Audience, or combine user attributes directly in the campaign. With no condition, the campaign targets everyone.
+
+Rules written in the campaign apply to this campaign only. Click **Save as a rule-based audience** if you plan to reuse them in another campaign.
 
 # WHEN — Trigger, scheduling and capping
 
 The **WHEN** section controls trigger-based delivery. It determines **when** the campaign fires in response to an event, and how often a user can see it.
 
+In the form, the section **5 · Where or when** asks you to choose the trigger of the campaign:
+
+* **Placement display**: the campaign runs when the app displays one of the selected Placements. No capping. See [WHERE — Placements](#where--placements).
+* **Event**: the campaign runs when a built-in or custom event is tracked. Capping applies.
+
+The start and end dates are in the section **3 · Scheduling**.
+
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-trigger-event.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-trigger-event.png" className="border" />
+
 ## Trigger
 
-By default, a campaign starts when the `APP_STARTED` event is triggered. This event occurs:
+With the **Event** trigger, a campaign can start when the `APP_STARTED` event is triggered. This event occurs:
 
 * When the app is launched for the first time.
 * After the app is restarted following termination by the operating system (typically due to prolonged inactivity).
@@ -48,6 +128,8 @@ By default, a campaign starts when the `APP_STARTED` event is triggered. This ev
 > ℹ️ Custom Events as triggers (SDK 6.2.0 and later)
 >
 > From SDK 6.2.0 on iOS, Android, React Native, Flutter and Cordova, you can also select one of your [Custom Events](custom-events) as the trigger, with optional conditions on its properties. The same dates, capping and consent rules apply. With an older SDK, `APP_STARTED` is the only trigger.
+>
+> Custom Events are part of the **Extended Targeting** add-on. If it is not enabled on your account, click **Request access** in the **Custom Events** section of the Console.
 
 ## Scheduling (start & end date)
 
@@ -63,7 +145,11 @@ Control how often the campaign is displayed to prevent overexposure and user fat
 
 _Example: If set to trigger every 3 sessions, the campaign will appear at most once every 3 app launches._
 
-<Image align="center" border={true} src="https://files.readme.io/79a76de98e475eeb7b6f87a7cf4502b584181da11166167e052555be65036a62-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-frequency-cap-session.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-frequency-cap-session.png" className="border" />
 
 Note: the SDK generates a new session after 30 minutes of inactivity.
 
@@ -71,7 +157,11 @@ Note: the SDK generates a new session after 30 minutes of inactivity.
 
 _Example: If set to a 2-day interval, the campaign will not be shown again until at least 48 hours have passed since the last display._
 
-<Image align="center" border={true} src="https://files.readme.io/eac0d395868e99e591d7f9062d723345a35d57545e56d88ebb2b9edfb0a1e008-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-frequency-cap-period.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-frequency-cap-period.png" className="border" />
 
 ## Impression cap
 
@@ -79,7 +169,11 @@ Restricts the total number of times a user can see the campaign throughout its e
 
 _Example: If set to 3, the campaign will not be displayed to a user after they have seen it three times, regardless of trigger or frequency cap settings._
 
-<Image align="center" border={true} src="https://files.readme.io/131318f1eb1915ffaf86d87db20f74746d78bd086982a539b789fbfb986ff9cc-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-impression-cap.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-impression-cap.png" className="border" />
 
 ## Exposure window
 
@@ -89,7 +183,11 @@ It can be combined with a [countdown](countdown) component integrated into the C
 
 _Example: If set to 24 hours, the campaign will only be available to a user for 24 hours after their first exposure, even if the overall campaign period is longer._
 
-<Image align="center" border={true} src="https://files.readme.io/d8a6662f73141d9eb4541c10a897b8115b2d43113764eebd1e6cec850129e14e-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-exposure-window.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-exposure-window.png" className="border" />
 
 > ⚠️ **Capping applies to trigger-based delivery only**
 >
@@ -103,7 +201,11 @@ The **WHERE** section lets you associate the campaign with one or more [Placemen
 
 When a Placement is called by your app, the SDK evaluates every campaign targeting that Placement. If the current user matches the campaign's audience, the campaign's screen is displayed instead of the Placement's default rules.
 
-<Image align="center" border={true} src="https://files.readme.io/89cb51ce1236cf73fdfbf059f05faf0901282576dfed1528fc3462d7ea763642-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-where-or-when.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-where-or-when.png" className="border" />
 
 <br />
 
@@ -124,21 +226,42 @@ In other words, campaigns associated with a Placement **override** the Placement
 
 # WHAT — Screen or A/B test
 
-In this section you select the Screen to be displayed, or configure an A/B test.
+In this section you select the Screen or the Flow to be displayed, or configure an A/B test.
 
 The Screen does not need to be a paywall — it can also be an onboarding screen, a user survey, or any other type of Purchasely Screen.
 
-For an A/B test, it can be either a UI or a Price A/B test.
+When the campaign has several Placements or several events, choose **Same content for all**, or **Specific per placement** / **Specific per event** to show a different content on each of them.
 
-<Image align="center" border={true} src="https://files.readme.io/4b17afabacd455129049496f3408d5a87f06c5e46308b2fba51ae0082883408c-Screen_Recording_2025-03-17_at_09.15.05.gif" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-what.png`
 
-Once you are done with your setup, click the **Start** button at the bottom of the page to activate the campaign.
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-form-what.png" className="border" />
 
-The results of an A/B test can be consulted in the [A/B test section of the Console](https://console.purchasely.io/ab-tests).
+## Run an A/B test on the campaign
+
+Switch on **Run an A/B test on this campaign** to compare a control with one or more variants. The Success KPI of the campaign decides the winner.
+
+* Off: a plain campaign. Everyone in the Audience gets the same experience, with no comparison.
+* On: you set a control and variants, their weights and what each of them shows: a Screen, a Flow, nothing, or the default experience.
+
+The A/B test can be an **In-App experience** test (a Screen or a Flow per variant) or an **In-App pricing** test (a set of offerings per variant).
+
+The switch can only be changed while the campaign is a draft. The variants, the randomization and the exclusions are described in [Configuring an A/B test](ab-test-configuration#create-an-ab-test-from-a-campaign).
+
+Once you are done with your setup, click **Start campaign** (**Start A/B test** when the A/B test is on) to activate the campaign, or **Save as draft** to come back to it later.
+
+The results of the A/B test are in the **KPIs** tab of the campaign: see [Identifying your A/B test winner](ab-test-results). The results of legacy A/B tests stay in the [A/B test section of the Console](https://console.purchasely.io/ab-tests).
 
 ## What can be changed after a campaign is started?
 
 Once a campaign has been started, you can still adjust the capping parameters (**start/end date & time**, **frequency cap**, **impression cap**, **exposure window**) and the associated **Placements**, but you **cannot change** the campaign's **name**, **ID**, **Audience**, or **Screen**.
+
+The **attribution window** is also frozen as soon as the campaign starts: changing it while the campaign runs would mix results measured with two different windows.
+
+When the campaign runs an A/B test, the **Success KPI**, the **Audience**, the **Placements or events** and the **variants** are frozen until the test ends. You can still edit the brief and the end date.
+
+A stopped campaign cannot run again. Its numbers stay available in its **KPIs** tab.
 
 # Campaign prioritization
 
@@ -148,15 +271,33 @@ If a campaign is currently capped for a user, the SDK automatically moves to the
 
 You can reorder campaigns by drag-and-dropping them in the desired order. Campaigns higher in the list have a higher priority.
 
-<Image align="center" border={true} src="https://files.readme.io/d4203fd8d566dce53a10e4907f5f25b0583b8af691da0dd4db42fad5e34d0f6f-campaigns_prioritization.gif" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaigns-list-priority.png`
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaigns-list-priority.png" className="border" />
+
+# Holdout
+
+The holdout is the share of your users that no campaign reaches. It lets you measure what all your campaigns bring together. It is a setting of the app, not of a campaign, and its default value is 5 %: see [Set the holdout of your app](measuring-experiment-impact#set-the-holdout-of-your-app).
 
 # Following campaign results
 
 The Campaigns feature allows you to follow monetization KPIs for each campaign you create.
 
-<Image align="center" border={true} src="https://files.readme.io/252364ade6b6fb37d613e910d2886464932fc7216e32f23bf75178d6911cae12-image.png" className="border" />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-kpis-tab.png` (no capture from production yet: needs a running campaign created with the new form)
+
+<Image align="center" border={true} src="TODO-NICO-UPLOAD/campaign-kpis-tab.png" className="border" />
 
 The KPIs include the number of Screens displayed, Unique Viewers, Conversions, and Aggregated Revenue. Here is how each one is computed.
+
+The **KPIs** tab of a campaign also shows its **Success KPI**, day by day and by Placement or event. Without A/B test, the Success KPI counts the events that fall in the [attribution window](#attribution-window) of the campaign.
+
+> 📘 No control group without an A/B test
+>
+> Without an A/B test, these numbers show what happened while the campaign ran, not what it caused. To measure the impact of a campaign, run an A/B test with a **NONE** or a **Default experience** control. See [Configuring an A/B test](ab-test-configuration#create-an-ab-test-from-a-campaign).
 
 ## Screens displayed
 

@@ -17,6 +17,10 @@ The **Campaigns** feature lets you create powerful no-code automations that disp
 
 **⚠️ The minimum SDK version required to use this feature is 5.1.0**
 
+> 📘 What SDK 6.3 adds to Campaigns
+>
+> A campaign runs on every SDK version from 5.1.0. SDK 6.3 makes it more powerful: A/B tests started from the campaign that also count the purchases made later, variants that show nothing, [Custom Events](custom-events) as Success KPI and an attribution window. See [What's new with SDK v6.3?](ab-tests#whats-new-with-sdk-v63)
+
 # Why use Campaigns?
 
 Campaigns give you a centralized place to orchestrate **what** your users see, **who** sees it, and **when** or **where** it appears — without touching your codebase.
@@ -39,6 +43,14 @@ Combine Campaigns with [Audiences](audiences) to build precise targeting strateg
 
 Each campaign comes with built-in monetization KPIs — screens displayed, unique viewers, conversions (offer, regular, OTP), and aggregated revenue — so you can evaluate performance at a glance and iterate quickly.
 
+Each campaign also has its own **Success KPI**: the metric that tells whether the campaign works. It can be a purchase KPI or one of your [Custom Events](custom-events).
+
+> 📘 Extended Targeting add-on
+>
+> Custom Events are part of the **Extended Targeting** add-on. You need it to use a Custom Event as the trigger or as the Success KPI of a campaign.
+
+A/B tests now start from a campaign: switch on **Run an A/B test on this campaign** to compare several variants with a control, and let the Success KPI decide the winner. See [Running A/B tests](ab-tests).
+
 # How Campaigns work
 
 For each campaign you define:
@@ -46,9 +58,10 @@ For each campaign you define:
 1. **WHO** — the [Audience](audiences) to target.
 2. **WHEN** — an event trigger (e.g. `APP_STARTED`) with scheduling and capping parameters.
 3. **WHERE** _(new)_ — one or more [Placements](displaying-screens-placements) where the campaign should appear.
-4. **WHAT** — the [Screen](screens) to display, or an [A/B test](ab-tests) to run.
+4. **WHAT** — the [Screen](screens) or the Flow to display, or an [A/B test](ab-tests) to run between several variants.
+5. **SUCCESS KPI** — the metric that tells whether the campaign works and, without A/B test, its attribution window.
 
-A campaign can use a trigger, Placements, or both at the same time, giving you full flexibility over how and where it is delivered.
+A campaign is delivered either on Placements or on an event trigger: you choose one of the two in the form.
 
 > 📘 **Trigger vs. Placement behavior**
 >
@@ -59,6 +72,7 @@ A campaign can use a trigger, Placements, or both at the same time, giving you f
 
 | Page                                                    | Description                                                                                                                               |
 | :------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------- |
-| [Campaign configuration](campaign-configuration)        | Step-by-step guide to setting up a campaign: audience, triggers, placements, scheduling, capping, screens, A/B tests, and prioritization. |
+| [Campaign configuration](campaign-configuration)        | Step-by-step guide to setting up a campaign: Success KPI, audience, triggers, placements, scheduling, capping, screens, A/B tests, and prioritization. |
+| [Configuring an A/B test](ab-test-configuration)        | How to run an A/B test from a campaign: variants, weights, randomization and exclusions.                                                  |
 | [Campaign SDK implementation](campaigns-implementation) | What you need to do in your app code to allow campaigns to display.                                                                       |
 | [Campaign use cases](campaigns-use-cases)               | Ready-made examples: conversion offers, retention strategies, win-back flows, surveys, and more.                                          |

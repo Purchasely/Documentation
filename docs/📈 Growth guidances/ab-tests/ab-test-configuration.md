@@ -1,8 +1,8 @@
 ---
 title: Configuring an A/B test
 excerpt: >-
-  This page provides a step-by-step guide to launching a price or UI A/B test
-  and analyzing the data.
+  This page provides a step-by-step guide to launching an A/B test from a
+  campaign.
 deprecated: false
 hidden: false
 metadata:
@@ -14,120 +14,111 @@ next:
 ---
 A/B testing paywalls are a great way to grow your business by minimizing risks and measuring the impact of changes. 
 
-1. [Create a new UI A/B Test](#create-a-new-ui-ab-test)
-2. [Create a new Price A/B test](#create-a-new-price-ab-test)
-
-> 🚧 **Prerequisites**
+> 🚧 Legacy A/B tests are deprecated
 >
-> You should have: 3.2 SDK version or above
->
-> Minimum of 1 placement and 2 Paywalls (Paywall published)
+> The A/B tests created from the **A/B Tests** section of the Console are deprecated. Those that run keep running, and their results stay available in that section. This documentation describes the A/B tests started from a campaign.
 
-## Create a new UI A/B Test
+## Create an A/B test from a campaign
 
-### A/B test set up
+An A/B test is an option of a [Campaign](campaigns). See [What's new with SDK v6.3?](ab-tests#whats-new-with-sdk-v63) for what it brings.
 
-In Purchasely Console, Click on A/B Test --> you can either click on Start your first A/B test or New A/B Test.
+1. In the Purchasely Console, open **Campaigns** and click **New campaign**. In the **A/B Tests** section, the button **New A/B test campaign** opens the same form, with the A/B test already switched on.
+2. Fill the campaign as described in [Campaign configuration](campaign-configuration): brief, Success KPI, scheduling, Audience, Placements or trigger event.
+3. Set the A/B test in the section **6 · What**, as described below.
 
-Provide the mandatory fields- Name, ID, and Placement. You can add a short description of the A/B test created. 
+### Switch the A/B test on
 
-**Name & ID**: both have to be unique.
+In the section **6 · What**, switch on **Run an A/B test on this campaign**. The switch can only be changed while the campaign is a draft.
 
-**Tags**:  Adding a tag is recommended but optional. It enables you to group your A/B tests for better organization. Clicking on tags allows you to view all related A/B tests. You have the flexibility to create as many tags as you need or utilize existing ones.
+Then choose the **A/B test type**:
 
-**Description**: a short phrase about the test.
+* **In-App experience**: a Screen or a Flow per variant, displayed in the app.
+* **In-App pricing**: a set of dynamic offerings per variant, applied in the app.
 
-**Type**: choose the type as UI
-
-⚠️ You need to choose between UI and Price to avoid mixing different things in your variations which would lead to uninterpretable results.
-
-**Placement**: Only one placement can be selected per test. If the Placement was already chosen for another test, it can't be used for another test.
-
-**Audience**: choose the audience you would like to run this test on. 
-
-> 🚧 Warning
->
-> You can't run multiple A/B tests for the combination of same Audience and Placement
-
-<Image align="center" className="border" border={true} src="https://files.readme.io/c069448-image.png" />
+⚠️ Do not mix UI and price changes in one test: the results would be uninterpretable.
 
 ### Variant set up
 
-Select paywalls for the A/B/C test respectively
+An A/B test has one **control** and at least one variant. Every variant is measured against what the control users get.
 
-**ID**- is created by default.
+**ID**: unique in the A/B test.
 
-**Weight**- is assigned by default.
+**Weight**: the share of the users of the Audience who get this variant. The weights must total 100. Click **Equalize** to split them evenly.
 
-**Paywall**- you can choose any paywall that you have already created.
+**Type**: what the users of this variant get.
 
-**Total weight**- your total weightage for all the tests you have created should be equivalent to 100. You can click on equalize to make them=100.
+| Type               | What the users get                                                                                                                                                    | Available for        |
+| :----------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------- |
+| Screen or Flow     | The Screen or the Flow you select.                                                                                                                                    | Control and variants |
+| NONE               | Nothing: the campaign takes the slot and shows no Screen. On a Placement, the Placement is displayed empty; the Audience rules and the other campaigns do not apply. | Control and variants |
+| Default experience | Exactly what they would get without this campaign: the next eligible campaign, else the rules of the Placement.                                                       | Control only         |
 
-You can click on **Save as a draft** and **Start A/B test** whenever you are ready to run it. 
+Use **NONE** or **Default experience** to measure whether an experience is worth showing at all.
 
-<Image align="center" className="border" border={true} src="https://files.readme.io/7624d64-image.png" />
+When the campaign has several Placements or several events, choose between **Same content for all** and **Specific per placement** (or **Specific per event**), to give each variant its own content on each of them.
 
-<br />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-ab-test-variants.png`
+
+<Image align="center" className="border" border={true} src="TODO-NICO-UPLOAD/campaign-form-ab-test-variants.png" />
+
+> 🚧 Variants that only run on SDK 6.3 or later
+>
+> An A/B test with a **NONE** or a **Default experience** variant only runs on SDK 6.3 or later. Users on earlier SDK versions are left out of the test and get what they would get without the campaign. The form shows the share of your app starts on SDK 6.3 or later.
+
+### Success KPI
+
+The Success KPI of the campaign, in the section **2 · Success KPI**, decides the winner:
+
+* **Conversion to Offer Price**, **Conversion to Full Price**, **One-Time Purchase**, **Total Revenue**, **ARPU** or **ARPPU**: the test runs on every SDK version. On SDK versions before 6.3, only the purchases made right after the Screen are counted.
+* **Custom event**: the test only runs on SDK 6.3 or later. Custom Events are part of the **Extended Targeting** add-on.
+
+A campaign with an A/B test has no attribution window. A purchase or a Custom Event counts for the variant of the user as long as the test runs.
+
+### Advanced parameters
+
+The section **7 · Advanced parameters** sets how this A/B test interacts with the other A/B tests of the app.
+
+**Randomization**: how users are split between the control and the variants.
+
+* **Independent** (default, and right for most tests): the test uses its own randomization key. Where a user lands in this test is unrelated to where they land in any other test.
+* **Synchronized with a group**: all the tests of the group share the same randomization key. With the same split, a user lands in the same variant across those tests. Use it when tests must be read together, like a price test and its paywall test.
+
+**Exclusions**: the A/B tests whose users must not enter this one. Select all the tests that you consider not compatible with it, running or finished.
+
+* The exclusion is mutual: the users exposed to this campaign are also excluded from the selected campaigns.
+* Being in the control counts as an exposure.
+* A skipped user is treated like a user who does not match the Audience: the campaign is ignored for them.
+* The SDK keeps the list of the A/B tests of a user on the device. It is erased when the user logs out and when the app is reinstalled.
+
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-ab-test-advanced-parameters.png`
+
+<Image align="center" className="border" border={true} src="TODO-NICO-UPLOAD/campaign-form-ab-test-advanced-parameters.png" />
+
+### Start, stop or cancel the A/B test
+
+Click **Save as draft** to keep working on it, and **Start A/B test** whenever you are ready to run it.
+
+* **While the test runs**, the Success KPI, the Audience, the Placements or events and the variants are frozen. You can still edit the brief and the end date. An A/B test with an end date completes at that date.
+* **Stop A/B test**: the campaign stops serving every variant, and users get what they would get without it. Its numbers and its verdict stay visible in the **KPIs** tab.
+* **Cancel A/B test**: for a test that is not valid (wrong setup, bug, split that does not match the weights). The campaign stops serving every variant and the results are not analysed.
+
+A stopped or cancelled campaign cannot run again.
+
+The results are described in [Identifying your A/B test winner](ab-test-results).
 
 ***
-
-## Create a new price A/B Test
-
-To create a new price A/B test, you need to meet the following prerequisites:
-
-> 📘 Note
->
-> Please make sure that you have more than one plan in the Products and Plan section in order to perform a price A/B test.
-
-### A/B test set up
-
-In the Purchasely Console and click on the A/B Test section. From there, you have two options to start the process: Start your first A/B test or select New A/B Test.
-
-To create your new price A/B test, be sure to provide the mandatory fields such as Name, ID, and Placement. Additionally, you can include a brief description of the A/B test you're creating.
-
-**Name and ID**: both need to be unique.
-
-**Description**: provide a short phrase to describe the test.
-
-**Tags**: Adding a tag is recommended but optional. It enables you to group your A/B tests for better organization. Clicking on tags allows you to view all related A/B tests. You have the flexibility to create as many tags as you need or utilize existing ones.
-
-**Type**: choose the test type as Price. It's important to avoid mixing UI and price variations as it may lead to confusing and uninterpretable results.
-
-**Placement**: only one placement can be selected per test. The same placement can’t be used for more than one test.
-
-**Audience**: select the audience you want to run this test on.
-
-**Paywall**: choose the paywall you want to run this test on. 
-
-<Image align="center" className="border" border={true} src="https://files.readme.io/4007a37-image.png" />
-
-### Variant set up
-
-Select plans for the A/B/C test variants, respectively
-
-**ID** is created by default
-
-**Weight** is assigned by default and can be customized as needed
-
-**Plans used:** these are the plans you chose for this paywall in the paywall builder. 
-
-> 🚧 Warning:
->
-> If you would like to change the plans for Variant A, you should do it from the paywall builder
-
-**Replaced by**: For variant B, select the plans you want to replace the plans in variant A with.
-
-You can click on **Save as a draft** and **Start A/B test** whenever you are ready to run it.
-
-<Image align="center" className="border" border={true} src="https://files.readme.io/868d56a-image.png" />
-
-<br />
-
-<br />
 
 ## Things to review before you launch a Price A/B test:
 
 ### 5 Dos of Price A/B test
+
+> 📘 Note
+>
+> Please make sure that you have more than one plan in the Products and Plan section in order to perform a price A/B test.
 
 Before launching your price A/B test, there are a few important things to review to ensure the test runs smoothly. Here are some tips to consider:
 

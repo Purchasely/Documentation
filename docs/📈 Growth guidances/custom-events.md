@@ -22,11 +22,24 @@ next:
   Custom Events are available from version **6.2.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**. An older SDK sends no Custom Event and ignores the campaigns and the Screen actions that use them.
 </Callout>
 
+<Callout icon="📘" theme="info">
+  ### Extended Targeting add-on
+
+  Custom Events are part of the **Extended Targeting** add-on. The add-on contains two features:
+
+  * **Custom Events** (this page): your app tells the SDK what users do. In the Console, you decide which actions display a Screen or a Flow, for which Audience and how often. A Custom Event can also be the Success KPI of a campaign or of an A/B test.
+  * **[Custom Audiences](custom-audiences-api)**: the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
+
+  If the add-on is not enabled on your account, open **Targeting > Custom Events** in the Console and click **Request access**, or contact your Purchasely account manager.
+</Callout>
+
 A Custom Event is a business event of your app, for example `ARTICLE_READ`, `ARTICLE_SHARED` or `CHECKOUT_STARTED`. With Custom Events, you can:
 
-* **Trigger a campaign** when the event fires, and filter on the properties of the event.
-* **Send the event from a Screen** with the **Track event** action, without app code.
-* **Measure the event** as the primary KPI of an experiment.
+* **Trigger a campaign at the right moment**: when a user completes the onboarding, taps a locked feature or reads a third article.
+* **Change a rule without an app release**: once your app sends its events, you pick the trigger, the Audience and the capping in the Console.
+* **Target more precisely**: filter a trigger on the properties of the event, like `category = sport`, and build Audiences on how many times and how recently a user triggered an event.
+* **Measure the event** as the Success KPI of a campaign or of an A/B test.
+* **Send the event from a Screen** with the **Emit event** action, without app code.
 
 This page uses one example from start to end: a news app sends `ARTICLE_READ` when the user reads an article, and `ARTICLE_SHARED` when the user shares it.
 
@@ -34,7 +47,7 @@ This page uses one example from start to end: a news app sends `ARTICLE_READ` wh
 
 A property is a value that an event sends, for example the id of the article. You declare a property **once for the app**. Then you link it to each event that sends it. Two events can use the same property.
 
-Open **Targeting > Events** in the [Purchasely Console](https://console.purchasely.io) and select the **Properties** tab.
+Open **Targeting > Custom Events** in the [Purchasely Console](https://console.purchasely.io) and select the **Properties** tab.
 
 1. Type the name of the property.
 2. Select its type: `string`, `int`, `float`, `bool`, `date` or `array of strings`.
@@ -57,7 +70,7 @@ The **Events** column shows the events that use each property. In this example, 
 
 # 2. Create the event
 
-In **Targeting > Events**, click **New Custom Event**.
+In **Targeting > Custom Events**, click **New Custom Event**.
 
 1. Type the **Name** of the event. Use the exact name that your app sends. The SDK compares names exactly, case and spaces included: `ARTICLE_READ` and `article_read` are two different events.
 2. Optionally, click the color button to select the color of the event in the Console, and add **Tags** to sort your events.
@@ -174,7 +187,7 @@ Custom Events have their own queue and their own retries. They never reach your 
 
 There are two ways to start:
 
-* On the card of the event, in **Targeting > Events**, click **Map with a new campaign**. The Console opens a new campaign with the event already selected as the trigger.
+* On the card of the event, in **Targeting > Custom Events**, click **Map with a new campaign**. The Console opens a new campaign with the event already selected as the trigger.
 * In a [campaign](campaign-configuration), turn on the **When** section and select the event in **Trigger**.
 
 The **Trigger** list contains `APP_STARTED`, the SDK events that can be triggers, and your Custom Events. You can select more than one event: the campaign starts when one of them fires.
@@ -217,23 +230,35 @@ A Custom Event never opens the campaigns of a Purchasely event that has the same
 
 # 5. Send the event from a Screen
 
-The **Track event** [action](action-types#track-event) of the Screen Composer sends one of your Custom Events when the user taps a component. You do not need app code for this action.
+The **Emit event** [action](action-types#emit-event) of the Screen Composer sends one of your Custom Events when the user taps a component. You do not need app code for this action.
 
 1. In the Screen Composer, select the component, for example a button.
-2. In **On tap > Action**, select **Track event**.
+2. In **On tap > Action**, select **Emit event**.
 
 
-<Image src="https://files.readme.io/15200e381c4a1626c677a1fd91b8350522374da4d2dc5f4c6ebc91b9a54d543e-9-action-list.png" align="center" caption="The Track event action in the Action list" border={true} />
+> ❗️ TODO Nico
+>
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
+
+<Image src="https://files.readme.io/15200e381c4a1626c677a1fd91b8350522374da4d2dc5f4c6ebc91b9a54d543e-9-action-list.png" align="center" caption="The Emit event action in the Action list" border={true} />
 
 
 3. In **Custom event**, select the event.
 
 
-<Image src="https://files.readme.io/878b5d1d7097049916182e5498a825a39268ed457e517a09336fd26cc088b5c6-10-select-custom-event.png" align="center" caption="Select the custom event of the Track event action" border={true} />
+> ❗️ TODO Nico
+>
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
+
+<Image src="https://files.readme.io/878b5d1d7097049916182e5498a825a39268ed457e517a09336fd26cc088b5c6-10-select-custom-event.png" align="center" caption="Select the custom event of the Emit event action" border={true} />
 
 
 4. Optionally, select a **Second action**, for example **Close/Back**.
 
+
+> ❗️ TODO Nico
+>
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
 
 <Image src="https://files.readme.io/3326eb19ae01f4d5cfac0cb5a5abe0cb0d411a7c2259de0641d70092e8120a6a-11-track-event-action.png" align="center" caption="A Learn More button that sends ARTICLE_READ and then closes the Screen" border={true} />
 
@@ -244,15 +269,35 @@ The **Track event** [action](action-types#track-event) of the Screen Composer se
 * This action never blocks the actions next to it. A button that tracks an event and then purchases still closes the paywall after the purchase.
 * An SDK older than 6.2 ignores this action and sends nothing.
 
-# 6. Measure the event in an experiment
+# 6. Measure the event as a Success KPI
 
-When you create an experiment, the **Primary KPI** step lists your Custom Events under **Custom Events**. Select one to make it the metric that determines the winner. In this example, the experiment measures the number of shared articles.
+A Custom Event can be the **Success KPI** of a [Campaign](campaigns): the metric that tells whether the campaign works. When the campaign runs an [A/B test](ab-tests), the Success KPI decides the winner.
 
+1. Open **Campaigns** and create a campaign.
+2. In the section **2 · Success KPI**, select **Custom event**.
+3. Select the event in the list. In this example, the campaign is measured on the articles viewed.
 
-<Image src="https://files.readme.io/4e00921ad673124376d5ce62c03f6afdea71b686ff9a8766395f568fb9266ac6-12-experiment-kpi.png" align="center" caption="The Primary KPI step of an experiment, with ARTICLE_SHARED selected" border={true} />
+> ❗️ TODO Nico
+>
+> Image to insert here: `campaign-form-success-kpi-custom-event.png`
 
+<Image src="TODO-NICO-UPLOAD/campaign-form-success-kpi-custom-event.png" align="center" caption="The Success KPI section of a campaign, with a Custom Event selected" border={true} />
 
-<br />A **Local experiment** can also target your Custom Events in its **When** section, the same way as a campaign trigger. Refer to [Measuring experiment impact](measuring-experiment-impact) for more details.
+What the Console counts depends on the campaign:
+
+* **With an A/B test**: for the control and for each variant, the users who sent the event while the test runs. Each variant gets its probability to beat the control. See [Identifying your A/B test winner](ab-test-results).
+* **Without an A/B test**: the events sent within the [attribution window](campaign-configuration#attribution-window) of the campaign.
+
+<Callout icon="🚧" theme="warn">
+  ### SDK versions
+
+  Sending a Custom Event needs SDK 6.2.0 or later. Measuring it as a Success KPI needs a more recent SDK:
+
+  * **With an A/B test**: SDK 6.3 or later. Users on earlier versions are left out of the test.
+  * **Without an A/B test**: SDK 6.3.1 or later. On earlier versions, users still get the campaign, but the event is not counted.
+</Callout>
+
+The other settings of the campaign are described in [Campaign configuration](campaign-configuration) and in [Configuring an A/B test](ab-test-configuration).
 
 # 7. Best practices with more than one analytics tool
 
@@ -309,7 +354,7 @@ With one class, a new tool needs one change only, and no screen forgets a tool.
 
 ## Declare in Purchasely only the events that you use
 
-Declare in the Console only the events that you need for a campaign trigger, a trigger filter or an experiment KPI. The tracking class can send all the events to Purchasely: the SDK sends only the declared events and ignores the other events.
+Declare in the Console only the events that you need for a campaign trigger, a trigger filter or a Success KPI. The tracking class can send all the events to Purchasely: the SDK sends only the declared events and ignores the other events.
 
 Do not send a Purchasely SDK event again with `emit`. The **Trigger** list of a campaign already contains the SDK events that can be triggers.
 
@@ -333,8 +378,8 @@ The same action can reach your analytics tool by more than one path:
 
 For each event, use one path only. For example, if Purchasely sends the purchase server events to Amplitude, do not also send a purchase event to Amplitude from your app.
 
-## Know the limit of the Track event action
+## Know the limit of the Emit event action
 
-The **Track event** action of a Screen sends the event to Purchasely only. Your app receives no signal: the action does not go to your action interceptor or to your event listener. If you also need this event in another tool, send it from your app with your tracking class, not with this action.
+The **Emit event** action of a Screen sends the event to Purchasely only. Your app receives no signal: the action does not go to your action interceptor or to your event listener. If you also need this event in another tool, send it from your app with your tracking class, not with this action.
 
 <br />
