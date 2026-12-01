@@ -9417,7 +9417,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/mau_reports": {
       "get": {
-        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today.\n\n- Always monthly: takes no `date_range`, `periodicity` or filter.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are never summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: do not sum it across months.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today, or over `date_range` when you give one.\n\n- Always monthly: takes no `periodicity` or other filter.\n- `date_range` is optional and starts no earlier than 2025-06-01, the first day with data. Without it, the window is the last 12 months.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are never summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: do not sum it across months.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_mau_reports",
         "parameters": [
           {
@@ -9428,6 +9428,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Optional two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive. Defaults to the last 12 months. Data starts on 2025-06-01. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "example": [
+              "2026-10-01",
+              "2026-10-25"
+            ],
+            "explode": true,
+            "in": "query",
+            "name": "date_range[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
           },
           {
             "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
@@ -23289,9 +23307,27 @@
     },
     "/management/v1/dashboard_v2/mau_reports": {
       "get": {
-        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today.\n\n- Always monthly: takes no `date_range`, `periodicity` or filter.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are never summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: do not sum it across months.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today, or over `date_range` when you give one.\n\n- Always monthly: takes no `periodicity` or other filter.\n- `date_range` is optional and starts no earlier than 2025-06-01, the first day with data. Without it, the window is the last 12 months.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are never summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: do not sum it across months.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_v2_mau_reports",
         "parameters": [
+          {
+            "description": "Optional two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive. Defaults to the last 12 months. Data starts on 2025-06-01. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "example": [
+              "2026-10-01",
+              "2026-10-25"
+            ],
+            "explode": true,
+            "in": "query",
+            "name": "date_range[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
           {
             "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
             "explode": true,
