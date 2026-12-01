@@ -146,11 +146,7 @@ Purchasely supports this natively. The holdout is a setting of your app, not an 
 3. Set **Holdout (%)**: the share of your users that no campaign reaches, between 0 and 100. The default value is 5 %.
 4. Save your changes.
 
-> ❗️ TODO Nico
->
-> Image to insert here: `app-settings-holdout.png`
-
-<Image align="center" border={true} src="TODO-NICO-UPLOAD/app-settings-holdout.png" className="border" />
+<Image src="https://files.readme.io/643286202288103aab98510cde3588e4d1977070b3f5d54f6ab54f017f1fe31c-image.png" border={true} />
 
 How it works:
 
