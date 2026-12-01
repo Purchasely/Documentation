@@ -52,7 +52,7 @@ The different types of Actions that can be mapped with these elements are:
 8. [Promo code](#promo-code)
 9. [Close all](https://docs.purchasely.com/docs/action-types#close-all)
 10. [Open placement](https://docs.purchasely.com/docs/action-types#open-placement)
-11. [Track event](#track-event)
+11. [Emit Event](#emit-event)
 
 <br />
 
@@ -238,9 +238,9 @@ Open placement Action lets your text or button to Open a Placement from your cur
 
 <br />
 
-## Track event
+## Emit Event
 
-**Track event** Action sends one of your [Custom Events](custom-events) when the user taps the component. This action requires SDK 6.2.0 or later on iOS, Android, React Native, Flutter and Cordova.
+**Emit Event** Action sends one of your [Custom Events](custom-events) when the user taps the component. This action requires SDK 6.2.0 or later on iOS, Android, React Native, Flutter and Cordova.
 
 <Callout icon="📘" theme="info">
   ### Example
@@ -248,9 +248,13 @@ Open placement Action lets your text or button to Open a Placement from your cur
   You can measure a tap on a "Learn more" button as a success KPI of a paywall.
 </Callout>
 
-1. **Action**: Track event
+1. **Action**: Emit Event
 2. **Custom event**: choose a Custom Event that is declared in the Console.
 
+
+> ❗️ TODO Nico
+>
+> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit Event**.
 
 <Image src="https://files.readme.io/3326eb19ae01f4d5cfac0cb5a5abe0cb0d411a7c2259de0641d70092e8120a6a-11-track-event-action.png" alt="A Learn More button that sends ARTICLE_READ and then closes the Screen" align="center" border={true} />
 
