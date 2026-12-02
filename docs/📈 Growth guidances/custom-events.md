@@ -369,7 +369,7 @@ Keep one consent choice in your app, and apply it to all the tools. When the use
 The same action can reach your analytics tool by more than one path:
 
 * Your tracking class (your own events)
-* The Purchasely [UI/SDK events](ui-sdk-events-list) that your event listener sends to your tool
+* The Purchasely [UI/SDK events](ui-sdk-events-list) that your event lisj'atener sends to your tool
 * The Purchasely [server events](server-events) that an integration sends to your tool, for example a purchase or a renewal
 
 For each event, use one path only. For example, if Purchasely sends the purchase server events to Amplitude, do not also send a purchase event to Amplitude from your app.
