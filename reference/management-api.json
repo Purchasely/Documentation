@@ -511,7 +511,7 @@
         "x-required-scope": "setup.apps:view"
       },
       "patch": {
-        "description": "Update an application's settings and/or platform credentials.\n\n**Required scope:** `setup.apps:edit`",
+        "description": "Update an application's settings. Store platform credentials are set with platforms_create and platforms_update.\n\n**Required scope:** `setup.apps:edit`",
         "operationId": "patch_management_v1_applications_application_id",
         "parameters": [
           {
