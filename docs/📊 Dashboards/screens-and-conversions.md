@@ -56,9 +56,13 @@ Reading both together is the key insight: bars show your traffic volume, the lin
 
 | Metric                                      | Events counted as a conversion                                                                                   |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Overall conversion rate**                 | # `SUBSCRIPTION_STARTED` + # `SUBSCRIPTION_REACTIVATED`                                                          |
-| **Conversion rate to intro or promo offer** | # `INTRO_OFFER_STARTED` + # `TRIAL_STARTED` + # `PROMOTIONAL_OFFER_STARTED`                                      |
-| **Conversion rate to full price**           | # `INTRO_OFFER_CONVERTED` + # `TRIAL_CONVERTED` + # `PROMOTIONAL_OFFER_CONVERTED` + # `SUBSCRIPTION_REACTIVATED` |
+| **Overall conversion rate**                 | # `TRIAL_STARTED` + # `INTRO_OFFER_STARTED` + # `PROMOTIONAL_OFFER_STARTED` + # subscriptions purchased directly at full price (`SUBSCRIPTION_STARTED` without an offer) |
+| **Conversion rate to intro or promo offer** | # `TRIAL_STARTED` + # `INTRO_OFFER_STARTED` + # `PROMOTIONAL_OFFER_STARTED`                                      |
+| **Conversion rate to full price**           | # `TRIAL_CONVERTED` + # `INTRO_OFFER_CONVERTED` + # `PROMOTIONAL_OFFER_CONVERTED` + # subscriptions purchased directly at full price (`SUBSCRIPTION_STARTED` without an offer) |
+
+Each subscription is counted once in each metric, whatever the number of events it generated. A subscription that comes back or changes plan without an offer (`SUBSCRIPTION_REACTIVATED`, `SUBSCRIPTION_UPGRADED`, `SUBSCRIPTION_DOWNGRADED`, `SUBSCRIPTION_CROSSGRADED`) counts as a direct full-price purchase.
+
+Only subscriptions purchased from a Purchasely Screen, in production, are counted. Refer to [What is not counted as a conversion?](#what-is-not-counted-as-a-conversion).
 
 <br />
 
@@ -83,7 +87,7 @@ Break down the bars into segments:
 | -------------------- | --------------------------------------------------- |
 | **None**             | Single aggregated bar per period                    |
 | **Audience**         | Split by audience segment                           |
-| **Country**          | Split by user country                               |
+| **Country**          | Split by store country                              |
 | **Screen**           | Split by paywall screen                             |
 | **Placement**        | Split by where in the app the paywall was triggered |
 | **Platform**         | Split by iOS / Android                              |
@@ -130,7 +134,9 @@ Use the **Daily / Weekly / Monthly** selector to control the time resolution.
 
 ### Filters
 
-Click **Filters** to narrow the dataset. Standard filter options include Platform, Country, Screen, Placement, Audience, Plan, and A/B test.
+Click **Filters** to narrow the dataset. Filter options include Platform, Country, Screen, Placement, Audience, and A/B test. Plan is not a filter on this chart: it is available as a split of the secondary metric.
+
+The country is the store country of the user. When the store country is unknown, the country of the IP address is used.
 
 # Common use cases
 
@@ -162,6 +168,19 @@ The two charts use different attribution models.
 * In the **Screens & Conversions** chart, conversions are attributed using a **cohort model**: each conversion is tied to the date the user last viewed a paywall, not when the conversion actually took place.
 
   For example, if a user views a paywall on April 1st and their trial converts to a full-price subscription on April 8th, the Paid Subscription Movements chart will show the conversion on April 8th, while the Screens & Conversions chart will attribute it to April 1st. This is why the same conversion can appear on different dates depending on which chart you are looking at, and why totals for a given day or week will not match between the two charts.
+
+### What is not counted as a conversion?
+
+The chart measures the subscriptions purchased from your Purchasely Screens. The following are not counted:
+
+* purchases made outside a Purchasely Screen: your own paywall, the subscription page of the store, an offer code redeemed in the store;
+* one-time purchases (consumables and non-consumables);
+* purchases made on the web;
+* sandbox and test purchases;
+* subscriptions received through Family Sharing;
+* renewals.
+
+This is why the conversions of this chart can be lower than the subscription starts reported by App Store Connect, the Play Console or the Subscription Activations chart.
 
 ### Why is the Overall conversion rate not the sum of CVR to offer price and CVR to regular price?
 
