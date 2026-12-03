@@ -511,7 +511,7 @@
         "x-required-scope": "setup.apps:view"
       },
       "patch": {
-        "description": "Update an application's settings. Store platform credentials are set with platforms_create and platforms_update.\n\n**Required scope:** `setup.apps:edit`",
+        "description": "Update an application's settings. Configure store credentials on the corresponding platform.\n\n**Required scope:** `setup.apps:edit`",
         "operationId": "patch_management_v1_applications_application_id",
         "parameters": [
           {
@@ -792,7 +792,7 @@
                               "additionalProperties": {
                                 "type": "string"
                               },
-                              "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both from plans_index.",
+                              "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both for plans in this application.",
                               "type": "object"
                             }
                           },
@@ -808,7 +808,7 @@
                           "type": "integer"
                         },
                         "presentable_id": {
-                          "description": "Screen/flow public ID from screens_list, not its vendor_id.",
+                          "description": "Screen (pres_…) or flow (flow_…) public ID.",
                           "minLength": 1,
                           "type": "string"
                         },
@@ -1154,7 +1154,7 @@
                               "additionalProperties": {
                                 "type": "string"
                               },
-                              "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both from plans_index.",
+                              "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both for plans in this application.",
                               "type": "object"
                             }
                           },
@@ -1170,7 +1170,7 @@
                           "type": "integer"
                         },
                         "presentable_id": {
-                          "description": "Screen/flow public ID from screens_list, not its vendor_id.",
+                          "description": "Screen (pres_…) or flow (flow_…) public ID.",
                           "minLength": 1,
                           "type": "string"
                         },
@@ -2050,7 +2050,7 @@
                                     "additionalProperties": false,
                                     "properties": {
                                       "id": {
-                                        "description": "Public ID returned by custom_properties_list. Use an attribute of this application or a global builtin.",
+                                        "description": "Public ID of a user attribute from this application or a global built-in attribute.",
                                         "minLength": 1,
                                         "type": "string"
                                       },
@@ -2444,7 +2444,7 @@
                                     "additionalProperties": false,
                                     "properties": {
                                       "id": {
-                                        "description": "Public ID returned by custom_properties_list. Use an attribute of this application or a global builtin.",
+                                        "description": "Public ID of a user attribute from this application or a global built-in attribute.",
                                         "minLength": 1,
                                         "type": "string"
                                       },
@@ -2754,7 +2754,7 @@
     },
     "/management/v1/applications/{application_id}/campaigns": {
       "get": {
-        "description": "List campaigns for an application.\n\n**Required scope:** `targeting.campaigns:view`",
+        "description": "List campaigns. Request stats to add conversion metrics to each campaign on the current page.\n\n**Required scope:** `targeting.campaigns:view`",
         "operationId": "get_management_v1_applications_application_id_campaigns",
         "parameters": [
           {
@@ -2792,6 +2792,23 @@
             "required": false,
             "schema": {
               "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Optional fields to include. Use [\"stats\"] with an application ID to get conversion metrics.",
+            "explode": true,
+            "in": "query",
+            "name": "include[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "stats"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -2976,7 +2993,7 @@
                                           "additionalProperties": {
                                             "type": "string"
                                           },
-                                          "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both from plans_index.",
+                                          "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both for plans in this application.",
                                           "type": "object"
                                         }
                                       },
@@ -2991,7 +3008,7 @@
                                       "type": "integer"
                                     },
                                     "presentable_public_id": {
-                                      "description": "Screen/flow public ID from screens_list, not its vendor_id.",
+                                      "description": "Screen (pres_…) or flow (flow_…) public ID.",
                                       "type": [
                                         "string",
                                         "null"
@@ -3042,7 +3059,7 @@
                             "additionalProperties": false,
                             "properties": {
                               "public_id": {
-                                "description": "Screen/flow public ID from screens_list. Required to launch a SCREEN campaign.",
+                                "description": "Screen (pres_…) or flow (flow_…) public ID. Required to launch a SCREEN campaign.",
                                 "type": [
                                   "string",
                                   "null"
@@ -3298,7 +3315,7 @@
                           "audience": {
                             "properties": {
                               "public_id": {
-                                "description": "Persisted audience ID returned by audiences_create or audiences_list. Omit the audience for all users; never use vendor_id here.",
+                                "description": "Public ID of a saved audience. Omit it to target all users.",
                                 "type": [
                                   "string",
                                   "null"
@@ -3322,7 +3339,7 @@
                     "type": "string"
                   },
                   "placement_ids": {
-                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Pass IDs returned by placements_create/list. Omit to leave existing placements untouched; [] clears them.",
+                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Omit to leave existing placements untouched; [] clears them.",
                     "items": {
                       "type": "string"
                     },
@@ -3890,7 +3907,7 @@
                                           "additionalProperties": {
                                             "type": "string"
                                           },
-                                          "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both from plans_index.",
+                                          "description": "Pricing test overrides: original plan public ID → replacement plan public ID, both for plans in this application.",
                                           "type": "object"
                                         }
                                       },
@@ -3905,7 +3922,7 @@
                                       "type": "integer"
                                     },
                                     "presentable_public_id": {
-                                      "description": "Screen/flow public ID from screens_list, not its vendor_id.",
+                                      "description": "Screen (pres_…) or flow (flow_…) public ID.",
                                       "type": [
                                         "string",
                                         "null"
@@ -3956,7 +3973,7 @@
                             "additionalProperties": false,
                             "properties": {
                               "public_id": {
-                                "description": "Screen/flow public ID from screens_list. Required to launch a SCREEN campaign.",
+                                "description": "Screen (pres_…) or flow (flow_…) public ID. Required to launch a SCREEN campaign.",
                                 "type": [
                                   "string",
                                   "null"
@@ -4212,7 +4229,7 @@
                           "audience": {
                             "properties": {
                               "public_id": {
-                                "description": "Persisted audience ID returned by audiences_create or audiences_list. Omit the audience for all users; never use vendor_id here.",
+                                "description": "Public ID of a saved audience. Omit it to target all users.",
                                 "type": [
                                   "string",
                                   "null"
@@ -4236,7 +4253,7 @@
                     "type": "string"
                   },
                   "placement_ids": {
-                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Pass IDs returned by placements_create/list. Omit to leave existing placements untouched; [] clears them.",
+                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Omit to leave existing placements untouched; [] clears them.",
                     "items": {
                       "type": "string"
                     },
@@ -6851,7 +6868,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/funnel": {
       "get": {
-        "description": "Subscription funnel for the subscriptions that **started** in the date range, grouped by one `dimension` (platform, country, plan, placement, screen). Distinct subscriptions per step; the console draws it as a Sankey diagram with a table.\n\n- Returns `{data: [{name, results: {subscription_started_count, trial_started_count, trial_converted_count, trial_not_converted_count, first_renewals_count, subscription_terminated_count}}]}`: one entry per dimension value. No periods: one funnel for the whole range.\n- Cohort: subscriptions whose original purchase date falls in `date_range` (both ends inclusive). Their later events count whatever their date, so a recent cohort shows few conversions and renewals yet, and a past cohort keeps moving.\n- Steps: `subscription_started_count` = started (or reactivated) directly at full price, without offer. `trial_started_count` = started with an offer of any kind: free trial, intro offer, promo code, promotional offer (the console labels it \"Trial started\"). `trial_converted_count` / `trial_not_converted_count` = those offers converted to paid, or ended without converting (the rest are still running). `first_renewals_count` = subscriptions with at least one renewal following a full-price period, converted offers included. `subscription_terminated_count` = full-price direct starts that ended without ever renewing; a converted offer that churns later is not counted here.\n- Reactivations: a lapsed subscriber who comes back on the same subscription counts as a start in the cohort of the original purchase date, not of the comeback.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Data exists since 2024 (the start date varies per app); older cohorts are partial.\n- Dimension values: `screen`, `placement` and `plan` are the ones attached to the subscription at purchase (\"Unknown\" when none); `country` = store country (\"Unknown\" = blank); `platform` in upper case (IOS, ANDROID, ...).\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Declared but NOT applied: screens, placements, audiences, campaigns, ab_test_variants, offer_types, family_sharing, promotional_offers. Omitting `application_id` blends every app you can access.\n- Not this tool: paywall views and view-to-purchase conversion (`dashboard_v2_conversion`), subscription counts per period (`dashboard_v2_subscription_activations`), raw event volumes (`dashboard_events`).\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/funnel\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription funnel for the subscriptions that **started** in the date range, grouped by one `dimension` (platform, country, plan, placement, screen). Distinct subscriptions per step; the console draws it as a Sankey diagram with a table.\n\n- Returns `{data: [{name, results: {subscription_started_count, trial_started_count, trial_converted_count, trial_not_converted_count, first_renewals_count, subscription_terminated_count}}]}`: one entry per dimension value. No periods: one funnel for the whole range.\n- Cohort: subscriptions whose original purchase date falls in `date_range` (both ends inclusive). Their later events count whatever their date, so a recent cohort shows few conversions and renewals yet, and a past cohort keeps moving.\n- Steps: `subscription_started_count` = started (or reactivated) directly at full price, without offer. `trial_started_count` = started with an offer of any kind: free trial, intro offer, promo code, promotional offer (the console labels it \"Trial started\"). `trial_converted_count` / `trial_not_converted_count` = those offers converted to paid, or ended without converting (the rest are still running). `first_renewals_count` = subscriptions with at least one renewal following a full-price period, converted offers included. `subscription_terminated_count` = full-price direct starts that ended without ever renewing; a converted offer that churns later is not counted here.\n- Reactivations: a lapsed subscriber who comes back on the same subscription counts as a start in the cohort of the original purchase date, not of the comeback.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Data exists since 2024 (the start date varies per app); older cohorts are partial.\n- Dimension values: `screen`, `placement` and `plan` are the ones attached to the subscription at purchase (\"Unknown\" when none); `country` = store country (\"Unknown\" = blank); `platform` in upper case (IOS, ANDROID, ...).\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Declared but NOT applied: screens, placements, audiences, campaigns, ab_test_variants, offer_types, family_sharing, promotional_offers. Omitting `application_id` blends every app you can access.\n- Use other charts for paywall conversion, activation counts, and raw event volumes.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/funnel\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_funnel",
         "parameters": [
           {
@@ -8679,7 +8696,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/subscriptions_stats": {
       "get": {
-        "description": "Subscription refunds by start cohort. Slow, and scheduled to be rebuilt; some rules below will change then.\n\n- Returns `{data: {new_churn: {values: [{period, new, churn, sum}], variations: []}, refund: {values: [{period, refund_count, subscription_count, percent}]}}}`. `active` (active subscribers per store) is only returned to the console and to Purchasely staff.\n- `refund`: for the subscriptions that STARTED in each period (cohort dated at the original purchase, never at the refund), `subscription_count` = subscriptions started, free trials included; `refund_count` = refund events (SUBSCRIPTION_REFUNDED_REVOKED) received so far on them, a subscription refunded twice counts twice; `percent` = refund_count / subscription_count × 100. Past periods rise when a refund arrives; recent periods read low.\n- A refund is counted when the store revokes the subscription: Apple refund, Google revoke or voided purchase, Google expiry with a developer-initiated cancellation. Not counted: an Apple refund of a past instalment of a monthly-commitment plan, refund reversals, Amazon refunds.\n- Filters applied: platform_names, plans, period_types, countries (store country), offer_types, family_sharing (subscriptions received through Family Sharing excluded by default; the purchaser's own is counted). Declared but NOT applied by the refund query: screens, placements, audiences, campaigns, ab_test_variants.\n- Not this tool: refunded amounts (`subscriptions_revenues`), entries and exits (`dashboard_v2_subscription_activations`, `dashboard_v2_paid_subscription_movements`: prefer them for new and churn), one-time purchase refunds (`one_time_purchases_stats`).\n- Latency: up to 80 s on large apps, times out on wide ranges. Use MONTH and ranges under a year. Omitting `application_id` blends every app you can access.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-refunds\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription refunds by start cohort. Slow, and scheduled to be rebuilt; some rules below will change then.\n\n- Returns `{data: {new_churn: {values: [{period, new, churn, sum}], variations: []}, refund: {values: [{period, refund_count, subscription_count, percent}]}}}`. `active` (active subscribers per store) is only returned to the console and to Purchasely staff.\n- `refund`: for the subscriptions that STARTED in each period (cohort dated at the original purchase, never at the refund), `subscription_count` = subscriptions started, free trials included; `refund_count` = refund events (SUBSCRIPTION_REFUNDED_REVOKED) received so far on them, a subscription refunded twice counts twice; `percent` = refund_count / subscription_count × 100. Past periods rise when a refund arrives; recent periods read low.\n- A refund is counted when the store revokes the subscription: Apple refund, Google revoke or voided purchase, Google expiry with a developer-initiated cancellation. Not counted: an Apple refund of a past instalment of a monthly-commitment plan, refund reversals, Amazon refunds.\n- Filters applied: platform_names, plans, period_types, countries (store country), offer_types, family_sharing (subscriptions received through Family Sharing excluded by default; the purchaser's own is counted). Declared but NOT applied by the refund query: screens, placements, audiences, campaigns, ab_test_variants.\n- Use subscription revenues for refund amounts and paid subscription movements for new subscriptions and churn.\n- Latency: up to 80 s on large apps, times out on wide ranges. Use MONTH and ranges under a year. Omitting `application_id` blends every app you can access.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-refunds\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_subscriptions_stats",
         "parameters": [
           {
@@ -8984,7 +9001,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/trials_live": {
       "get": {
-        "description": "Free trials and introductory offers by **start cohort**: for the subscriptions that started with a free trial, or with an intro offer, in each period, how many have converted to paid, how many ended without converting, and how many are still running, split by renewal status. The console page \"Subscription Intro Offers\" draws two stacked-column charts from it: \"New free trials\" and \"New paid trials\" (paid trial = intro offer).\n\n- Available in the Purchasely console (including Ask your data) and to Purchasely staff. API keys and third-party MCP clients get a 403. It takes up to 70 s on large apps: prefer MONTH and ranges under a year.\n- Returns `{data: {trials: {values}, intro_offers: {values}, trials_balance: {values}, intro_offers_balance: {values}}}`. `trials` and `intro_offers` are the cohorts: one row per period of subscription start with `*_converted`, `*_not_converted`, `*_ongoing_auto_renewing`, `*_ongoing_non_auto_renewing`, `*_ongoing_billing_retry`, `*_ongoing_grace_period`. The values drawn below the axis in the console are negative in the response (not converted, billing retry, grace period, ongoing non-renewing). Use their absolute value.\n- Cohort rows read the subscription's **current** state: \"ongoing auto-renewing\" = offers started in the period, still running, renewal on; \"ongoing non auto-renewing\" = still running but renewal already turned off (they will not convert); billing retry and grace period = still running, payment failing. Converted and not converted are the offers that ended. Conversion rate in the console = converted / (converted + not converted + billing retry): `trials_converted / (trials_converted + |trials_not_converted| + |trials_ongoing_billing_retry|)`, and the same with the `intro_offers_*` fields.\n- `*_ongoing_auto_renewing` and `*_ongoing_non_auto_renewing` are floored at 0 (absolute value). When TrialStarted or IntroOfferStarted events are missing, they show 0, not the real count.\n- `trials_balance` and `intro_offers_balance` count events by **event date** (started, converted, not converted, and a running balance), not by cohort. The console no longer draws them.\n- Scope: free trials (`TrialStarted/Converted/NotConverted` events) and intro offers (`IntroOffer*` events) only. Promo codes and promotional offers are not on this page: promotional offers have their own console endpoint, not exposed here.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Counts are events, not distinct subscriptions. On iOS, a subscription that changed plan is attached to one record: filtering on a plan can miss it.\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Attribution filters (screens, placements, audiences, campaigns, ab_test_variants), offer_types, promotional_offers and family_sharing are not offered: the balances cannot apply them. Omitting `application_id` blends every app you can access.\n- Not this tool: offer starts per period across every offer type (`dashboard_events`), trial-to-paid in a funnel by dimension (`dashboard_funnel`), paywall conversion (`dashboard_v2_conversion`).\n- Recommended periodicity: MONTH; a recent cohort reads mostly \"ongoing\" until its offers end.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Free trials and introductory offers by **start cohort**: for the subscriptions that started with a free trial, or with an intro offer, in each period, how many have converted to paid, how many ended without converting, and how many are still running, split by renewal status. The console page \"Subscription Intro Offers\" draws two stacked-column charts from it: \"New free trials\" and \"New paid trials\" (paid trial = intro offer).\n\n- Available in the Purchasely console (including Ask your data) and to Purchasely staff. API keys and third-party MCP clients get a 403. It takes up to 70 s on large apps: prefer MONTH and ranges under a year.\n- Returns `{data: {trials: {values}, intro_offers: {values}, trials_balance: {values}, intro_offers_balance: {values}}}`. `trials` and `intro_offers` are the cohorts: one row per period of subscription start with `*_converted`, `*_not_converted`, `*_ongoing_auto_renewing`, `*_ongoing_non_auto_renewing`, `*_ongoing_billing_retry`, `*_ongoing_grace_period`. The values drawn below the axis in the console are negative in the response (not converted, billing retry, grace period, ongoing non-renewing). Use their absolute value.\n- Cohort rows read the subscription's **current** state: \"ongoing auto-renewing\" = offers started in the period, still running, renewal on; \"ongoing non auto-renewing\" = still running but renewal already turned off (they will not convert); billing retry and grace period = still running, payment failing. Converted and not converted are the offers that ended. Conversion rate in the console = converted / (converted + not converted + billing retry): `trials_converted / (trials_converted + |trials_not_converted| + |trials_ongoing_billing_retry|)`, and the same with the `intro_offers_*` fields.\n- `*_ongoing_auto_renewing` and `*_ongoing_non_auto_renewing` are floored at 0 (absolute value). When TrialStarted or IntroOfferStarted events are missing, they show 0, not the real count.\n- `trials_balance` and `intro_offers_balance` count events by **event date** (started, converted, not converted, and a running balance), not by cohort. The console no longer draws them.\n- Scope: free trials (`TrialStarted/Converted/NotConverted` events) and intro offers (`IntroOffer*` events) only. Promo codes and promotional offers are not on this page: promotional offers have their own console endpoint, not exposed here.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Counts are events, not distinct subscriptions. On iOS, a subscription that changed plan is attached to one record: filtering on a plan can miss it.\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Attribution filters (screens, placements, audiences, campaigns, ab_test_variants), offer_types, promotional_offers and family_sharing are not offered: the balances cannot apply them. Omitting `application_id` blends every app you can access.\n- The events chart counts offer starts across all offer types. The funnel chart groups trial-to-paid conversion by dimension.\n- Recommended periodicity: MONTH; a recent cohort reads mostly \"ongoing\" until its offers end.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_trials_live",
         "parameters": [
           {
@@ -13846,7 +13863,7 @@
                     "items": {
                       "properties": {
                         "id": {
-                          "description": "Audience public ID (aud_… or caud_… or rtaud_…) returned by audiences_create or audiences_list.",
+                          "description": "Audience public ID (aud_… or caud_… or rtaud_…).",
                           "pattern": "^(?:aud|caud|rtaud)_[0-9A-Za-z]+$",
                           "type": "string"
                         },
@@ -20365,7 +20382,7 @@
     },
     "/management/v1/campaigns": {
       "get": {
-        "description": "List campaigns for an application.\n\n**Required scope:** `targeting.campaigns:view`",
+        "description": "List campaigns. Request stats to add conversion metrics to each campaign on the current page.\n\n**Required scope:** `targeting.campaigns:view`",
         "operationId": "get_management_v1_campaigns",
         "parameters": [
           {
@@ -20394,6 +20411,23 @@
             "required": false,
             "schema": {
               "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Optional fields to include. Use [\"stats\"] with an application ID to get conversion metrics.",
+            "explode": true,
+            "in": "query",
+            "name": "include[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "stats"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -21204,7 +21238,7 @@
     },
     "/management/v1/dashboard/funnel": {
       "get": {
-        "description": "Subscription funnel for the subscriptions that **started** in the date range, grouped by one `dimension` (platform, country, plan, placement, screen). Distinct subscriptions per step; the console draws it as a Sankey diagram with a table.\n\n- Returns `{data: [{name, results: {subscription_started_count, trial_started_count, trial_converted_count, trial_not_converted_count, first_renewals_count, subscription_terminated_count}}]}`: one entry per dimension value. No periods: one funnel for the whole range.\n- Cohort: subscriptions whose original purchase date falls in `date_range` (both ends inclusive). Their later events count whatever their date, so a recent cohort shows few conversions and renewals yet, and a past cohort keeps moving.\n- Steps: `subscription_started_count` = started (or reactivated) directly at full price, without offer. `trial_started_count` = started with an offer of any kind: free trial, intro offer, promo code, promotional offer (the console labels it \"Trial started\"). `trial_converted_count` / `trial_not_converted_count` = those offers converted to paid, or ended without converting (the rest are still running). `first_renewals_count` = subscriptions with at least one renewal following a full-price period, converted offers included. `subscription_terminated_count` = full-price direct starts that ended without ever renewing; a converted offer that churns later is not counted here.\n- Reactivations: a lapsed subscriber who comes back on the same subscription counts as a start in the cohort of the original purchase date, not of the comeback.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Data exists since 2024 (the start date varies per app); older cohorts are partial.\n- Dimension values: `screen`, `placement` and `plan` are the ones attached to the subscription at purchase (\"Unknown\" when none); `country` = store country (\"Unknown\" = blank); `platform` in upper case (IOS, ANDROID, ...).\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Declared but NOT applied: screens, placements, audiences, campaigns, ab_test_variants, offer_types, family_sharing, promotional_offers. Omitting `application_id` blends every app you can access.\n- Not this tool: paywall views and view-to-purchase conversion (`dashboard_v2_conversion`), subscription counts per period (`dashboard_v2_subscription_activations`), raw event volumes (`dashboard_events`).\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/funnel\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription funnel for the subscriptions that **started** in the date range, grouped by one `dimension` (platform, country, plan, placement, screen). Distinct subscriptions per step; the console draws it as a Sankey diagram with a table.\n\n- Returns `{data: [{name, results: {subscription_started_count, trial_started_count, trial_converted_count, trial_not_converted_count, first_renewals_count, subscription_terminated_count}}]}`: one entry per dimension value. No periods: one funnel for the whole range.\n- Cohort: subscriptions whose original purchase date falls in `date_range` (both ends inclusive). Their later events count whatever their date, so a recent cohort shows few conversions and renewals yet, and a past cohort keeps moving.\n- Steps: `subscription_started_count` = started (or reactivated) directly at full price, without offer. `trial_started_count` = started with an offer of any kind: free trial, intro offer, promo code, promotional offer (the console labels it \"Trial started\"). `trial_converted_count` / `trial_not_converted_count` = those offers converted to paid, or ended without converting (the rest are still running). `first_renewals_count` = subscriptions with at least one renewal following a full-price period, converted offers included. `subscription_terminated_count` = full-price direct starts that ended without ever renewing; a converted offer that churns later is not counted here.\n- Reactivations: a lapsed subscriber who comes back on the same subscription counts as a start in the cohort of the original purchase date, not of the comeback.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Data exists since 2024 (the start date varies per app); older cohorts are partial.\n- Dimension values: `screen`, `placement` and `plan` are the ones attached to the subscription at purchase (\"Unknown\" when none); `country` = store country (\"Unknown\" = blank); `platform` in upper case (IOS, ANDROID, ...).\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Declared but NOT applied: screens, placements, audiences, campaigns, ab_test_variants, offer_types, family_sharing, promotional_offers. Omitting `application_id` blends every app you can access.\n- Use other charts for paywall conversion, activation counts, and raw event volumes.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/funnel\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_funnel",
         "parameters": [
           {
@@ -22978,7 +23012,7 @@
     },
     "/management/v1/dashboard/subscriptions_stats": {
       "get": {
-        "description": "Subscription refunds by start cohort. Slow, and scheduled to be rebuilt; some rules below will change then.\n\n- Returns `{data: {new_churn: {values: [{period, new, churn, sum}], variations: []}, refund: {values: [{period, refund_count, subscription_count, percent}]}}}`. `active` (active subscribers per store) is only returned to the console and to Purchasely staff.\n- `refund`: for the subscriptions that STARTED in each period (cohort dated at the original purchase, never at the refund), `subscription_count` = subscriptions started, free trials included; `refund_count` = refund events (SUBSCRIPTION_REFUNDED_REVOKED) received so far on them, a subscription refunded twice counts twice; `percent` = refund_count / subscription_count × 100. Past periods rise when a refund arrives; recent periods read low.\n- A refund is counted when the store revokes the subscription: Apple refund, Google revoke or voided purchase, Google expiry with a developer-initiated cancellation. Not counted: an Apple refund of a past instalment of a monthly-commitment plan, refund reversals, Amazon refunds.\n- Filters applied: platform_names, plans, period_types, countries (store country), offer_types, family_sharing (subscriptions received through Family Sharing excluded by default; the purchaser's own is counted). Declared but NOT applied by the refund query: screens, placements, audiences, campaigns, ab_test_variants.\n- Not this tool: refunded amounts (`subscriptions_revenues`), entries and exits (`dashboard_v2_subscription_activations`, `dashboard_v2_paid_subscription_movements`: prefer them for new and churn), one-time purchase refunds (`one_time_purchases_stats`).\n- Latency: up to 80 s on large apps, times out on wide ranges. Use MONTH and ranges under a year. Omitting `application_id` blends every app you can access.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-refunds\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription refunds by start cohort. Slow, and scheduled to be rebuilt; some rules below will change then.\n\n- Returns `{data: {new_churn: {values: [{period, new, churn, sum}], variations: []}, refund: {values: [{period, refund_count, subscription_count, percent}]}}}`. `active` (active subscribers per store) is only returned to the console and to Purchasely staff.\n- `refund`: for the subscriptions that STARTED in each period (cohort dated at the original purchase, never at the refund), `subscription_count` = subscriptions started, free trials included; `refund_count` = refund events (SUBSCRIPTION_REFUNDED_REVOKED) received so far on them, a subscription refunded twice counts twice; `percent` = refund_count / subscription_count × 100. Past periods rise when a refund arrives; recent periods read low.\n- A refund is counted when the store revokes the subscription: Apple refund, Google revoke or voided purchase, Google expiry with a developer-initiated cancellation. Not counted: an Apple refund of a past instalment of a monthly-commitment plan, refund reversals, Amazon refunds.\n- Filters applied: platform_names, plans, period_types, countries (store country), offer_types, family_sharing (subscriptions received through Family Sharing excluded by default; the purchaser's own is counted). Declared but NOT applied by the refund query: screens, placements, audiences, campaigns, ab_test_variants.\n- Use subscription revenues for refund amounts and paid subscription movements for new subscriptions and churn.\n- Latency: up to 80 s on large apps, times out on wide ranges. Use MONTH and ranges under a year. Omitting `application_id` blends every app you can access.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-refunds\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_subscriptions_stats",
         "parameters": [
           {
@@ -23274,7 +23308,7 @@
     },
     "/management/v1/dashboard/trials_live": {
       "get": {
-        "description": "Free trials and introductory offers by **start cohort**: for the subscriptions that started with a free trial, or with an intro offer, in each period, how many have converted to paid, how many ended without converting, and how many are still running, split by renewal status. The console page \"Subscription Intro Offers\" draws two stacked-column charts from it: \"New free trials\" and \"New paid trials\" (paid trial = intro offer).\n\n- Available in the Purchasely console (including Ask your data) and to Purchasely staff. API keys and third-party MCP clients get a 403. It takes up to 70 s on large apps: prefer MONTH and ranges under a year.\n- Returns `{data: {trials: {values}, intro_offers: {values}, trials_balance: {values}, intro_offers_balance: {values}}}`. `trials` and `intro_offers` are the cohorts: one row per period of subscription start with `*_converted`, `*_not_converted`, `*_ongoing_auto_renewing`, `*_ongoing_non_auto_renewing`, `*_ongoing_billing_retry`, `*_ongoing_grace_period`. The values drawn below the axis in the console are negative in the response (not converted, billing retry, grace period, ongoing non-renewing). Use their absolute value.\n- Cohort rows read the subscription's **current** state: \"ongoing auto-renewing\" = offers started in the period, still running, renewal on; \"ongoing non auto-renewing\" = still running but renewal already turned off (they will not convert); billing retry and grace period = still running, payment failing. Converted and not converted are the offers that ended. Conversion rate in the console = converted / (converted + not converted + billing retry): `trials_converted / (trials_converted + |trials_not_converted| + |trials_ongoing_billing_retry|)`, and the same with the `intro_offers_*` fields.\n- `*_ongoing_auto_renewing` and `*_ongoing_non_auto_renewing` are floored at 0 (absolute value). When TrialStarted or IntroOfferStarted events are missing, they show 0, not the real count.\n- `trials_balance` and `intro_offers_balance` count events by **event date** (started, converted, not converted, and a running balance), not by cohort. The console no longer draws them.\n- Scope: free trials (`TrialStarted/Converted/NotConverted` events) and intro offers (`IntroOffer*` events) only. Promo codes and promotional offers are not on this page: promotional offers have their own console endpoint, not exposed here.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Counts are events, not distinct subscriptions. On iOS, a subscription that changed plan is attached to one record: filtering on a plan can miss it.\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Attribution filters (screens, placements, audiences, campaigns, ab_test_variants), offer_types, promotional_offers and family_sharing are not offered: the balances cannot apply them. Omitting `application_id` blends every app you can access.\n- Not this tool: offer starts per period across every offer type (`dashboard_events`), trial-to-paid in a funnel by dimension (`dashboard_funnel`), paywall conversion (`dashboard_v2_conversion`).\n- Recommended periodicity: MONTH; a recent cohort reads mostly \"ongoing\" until its offers end.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Free trials and introductory offers by **start cohort**: for the subscriptions that started with a free trial, or with an intro offer, in each period, how many have converted to paid, how many ended without converting, and how many are still running, split by renewal status. The console page \"Subscription Intro Offers\" draws two stacked-column charts from it: \"New free trials\" and \"New paid trials\" (paid trial = intro offer).\n\n- Available in the Purchasely console (including Ask your data) and to Purchasely staff. API keys and third-party MCP clients get a 403. It takes up to 70 s on large apps: prefer MONTH and ranges under a year.\n- Returns `{data: {trials: {values}, intro_offers: {values}, trials_balance: {values}, intro_offers_balance: {values}}}`. `trials` and `intro_offers` are the cohorts: one row per period of subscription start with `*_converted`, `*_not_converted`, `*_ongoing_auto_renewing`, `*_ongoing_non_auto_renewing`, `*_ongoing_billing_retry`, `*_ongoing_grace_period`. The values drawn below the axis in the console are negative in the response (not converted, billing retry, grace period, ongoing non-renewing). Use their absolute value.\n- Cohort rows read the subscription's **current** state: \"ongoing auto-renewing\" = offers started in the period, still running, renewal on; \"ongoing non auto-renewing\" = still running but renewal already turned off (they will not convert); billing retry and grace period = still running, payment failing. Converted and not converted are the offers that ended. Conversion rate in the console = converted / (converted + not converted + billing retry): `trials_converted / (trials_converted + |trials_not_converted| + |trials_ongoing_billing_retry|)`, and the same with the `intro_offers_*` fields.\n- `*_ongoing_auto_renewing` and `*_ongoing_non_auto_renewing` are floored at 0 (absolute value). When TrialStarted or IntroOfferStarted events are missing, they show 0, not the real count.\n- `trials_balance` and `intro_offers_balance` count events by **event date** (started, converted, not converted, and a running balance), not by cohort. The console no longer draws them.\n- Scope: free trials (`TrialStarted/Converted/NotConverted` events) and intro offers (`IntroOffer*` events) only. Promo codes and promotional offers are not on this page: promotional offers have their own console endpoint, not exposed here.\n- Not counted: sandbox, subscriptions received through Family Sharing (the purchaser's own is counted), one-time purchases. Counts are events, not distinct subscriptions. On iOS, a subscription that changed plan is attached to one record: filtering on a plan can miss it.\n- Filters applied: platform_names, plans, period_types (through the plan distributions), countries (store country). Attribution filters (screens, placements, audiences, campaigns, ab_test_variants), offer_types, promotional_offers and family_sharing are not offered: the balances cannot apply them. Omitting `application_id` blends every app you can access.\n- The events chart counts offer starts across all offer types. The funnel chart groups trial-to-paid conversion by dimension.\n- Recommended periodicity: MONTH; a recent cohort reads mostly \"ongoing\" until its offers end.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_trials_live",
         "parameters": [
           {
