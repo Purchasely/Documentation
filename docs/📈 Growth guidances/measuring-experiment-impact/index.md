@@ -97,6 +97,36 @@ When a campaign runs an A/B test, its **KPIs** tab displays a dedicated [results
 * The probability to beat the control, for every variant
 * A verdict: the winning variant, once it stays above 95 % for 7 days in a row
 
+## Campaigns on SDK versions before 6.3
+
+A campaign without A/B test runs on every SDK version.
+
+An A/B test runs on SDK versions before 6.3 in these cases:
+
+* Every arm shows a Screen or a Flow.
+* The Success KPI is a purchase KPI: Revenue, ARPU, ARPPU, conversion to intro, conversion to regular, or one-time purchase. A test with no Success KPI also qualifies.
+
+Otherwise, the test runs on SDK 6.3 or later only. Users on earlier versions are left out of the test. They get what they get without the campaign. The Console shows a warning in the campaign form.
+
+A test is limited to SDK 6.3 or later in these cases:
+
+* An arm shows nothing (**None**).
+* An arm shows the default experience (**Default**).
+* The Success KPI is not a purchase, for example a Custom Event.
+
+On SDK versions before 6.3, the Screen view counts as the exposure. Only the purchases made right after the Screen count for the test. The totals of these users are understated. All variants are affected the same way. The results show the share of exposed users on earlier SDK versions.
+
+Amazon Appstore and Huawei AppGallery purchases are not attributed to a test arm on SDK versions before 6.3.
+
+Exclusions and randomization groups apply on every SDK version. A holdout applies on SDK 6.3 or later only.
+
+The default attribution window of a new campaign without A/B test depends on your SDK versions:
+
+* **D+7**: each platform with app starts has 50 % or more of its starts on SDK 6.3.1 or later. Purchasely checks the last 28 days.
+* **Direct only**: in all other cases.
+
+You can change the window in the campaign form.
+
 ## Custom Events as Conversion Metrics
 
 Custom Events are events fired by your app in response to user actions that matter to your business. Examples include `ARTICLE_SHARED`, `FEATURE_ACTIVATED`, `PROFILE_COMPLETED`, `NEWSLETTER_SUBSCRIBED`, or any action you define.
