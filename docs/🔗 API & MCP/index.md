@@ -15,6 +15,9 @@ next:
       slug: management-api
       title: Management API
     - type: basic
+      slug: mcp
+      title: MCP Server
+    - type: basic
       slug: cli
       title: CLI
     - type: basic
@@ -26,6 +29,8 @@ Purchasely offers two APIs to interact with your Purchasely data programmaticall
 
 * The **Management API** operates your account: your applications and catalog, your screens, your targeting (placements, audiences, campaigns), your A/B tests, customer data, and your analytics. See the [Management API](/docs/management-api) guide to create a key and send your first request, and the [API Reference](https://docs.purchasely.com/reference) for every endpoint. To use the Management API from a terminal, a CI job or an AI coding agent, see the [CLI](/docs/cli) (beta).
 * The **Client API** syncs data from your CRM, CDP, or backend systems, such as the audiences you build there. It is described below.
+
+To work with your account from an AI assistant such as Claude or ChatGPT, connect the [MCP Server](/docs/mcp).
 
 # Client API
 
