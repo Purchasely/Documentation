@@ -2648,7 +2648,7 @@
     },
     "/management/v1/applications/{application_id}/audiences/{id}/discard": {
       "post": {
-        "description": "Discard (soft-delete) an audience. Requires confirm_token on the second call if the audience is still targeted by live placements.\n\n**Required scope:** `targeting.audiences:delete`",
+        "description": "Discard (soft-delete) an audience. Requires confirm_token on the second call if live placements, screens or flows still use the audience.\n\n**Required scope:** `targeting.audiences:delete`",
         "operationId": "post_management_v1_applications_application_id_audiences_id_discard",
         "parameters": [
           {
