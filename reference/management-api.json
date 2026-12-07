@@ -2648,7 +2648,7 @@
     },
     "/management/v1/applications/{application_id}/audiences/{id}/discard": {
       "post": {
-        "description": "Discard (soft-delete) an audience. Requires confirm_token on the second call if live placements, screens or flows still use the audience.\n\n**Required scope:** `targeting.audiences:delete`",
+        "description": "Delete an audience. Requires confirm_token on the second call if live placements, screens or flows still use the audience.\n\n**Required scope:** `targeting.audiences:delete`",
         "operationId": "post_management_v1_applications_application_id_audiences_id_discard",
         "parameters": [
           {
@@ -2745,7 +2745,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Discard an audience",
+        "summary": "Delete an audience",
         "tags": [
           "Audiences"
         ],
@@ -3638,7 +3638,7 @@
     },
     "/management/v1/applications/{application_id}/campaigns/{id}": {
       "delete": {
-        "description": "Discard (soft-delete) a campaign. REST-only, requires confirmation.\n\n**Required scope:** `targeting.campaigns:delete`",
+        "description": "Delete a campaign. REST-only, requires confirmation.\n\n**Required scope:** `targeting.campaigns:delete`",
         "operationId": "delete_management_v1_applications_application_id_campaigns_id",
         "parameters": [
           {
@@ -3660,7 +3660,7 @@
             }
           },
           {
-            "description": "Confirmation token from a prior confirmation_required response; required to actually perform the discard.",
+            "description": "Confirmation token from a prior confirmation_required response; required to actually perform the delete.",
             "in": "query",
             "name": "confirm_token",
             "required": false,
@@ -3713,7 +3713,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Discard a campaign",
+        "summary": "Delete a campaign",
         "tags": [
           "Campaigns"
         ],
@@ -12117,7 +12117,7 @@
     },
     "/management/v1/applications/{application_id}/flows/{id}": {
       "delete": {
-        "description": "Discard (soft-delete) an in-app flow. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.flows:delete`",
+        "description": "Delete an in-app flow. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.flows:delete`",
         "operationId": "delete_management_v1_applications_application_id_flows_id",
         "parameters": [
           {
@@ -12202,7 +12202,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Discard an in-app flow",
+        "summary": "Delete an in-app flow",
         "tags": [
           "Flows"
         ],
@@ -13501,7 +13501,7 @@
     },
     "/management/v1/applications/{application_id}/placements/{id}": {
       "delete": {
-        "description": "Discard (soft-delete) a placement. Requires confirm_token on retry if the placement is still associated with running campaigns/audiences. Blocked outright (non-overridable) if the placement has draft/running AB tests or is the app's default placement.\n\n**Required scope:** `targeting.placements:delete`",
+        "description": "Delete a placement. Requires confirm_token on retry if the placement is still associated with running campaigns/audiences. Blocked outright (non-overridable) if the placement has draft/running AB tests or is the app's default placement.\n\n**Required scope:** `targeting.placements:delete`",
         "operationId": "delete_management_v1_applications_application_id_placements_id",
         "parameters": [
           {
@@ -13599,7 +13599,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Discard a placement",
+        "summary": "Delete a placement",
         "tags": [
           "Placements"
         ],
@@ -17140,7 +17140,7 @@
     },
     "/management/v1/applications/{application_id}/screens/{id}": {
       "delete": {
-        "description": "Discard (soft-delete) a screen. Requires confirm_token on retry if the screen is still associated with placements/audiences. Blocked outright (non-overridable) if the screen has draft/running A/B tests, is the app's default screen, or is referenced by other screens/flows.\n\n**Required scope:** `experiences.screens:delete`",
+        "description": "Delete a screen. Requires confirm_token on retry if the screen is still associated with placements/audiences. Blocked outright (non-overridable) if the screen has draft/running A/B tests, is the app's default screen, or is referenced by other screens/flows.\n\n**Required scope:** `experiences.screens:delete`",
         "operationId": "delete_management_v1_applications_application_id_screens_id",
         "parameters": [
           {
@@ -17234,7 +17234,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Discard a screen",
+        "summary": "Delete a screen",
         "tags": [
           "Screens"
         ],
@@ -19292,7 +19292,7 @@
     },
     "/management/v1/applications/{application_id}/web_flows/{id}": {
       "delete": {
-        "description": "Discard (soft-delete) a web2app flow. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.web2app:delete`",
+        "description": "Delete a web2app flow. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.web2app:delete`",
         "operationId": "delete_management_v1_applications_application_id_web_flows_id",
         "parameters": [
           {
@@ -19377,7 +19377,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Discard a web flow",
+        "summary": "Delete a web flow",
         "tags": [
           "Web Flows"
         ],
