@@ -85,6 +85,21 @@ A rule is served when its message has an approved localization in the subscriber
 > * Messages used in a promotional offer or plan switch rule must be **text-only** (no image).
 > * A plan switch proposal must target a plan of the **same App Store subscription group** as the cancelled product. Purchasely cannot verify subscription groups, so double-check the group when creating a switch rule: a rule targeting a plan of another group would still win its priority slot — preventing your lower-priority rules (like a catch-all message) from being evaluated — while Apple would not display the proposal.
 
+## A/B testing a rule
+
+To measure what a rule brings, you can A/B test it against a **control message**: turn on **A/B test this rule against a control message** in the rule and pick the control message. Purchasely then splits the subscribers matching the rule in two equal groups, and a subscriber always stays in the same group:
+
+* the **variant** group gets the rule as usual: its message, promotional offer or plan switch
+* the **control** group gets the control message alone, and is not evaluated against your lower-priority rules
+
+> 🚧 Things to know before starting a test
+>
+> * The split is fixed at 50/50.
+> * The rule's message and the control message serve this test only: no other rule can use them, so create dedicated messages. On a promotional offer or plan switch rule, the control message can be the rule's own message, to measure the offer or the switch alone.
+> * The control message must be approved in every language the rule's message is approved in.
+> * While the test runs, the rule cannot be edited. You can still pause it and change its priority.
+> * Turning the A/B test off ends it for good: the rule then applies to every matching subscriber, can be edited again, and cannot be tested a second time. To run another test, create a new rule.
+
 # Measuring your retention strategy
 
 Each time Apple requests a retention message, Purchasely emits a [`RETENTION_MESSAGE_REQUESTED`](https://docs.purchasely.com/docs/lifecycle-events) server event carrying what was answered: the response type and the identifiers of the served rule, message, offer or plan (see [Server Events Attributes](https://docs.purchasely.com/docs/server-events-attributes)). It is available as a webhook (opt-in), through your configured integrations, and in your analytics.

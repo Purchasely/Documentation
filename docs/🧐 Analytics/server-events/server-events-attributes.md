@@ -93,7 +93,9 @@ next:
 | `retention_request_identifier` | No | **string**<br><br>Apple's unique identifier for the retention message request. At most one `RETENTION_MESSAGE_REQUESTED` event is emitted per request identifier. |
 | `retention_processing_duration_ms` | No | **int**<br><br>_in milliseconds_<br><br>Time Purchasely took to answer Apple's request, from the start of the evaluation to the response being sent. |
 | `retention_user_locale` | No | **string**<br><br>The subscriber's locale as provided by Apple (e.g. `en-US`), used to pick the localization of the served message. |
-| `retention_rule_id` | No | **string**<br><br>ID of the targeting rule that served the response. Absent when `retention_response_type` is `none`. |
+| `retention_rule_id` | No | **string**<br><br>ID of the targeting rule that served the response. Absent when `retention_response_type` is `none`, and for the control group of an A/B tested rule, which is answered the control message alone (see `retention_ab_test_rule_id`). |
+| `retention_ab_test_group` | No | **string**<br><br>Group of the subscriber in the A/B test of the targeting rule that decided the response: `control` (answered the control message alone, with `retention_response_type` set to `message`) or `variant` (answered the rule).<br><br>Only present when an A/B tested rule decided the response. |
+| `retention_ab_test_rule_id` | No | **string**<br><br>ID of the A/B tested targeting rule that decided the response, for both groups.<br><br>Only present when an A/B tested rule decided the response. |
 | `retention_message_id` | No | **string**<br><br>Purchasely ID of the served retention message. Absent when `retention_response_type` is `none`. |
 | `retention_message_vendor_id` | No | **string**<br><br>Vendor ID of the served retention message. Absent when `retention_response_type` is `none`. |
 | `retention_message_identifier` | No | **string**<br><br>Apple identifier of the served message localization — the `messageIdentifier` returned to Apple. Absent when `retention_response_type` is `none`. |
