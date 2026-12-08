@@ -114,6 +114,8 @@ https://api.purchasely.io/client/mobile_applications/{app_id}
 
 Replace `{app_id}` with the Purchasely ID of your application (for example `app_xxxx`). You can read it in the URL of your browser when you open the Purchasely Console.
 
+<Image src="https://files.readme.io/d4c1e4d94571557f3a14c8064f5f96a7b0c901ba2937c2b814fe6f165753436d-image.png" border={true} />
+
 ### Rate limits
 
 The Client API accepts **60 requests per minute** per API key. A request above this limit receives a `429 Too Many Requests` response.
