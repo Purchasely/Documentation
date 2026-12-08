@@ -25,10 +25,11 @@ next:
 <Callout icon="📘" theme="info">
   ### Extended Targeting add-on
 
-  Custom Events are part of the **Extended Targeting** add-on. The add-on contains two features:
+  Custom Events are part of the **Extended Targeting** add-on. The add-on contains three features:
 
   * **Custom Events** (this page): your app tells the SDK what users do. In the Console, you decide which actions display a Screen or a Flow, for which Audience and how often. A Custom Event can also be the Success KPI of a campaign or of an A/B test.
   * [Custom Audiences](custom-audiences-api): the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
+  * [Server Custom User Attributes](custom-user-attributes-api): the values that only your server, your CRM or your CDP knows, for example a churn score or a loyalty tier. You send them through an API and you use them in your Audiences.
 
   If the add-on is not enabled on your account, open **Targeting > Custom Events** in the Console and click **Request access**, or contact your Purchasely account manager.
 </Callout>
