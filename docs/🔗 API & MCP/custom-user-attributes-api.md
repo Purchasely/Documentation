@@ -12,17 +12,19 @@ metadata:
 next:
   description: ''
 ---
-> 📘 Extended Targeting add-on
->
-> The Custom User Attributes API is part of the **Extended Targeting** add-on. The add-on contains three features:
->
-> * **Server Custom User Attributes** (this page): the values that only your server, your CRM or your CDP knows, for example a churn score or a loyalty tier. You send them through an API and you use them in your Audiences.
-> * **[Custom Audiences](custom-audiences-api)**: the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
-> * **[Custom Events](custom-events)**: your app tells the SDK what users do. In the Console, you decide which actions display a Screen or a Flow, for which Audience and how often. A Custom Event can also be the Success KPI of a campaign or of an A/B test.
->
-> To set Custom User Attributes from your app with the SDK is part of the base plan. See [Custom User Attributes Implementation](custom-user-attributes-implementation).
->
-> To enable the add-on on your account, contact your Purchasely account manager or support.
+<Callout icon="📘" theme="info">
+  ### Extended Targeting add-on
+
+  The Custom User Attributes API is part of the **Extended Targeting** add-on. The add-on contains three features:
+
+  * **Server Custom User Attributes** (this page): the values that only your server, your CRM or your CDP knows, for example a churn score or a loyalty tier. You send them through an API and you use them in your Audiences.
+  * [Custom Audiences](custom-audiences-api): the user segments you already have in your CRM or your CDP, synchronized with Purchasely through an API or a cohort sync. You target them like any other Audience, in Placements, Campaigns, Flows and A/B tests.
+  * [Custom Events](custom-events): your app tells the SDK what users do. In the Console, you decide which actions display a Screen or a Flow, for which Audience and how often. A Custom Event can also be the Success KPI of a campaign or of an A/B test.
+
+  To set Custom User Attributes from your app with the SDK is part of the base plan. See [Custom User Attributes Implementation](custom-user-attributes-implementation).
+
+  To enable the add-on on your account, contact your Purchasely account manager or support.
+</Callout>
 
 > 📘 Before you start — how to integrate the Custom User Attributes API
 >
@@ -53,9 +55,7 @@ For example, you can send a `churn_risk` score every night and show a retention 
 
 # How it works
 
-> ❗️ TODO Nico
->
-> Image to insert here: `custom-user-attributes-api-architecture.png`
+<Image src="https://files.readme.io/fa9699d71c5c37e3f915dba87747598eb710493d5d24023e2f6d4c060016a0d6-image.png" border={true} />
 
 1. Your CDP, your CRM, your analytics tool or your backend sends the attributes of your users to the Custom User Attributes API.
 2. Purchasely stores the attributes of each user.
