@@ -556,7 +556,7 @@
                     "type": "string"
                   },
                   "default_screen_id": {
-                    "description": "Public ID of the screen (pres_…) to use as this app's default.",
+                    "description": "Public ID of the screen (pres_…) that is this app's default.",
                     "type": "string"
                   },
                   "icon_url": {
@@ -1294,7 +1294,7 @@
     },
     "/management/v1/applications/{application_id}/ab_tests/{id}/ab_test_variants/{ab_test_variant_id}/detailed_stats": {
       "get": {
-        "description": "Per-dimension conversion + revenue stats for the variants of one AB test. Without ab_test_variant_id (MCP only), returns every variant in one call under `variants`, in position order: prefer this to compare variants. With it, returns one variant.\n\n**Required scope:** `experimentation.ab_tests:view`",
+        "description": "Per-dimension conversion + revenue stats for the variants of one AB test. Without ab_test_variant_id (MCP only), returns every variant in one call under `variants`, in position order. With it, returns one variant.\n\n**Required scope:** `experimentation.ab_tests:view`",
         "operationId": "get_management_v1_applications_application_id_ab_tests_id_ab_test_variants_ab_test_variant_id_detailed_stats",
         "parameters": [
           {
@@ -2033,7 +2033,7 @@
                                 "properties": {
                                   "audience": {
                                     "additionalProperties": false,
-                                    "description": "Use instead of custom_property to match the users of another audience: operation `in` matches its users, `not_in` the other users. Omit custom_property, value and values.",
+                                    "description": "Another audience, in place of custom_property: operation `in` matches its users, `not_in` the other users. A criteria with an audience has no custom_property, value or values.",
                                     "properties": {
                                       "id": {
                                         "description": "Public ID of an audience (aud_…) or custom audience (caud_…) of this application. The audience it names cannot reference other audiences.",
@@ -2055,7 +2055,7 @@
                                         "type": "string"
                                       },
                                       "param": {
-                                        "description": "Dictionary entry key for a dictionary-valued attribute; otherwise omit.",
+                                        "description": "Dictionary entry key for a dictionary-valued attribute; absent for other attributes.",
                                         "type": [
                                           "string",
                                           "null"
@@ -2102,7 +2102,7 @@
                                     "type": "string"
                                   },
                                   "value": {
-                                    "description": "Comparison value. For empty/not_empty/boolean/in/not_in operations omit it or use null.",
+                                    "description": "Comparison value. Absent or null for empty/not_empty/boolean/in/not_in operations.",
                                     "type": [
                                       "string",
                                       "number",
@@ -2111,7 +2111,7 @@
                                     ]
                                   },
                                   "values": {
-                                    "description": "Values of the in/not_in operations. `in` matches a user equal to one of them, `not_in` a user different from all of them. Only for string, strict_string, dictionary_string and dictionary_strict_string attributes; omit for other operations.",
+                                    "description": "Values of the in/not_in operations. `in` matches a user equal to one of them, `not_in` a user different from all of them. Only for string, strict_string, dictionary_string and dictionary_strict_string attributes; ignored by other operations.",
                                     "items": {
                                       "minLength": 1,
                                       "pattern": "\\S",
@@ -2257,6 +2257,108 @@
       }
     },
     "/management/v1/applications/{application_id}/audiences/{id}": {
+      "delete": {
+        "description": "Delete an audience. Requires confirm_token, from a first request, when live placements, screens or flows still reference the audience.\n\n**Required scope:** `targeting.audiences:delete`",
+        "operationId": "delete_management_v1_applications_application_id_audiences_id",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Confirmation token from a prior call that returned CONFIRMATION_REQUIRED. With the same other arguments, it confirms the deletion.",
+            "in": "query",
+            "name": "confirm_token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Safe cleanup: when true, any incoming reference refuses the deletion and no association is removed. Defaults to false.",
+            "in": "query",
+            "name": "only_if_unused",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
+            "explode": true,
+            "in": "query",
+            "name": "fields[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "audience": {
+                      "additionalProperties": true,
+                      "properties": {
+                        "category_tag_ids": {},
+                        "created_at": {},
+                        "criterias": {},
+                        "id": {},
+                        "name": {},
+                        "operator": {},
+                        "type": {},
+                        "updated_at": {},
+                        "vendor_id": {}
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "audience"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ConfirmationRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Delete an audience",
+        "tags": [
+          "Audiences"
+        ],
+        "x-required-scope": "targeting.audiences:delete"
+      },
       "patch": {
         "description": "Update an audience's name, vendor_id, targeting definition, and/or category tags.\n\n**Required scope:** `targeting.audiences:edit`",
         "operationId": "patch_management_v1_applications_application_id_audiences_id",
@@ -2427,7 +2529,7 @@
                                 "properties": {
                                   "audience": {
                                     "additionalProperties": false,
-                                    "description": "Use instead of custom_property to match the users of another audience: operation `in` matches its users, `not_in` the other users. Omit custom_property, value and values.",
+                                    "description": "Another audience, in place of custom_property: operation `in` matches its users, `not_in` the other users. A criteria with an audience has no custom_property, value or values.",
                                     "properties": {
                                       "id": {
                                         "description": "Public ID of an audience (aud_…) or custom audience (caud_…) of this application. The audience it names cannot reference other audiences.",
@@ -2449,7 +2551,7 @@
                                         "type": "string"
                                       },
                                       "param": {
-                                        "description": "Dictionary entry key for a dictionary-valued attribute; otherwise omit.",
+                                        "description": "Dictionary entry key for a dictionary-valued attribute; absent for other attributes.",
                                         "type": [
                                           "string",
                                           "null"
@@ -2496,7 +2598,7 @@
                                     "type": "string"
                                   },
                                   "value": {
-                                    "description": "Comparison value. For empty/not_empty/boolean/in/not_in operations omit it or use null.",
+                                    "description": "Comparison value. Absent or null for empty/not_empty/boolean/in/not_in operations.",
                                     "type": [
                                       "string",
                                       "number",
@@ -2505,7 +2607,7 @@
                                     ]
                                   },
                                   "values": {
-                                    "description": "Values of the in/not_in operations. `in` matches a user equal to one of them, `not_in` a user different from all of them. Only for string, strict_string, dictionary_string and dictionary_strict_string attributes; omit for other operations.",
+                                    "description": "Values of the in/not_in operations. `in` matches a user equal to one of them, `not_in` a user different from all of them. Only for string, strict_string, dictionary_string and dictionary_strict_string attributes; ignored by other operations.",
                                     "items": {
                                       "minLength": 1,
                                       "pattern": "\\S",
@@ -2646,112 +2748,6 @@
         "x-required-scope": "targeting.audiences:edit"
       }
     },
-    "/management/v1/applications/{application_id}/audiences/{id}/discard": {
-      "post": {
-        "description": "Delete an audience. Requires confirm_token on the second call if live placements, screens or flows still use the audience.\n\n**Required scope:** `targeting.audiences:delete`",
-        "operationId": "post_management_v1_applications_application_id_audiences_id_discard",
-        "parameters": [
-          {
-            "description": "Public ID of the resource.",
-            "in": "path",
-            "name": "application_id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Public ID of the resource.",
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
-            "explode": true,
-            "in": "query",
-            "name": "fields[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "confirm_token": {
-                    "description": "Confirmation token from a prior call that returned CONFIRMATION_REQUIRED. Resend with identical params to proceed.",
-                    "type": "string"
-                  },
-                  "only_if_unused": {
-                    "description": "Safe cleanup: refuse any incoming references and never remove associations. Defaults to false.",
-                    "type": "boolean"
-                  }
-                },
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "audience": {
-                      "additionalProperties": true,
-                      "properties": {
-                        "category_tag_ids": {},
-                        "created_at": {},
-                        "criterias": {},
-                        "id": {},
-                        "name": {},
-                        "operator": {},
-                        "type": {},
-                        "updated_at": {},
-                        "vendor_id": {}
-                      },
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "audience"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Success."
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden"
-          },
-          "422": {
-            "$ref": "#/components/responses/ConfirmationRequired"
-          },
-          "429": {
-            "$ref": "#/components/responses/RateLimited"
-          }
-        },
-        "summary": "Delete an audience",
-        "tags": [
-          "Audiences"
-        ],
-        "x-required-scope": "targeting.audiences:delete"
-      }
-    },
     "/management/v1/applications/{application_id}/campaigns": {
       "get": {
         "description": "List campaigns. Request stats to add conversion metrics to each campaign on the current page.\n\n**Required scope:** `targeting.campaigns:view`",
@@ -2799,7 +2795,7 @@
             "style": "form"
           },
           {
-            "description": "Optional fields to include. Use [\"stats\"] with an application ID to get conversion metrics.",
+            "description": "Optional fields to include. [\"stats\"] with an application ID adds conversion metrics.",
             "explode": true,
             "in": "query",
             "name": "include[]",
@@ -2939,7 +2935,7 @@
               "schema": {
                 "properties": {
                   "category_tag_ids": {
-                    "description": "Category tag public IDs (cat_…) to associate. Omit to leave existing category tags untouched.",
+                    "description": "Category tag public IDs (cat_…) to associate. Absent: the existing category tags stay.",
                     "items": {
                       "type": "string"
                     },
@@ -3035,7 +3031,7 @@
                                 "type": "string"
                               },
                               "public_id": {
-                                "description": "Existing campaign A/B test ID, if any; omit for a new campaign.",
+                                "description": "Existing campaign A/B test ID, if any; absent for a new campaign.",
                                 "type": [
                                   "string",
                                   "null"
@@ -3284,7 +3280,7 @@
                             "type": "object"
                           },
                           "trigger_event": {
-                            "description": "SDK trigger event (APP_STARTED or REDEMPTION_CONSUMED); omit for placement-only targeting.",
+                            "description": "SDK trigger event (APP_STARTED or REDEMPTION_CONSUMED); absent for placement-only targeting.",
                             "enum": [
                               "APP_STARTED",
                               "REDEMPTION_CONSUMED",
@@ -3296,7 +3292,7 @@
                             ]
                           },
                           "trigger_events": {
-                            "description": "Multiple supported SDK trigger events; omit for placement-only targeting.",
+                            "description": "Multiple supported SDK trigger events; absent for placement-only targeting.",
                             "items": {
                               "enum": [
                                 "APP_STARTED",
@@ -3315,7 +3311,7 @@
                           "audience": {
                             "properties": {
                               "public_id": {
-                                "description": "Public ID of a saved audience. Omit it to target all users.",
+                                "description": "Public ID of a saved audience. Without it, the campaign targets all users.",
                                 "type": [
                                   "string",
                                   "null"
@@ -3339,7 +3335,7 @@
                     "type": "string"
                   },
                   "placement_ids": {
-                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Omit to leave existing placements untouched; [] clears them.",
+                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Absent: the existing placements stay; [] clears them.",
                     "items": {
                       "type": "string"
                     },
@@ -3853,7 +3849,7 @@
               "schema": {
                 "properties": {
                   "category_tag_ids": {
-                    "description": "Category tag public IDs (cat_…) to associate. Omit to leave existing category tags untouched.",
+                    "description": "Category tag public IDs (cat_…) to associate. Absent: the existing category tags stay.",
                     "items": {
                       "type": "string"
                     },
@@ -3949,7 +3945,7 @@
                                 "type": "string"
                               },
                               "public_id": {
-                                "description": "Existing campaign A/B test ID, if any; omit for a new campaign.",
+                                "description": "Existing campaign A/B test ID, if any; absent for a new campaign.",
                                 "type": [
                                   "string",
                                   "null"
@@ -4198,7 +4194,7 @@
                             "type": "object"
                           },
                           "trigger_event": {
-                            "description": "SDK trigger event (APP_STARTED or REDEMPTION_CONSUMED); omit for placement-only targeting.",
+                            "description": "SDK trigger event (APP_STARTED or REDEMPTION_CONSUMED); absent for placement-only targeting.",
                             "enum": [
                               "APP_STARTED",
                               "REDEMPTION_CONSUMED",
@@ -4210,7 +4206,7 @@
                             ]
                           },
                           "trigger_events": {
-                            "description": "Multiple supported SDK trigger events; omit for placement-only targeting.",
+                            "description": "Multiple supported SDK trigger events; absent for placement-only targeting.",
                             "items": {
                               "enum": [
                                 "APP_STARTED",
@@ -4229,7 +4225,7 @@
                           "audience": {
                             "properties": {
                               "public_id": {
-                                "description": "Public ID of a saved audience. Omit it to target all users.",
+                                "description": "Public ID of a saved audience. Without it, the campaign targets all users.",
                                 "type": [
                                   "string",
                                   "null"
@@ -4253,7 +4249,7 @@
                     "type": "string"
                   },
                   "placement_ids": {
-                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Omit to leave existing placements untouched; [] clears them.",
+                    "description": "Placement public IDs (plac_…) this campaign targets. For Management/MCP drafts, saves the selection for the console editor; delivery starts only when running. Absent: the existing placements stay; [] clears them.",
                     "items": {
                       "type": "string"
                     },
@@ -5082,7 +5078,7 @@
         "x-required-scope": "setup.custom_events:view"
       },
       "post": {
-        "description": "Declare a custom event property on an application. It is available to every custom event of the app. data_type must be one of: int, bool, float, string, date, array_of_strings.\n\n**Required scope:** `setup.custom_events:create`",
+        "description": "Declare a custom event property on an application. It is available to every custom event of the app. data_type is one of: int, bool, float, string, date, array_of_strings.\n\n**Required scope:** `setup.custom_events:create`",
         "operationId": "post_management_v1_applications_application_id_custom_event_properties",
         "parameters": [
           {
@@ -5349,7 +5345,7 @@
         "x-required-scope": "setup.custom_events:view"
       },
       "patch": {
-        "description": "Update a custom event property (partial — omitted fields are left untouched). data_type must be one of: int, bool, float, string, date, array_of_strings.\n\n**Required scope:** `setup.custom_events:edit`",
+        "description": "Update a custom event property (partial — omitted fields are left untouched). data_type is one of: int, bool, float, string, date, array_of_strings.\n\n**Required scope:** `setup.custom_events:edit`",
         "operationId": "patch_management_v1_applications_application_id_custom_event_properties_id",
         "parameters": [
           {
@@ -5611,7 +5607,7 @@
                     "type": "string"
                   },
                   "custom_event_properties": {
-                    "description": "Properties this event carries — fully replaces the existing set. Each entry is either { id } (an existing property public_id of the application) or { name, data_type, position? } (links the application's property with that name, or declares it; data_type is required and must match). A property is shared by every event of the application: it is renamed, retyped or deleted through the custom event properties endpoints. data_type must be one of: int, bool, float, string, date, array_of_strings.",
+                    "description": "Properties this event carries — fully replaces the existing set. Each entry is either { id } (an existing property public_id of the application) or { name, data_type, position? } (links the application's property with that name, or declares it; data_type is required and matches the existing property). A property is shared by every event of the application: it is renamed, retyped or deleted through the custom event properties endpoints. data_type is one of: int, bool, float, string, date, array_of_strings.",
                     "items": {
                       "additionalProperties": true,
                       "type": "object"
@@ -5834,7 +5830,7 @@
                     "type": "string"
                   },
                   "custom_event_properties": {
-                    "description": "Properties this event carries — fully replaces the existing set. Each entry is either { id } (an existing property public_id of the application) or { name, data_type, position? } (links the application's property with that name, or declares it; data_type is required and must match). A property is shared by every event of the application: it is renamed, retyped or deleted through the custom event properties endpoints. data_type must be one of: int, bool, float, string, date, array_of_strings.",
+                    "description": "Properties this event carries — fully replaces the existing set. Each entry is either { id } (an existing property public_id of the application) or { name, data_type, position? } (links the application's property with that name, or declares it; data_type is required and matches the existing property). A property is shared by every event of the application: it is renamed, retyped or deleted through the custom event properties endpoints. data_type is one of: int, bool, float, string, date, array_of_strings.",
                     "items": {
                       "additionalProperties": true,
                       "type": "object"
@@ -6017,7 +6013,7 @@
         "x-required-scope": "setup.user_attributes:view"
       },
       "post": {
-        "description": "Create a custom property (user-attribute schema definition) on an application. data_type must be one of: bool, date, float, int, array_string, string, version.\n\n**Required scope:** `setup.user_attributes:create`",
+        "description": "Create a custom property (user-attribute schema definition) on an application. data_type is one of: bool, date, float, int, array_string, string, version.\n\n**Required scope:** `setup.user_attributes:create`",
         "operationId": "post_management_v1_applications_application_id_custom_properties",
         "parameters": [
           {
@@ -6050,7 +6046,7 @@
               "schema": {
                 "properties": {
                   "category": {
-                    "description": "Use Insight Attributes for survey answer storage. Other values are ignored, matching the console.",
+                    "description": "Insight Attributes stores survey answers. Other values are ignored, matching the console.",
                     "type": "string"
                   },
                   "data_type": {
@@ -6058,7 +6054,7 @@
                     "type": "string"
                   },
                   "key": {
-                    "description": "SDK key used to set this property's value. Alphanumeric, must not start with a digit.",
+                    "description": "SDK key used to set this property's value. Alphanumeric, not starting with a digit.",
                     "type": "string"
                   },
                   "name": {
@@ -6217,7 +6213,7 @@
         "x-required-scope": "setup.user_attributes:view"
       },
       "patch": {
-        "description": "Update a custom property (partial — omitted fields are left untouched). data_type must be one of: bool, date, float, int, array_string, string, version. Builtin properties cannot be updated.\n\n**Required scope:** `setup.user_attributes:edit`",
+        "description": "Update a custom property (partial — omitted fields are left untouched). data_type is one of: bool, date, float, int, array_string, string, version. Builtin properties cannot be updated.\n\n**Required scope:** `setup.user_attributes:edit`",
         "operationId": "patch_management_v1_applications_application_id_custom_properties_id",
         "parameters": [
           {
@@ -6263,7 +6259,7 @@
                     "type": "string"
                   },
                   "key": {
-                    "description": "SDK key used to set this property's value. Alphanumeric, must not start with a digit.",
+                    "description": "SDK key used to set this property's value. Alphanumeric, not starting with a digit.",
                     "type": "string"
                   },
                   "name": {
@@ -6332,7 +6328,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/events": {
       "get": {
-        "description": "Server-side events recorded by Purchasely, counted per period and per event type: the raw layer under every other chart, with the webhook event names.\n\n- Returns `{data: {\"<period>\": {period, Activate: n, SubscriptionStarted: n, SubscriptionRenewed: n, TransactionProcessed: n, ...}}}`: one object per period, one key per event type that occurred, names in CamelCase (`SUBSCRIPTION_STARTED` → `SubscriptionStarted`). Every event type is returned, there is no event selection.\n- Definition: one count per backend event, dated on the day Purchasely created it. No deduplication and no lifecycle logic: a renewal counts one `SubscriptionRenewed`, one `TransactionProcessed` and one `Activate` the same day. `Activate` / `Deactivate` are entitlement events (access granted or removed) and fire on every receipt; the others are lifecycle events.\n- Counted: production events, one-time purchase events included, every listed event type included (`RetentionMessageRequested`, `InstallmentPaid`, `RenewalDisabled`, `SubscriptionDeferred`, ...). Not counted: sandbox, SDK events, future-dated events, and the events of subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted), so `FamilySharedRevoked` is always 0 here.\n- Unit: count of events. A flow: summable across periods, never comparable to subscription counts (`subscription_activations`, `paid_subscription_movements` dedup per subscription and apply rules).\n- Filters applied: platform_names, plans, period_types, countries (store country), audiences, placements, screens, campaigns, ab_test_variants. The table has no offer type, promotional offer or family-sharing column, so those filters are not offered. Omitting `application_id` blends every app you can access.\n- Not this tool: activations, movements, retention, revenue; use the dedicated tools. Use this one to audit volumes (billing retries, grace periods, refunds, pauses) and to reconcile with webhooks.\n- Store specifics: pause events are Google Play only; `InstallmentPaid` / `InstallmentRefunded` are App Store monthly-commitment plans only.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-events\n- Recommended periodicity: DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Server-side events recorded by Purchasely, counted per period and per event type: the raw layer under every other chart, with the webhook event names.\n\n- Returns `{data: {\"<period>\": {period, Activate: n, SubscriptionStarted: n, SubscriptionRenewed: n, TransactionProcessed: n, ...}}}`: one object per period, one key per event type that occurred, names in CamelCase (`SUBSCRIPTION_STARTED` → `SubscriptionStarted`). Every event type is returned, there is no event selection.\n- Definition: one count per backend event, dated on the day Purchasely created it. No deduplication and no lifecycle logic: a renewal counts one `SubscriptionRenewed`, one `TransactionProcessed` and one `Activate` the same day. `Activate` / `Deactivate` are entitlement events (access granted or removed) and fire on every receipt; the others are lifecycle events.\n- Counted: production events, one-time purchase events included, every listed event type included (`RetentionMessageRequested`, `InstallmentPaid`, `RenewalDisabled`, `SubscriptionDeferred`, ...). Not counted: sandbox, SDK events, future-dated events, and the events of subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted), so `FamilySharedRevoked` is 0 here.\n- Unit: count of events. A flow: summable across periods, not comparable to subscription counts (the activation and paid-movement counts dedup per subscription and apply rules).\n- Filters applied: platform_names, plans, period_types, countries (store country), audiences, placements, screens, campaigns, ab_test_variants. The table has no offer type, promotional offer or family-sharing column, so those filters are not offered. Omitting `application_id` blends every app you can access.\n- Not covered here: activations, movements, retention, revenue, each in its own chart. This chart audits volumes (billing retries, grace periods, refunds, pauses) and reconciles with webhooks.\n- Store specifics: pause events are Google Play only; `InstallmentPaid` / `InstallmentRefunded` are App Store monthly-commitment plans only.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-events\n- Recommended periodicity: DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_events",
         "parameters": [
           {
@@ -6345,7 +6341,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -6584,7 +6580,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -6881,7 +6877,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -7188,7 +7184,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -7466,7 +7462,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/mrr_evolution_live": {
       "get": {
-        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is always empty: compute changes from `by_month`.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, never a flow: never sum points, never average them; read one date. For a month-end figure, read `selected_date` with `date_range` ending on the last day of the month, or use `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not this tool: cash revenue by day (`subscriptions_revenues`), the paying base (`subscription_evolution` with segment=paid), entries and exits (`paid_subscription_movements`).\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is empty: `by_month` carries the snapshots to compare.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, not a flow: a sum or an average of points has no meaning; each point is the value on one date. A month-end figure is `selected_date` with a `date_range` ending on the last day of the month, or the last point with `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not covered here: cash revenue by day, the paying base, entries into and exits from the paid base.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_mrr_evolution_live",
         "parameters": [
           {
@@ -7479,7 +7475,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -7771,7 +7767,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -8077,7 +8073,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -8403,7 +8399,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -8709,7 +8705,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -9014,7 +9010,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -9183,7 +9179,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -9201,7 +9197,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -9343,7 +9339,7 @@
             "style": "form"
           },
           {
-            "description": "Split the paywall views / unique viewers (primary metric) by one dimension. Omit for a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; country = store country (ISO code).",
+            "description": "Split the paywall views / unique viewers (primary metric) by one dimension. Without it, a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; country = store country (ISO code).",
             "in": "query",
             "name": "primary_metric_group_by",
             "required": false,
@@ -9360,7 +9356,7 @@
             }
           },
           {
-            "description": "Split the purchases / conversions (secondary metric) by one dimension. Omit for a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; plan = subscription plan; ab_test_variant = A/B test variant; country = store country (ISO code).",
+            "description": "Split the purchases / conversions (secondary metric) by one dimension. Without it, a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; plan = subscription plan; ab_test_variant = A/B test variant; country = store country (ISO code).",
             "in": "query",
             "name": "secondary_metric_group_by",
             "required": false,
@@ -9434,7 +9430,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/mau_reports": {
       "get": {
-        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today, or over `date_range` when you give one.\n\n- Always monthly: takes no `periodicity` or other filter.\n- `date_range` is optional and starts no earlier than 2025-06-01, the first day with data. Without it, the window is the last 12 months.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are never summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: do not sum it across months.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today, or over `date_range` when you give one.\n\n- Monthly only: takes no `periodicity` or other filter.\n- `date_range` is optional and starts no earlier than 2025-06-01, the first day with data. Without it, the window is the last 12 months.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are not summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: a sum across months counts a user once per month.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_mau_reports",
         "parameters": [
           {
@@ -9447,7 +9443,7 @@
             }
           },
           {
-            "description": "Optional two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive. Defaults to the last 12 months. Data starts on 2025-06-01. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Optional two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive. Defaults to the last 12 months. Data starts on 2025-06-01. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -9524,7 +9520,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/paid_subscription_movements": {
       "get": {
-        "description": "Paid subscription movements: for each period, how many PAYING subscriptions (full price or paid offer) entered the paid base and how many left it.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, total_activations_count, total_churns_count, net_movement_count}` rows.\n- `total_activations_count`: subscriptions that entered the paid base (direct purchases, paid offer starts, trial/intro/promo conversions, reactivations). Despite the name, this includes reactivations: read it as \"entries into the paid base\", not as the activations of `subscription_activations`. A paid offer enters on the day it starts, never again when it converts to full price.\n- `total_churns_count`: subscriptions that left it (voluntary churn incl. Google Play pause, involuntary/billing-failure churn, refunds).\n- Not a movement: a paid-to-paid plan change, a grace period (access kept), a paid offer converting to full price. Entering billing retry is an exit and the recovery an entry, so a recovered payment failure shows as one churn and one entry; same for pause and resume.\n- Entries are comparable across stores: a returning iOS customer is a REACTIVATION, a returning Android customer an ACTIVATION (Google does not link a purchase to an expired one), both counted here.\n- `net_movement_count`: `total_activations_count - total_churns_count`.\n- Unit: count of subscriptions. A flow: summable across periods.\n- Always restricted to the paid segment (no `segment` parameter). This is the paid counterpart of `subscription_activations`.\n- These movements do not reconcile exactly with `subscription_evolution`: a close is not the previous close plus `net_movement_count`, because the two follow different rules. Movements count only classified store events and apply the paid filter to each event. ENTERED_BILLING_RETRY and GRACE_PERIOD_TERMINATED count as involuntary churn on their date, and a switch from paid to free without DEACTIVATE counts no churn.\n- For the exact base on a date, use `subscription_evolution` (its last row on the `date_range` end date, or `periodicity=DAY`), not a close minus movements.\n- Recommended periodicity: MONTH.\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Paid subscription movements: for each period, how many PAYING subscriptions (full price or paid offer) entered the paid base and how many left it.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, total_activations_count, total_churns_count, net_movement_count}` rows.\n- `total_activations_count`: subscriptions that entered the paid base (direct purchases, paid offer starts, trial/intro/promo conversions, reactivations). Despite the name, this includes reactivations: it counts entries into the paid base, not subscription activations. A paid offer enters on the day it starts, not again when it converts to full price.\n- `total_churns_count`: subscriptions that left it (voluntary churn incl. Google Play pause, involuntary/billing-failure churn, refunds).\n- Not a movement: a paid-to-paid plan change, a grace period (access kept), a paid offer converting to full price. Entering billing retry is an exit and the recovery an entry, so a recovered payment failure shows as one churn and one entry; same for pause and resume.\n- Entries are comparable across stores: a returning iOS customer is a REACTIVATION, a returning Android customer an ACTIVATION (Google does not link a purchase to an expired one), both counted here.\n- `net_movement_count`: `total_activations_count - total_churns_count`.\n- Unit: count of subscriptions. A flow: summable across periods.\n- Restricted to the paid segment (no `segment` parameter). It is the paid counterpart of the subscription activation count.\n- These movements do not reconcile exactly with the active subscription base: a close is not the previous close plus `net_movement_count`, because the two follow different rules. Movements count only classified store events and apply the paid filter to each event. ENTERED_BILLING_RETRY and GRACE_PERIOD_TERMINATED count as involuntary churn on their date, and a switch from paid to free without DEACTIVATE counts no churn.\n- The exact base on a date is the active subscription base on that date, not a close minus movements.\n- Recommended periodicity: MONTH.\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_paid_subscription_movements",
         "parameters": [
           {
@@ -9537,7 +9533,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -9555,7 +9551,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -9725,7 +9721,7 @@
             "style": "form"
           },
           {
-            "description": "Split the movements by one dimension. Omit for a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); campaign = campaign; event_types = movement type — entries: ACTIVATION, TRIAL_CONVERTED, INTRO_OFFER_STARTED/CONVERTED, PROMO_CODE_STARTED/CONVERTED, PROMOTIONAL_OFFER_STARTED/CONVERTED, REACTIVATION; exits: VOLUNTARY_CHURN, INVOLUNTARY_CHURN, REFUND (each row then carries only the count that applies).",
+            "description": "Split the movements by one dimension. Without it, a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); campaign = campaign; event_types = movement type — entries: ACTIVATION, TRIAL_CONVERTED, INTRO_OFFER_STARTED/CONVERTED, PROMO_CODE_STARTED/CONVERTED, PROMOTIONAL_OFFER_STARTED/CONVERTED, REACTIVATION; exits: VOLUNTARY_CHURN, INVOLUNTARY_CHURN, REFUND (each row then carries only the count that applies).",
             "in": "query",
             "name": "group_by",
             "required": false,
@@ -9804,7 +9800,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/paid_subscription_retention": {
       "get": {
-        "description": "Subscription retention: a cohort matrix. Subscriptions are grouped by the period in which they entered the selected segment, and each cohort is followed period after period to see how many are still in it, with the revenue each cohort has generated.\n\n- Returns `{rows, totals, grand_total}`. `rows`: one per (`cohort_date`, `period_date`), with `period_name` (\"MONTH 3\"), `retained_count`, `retained_ratio` (a 0 to 1 fraction, not a percentage) and `is_partial` (the period is still running). `totals`: one per cohort, with `total_count`, `total_revenue_in_dashboard_currency` and `revenue_per_subscription_in_dashboard_currency`. `grand_total`: the \"Total\" row of the console, where each period's ratio is computed only over the cohorts old enough to have reached it (not an average of the rows).\n- The segment is a payment state: a subscription is in it while its last payment matches it. `all` (default, console \"All subscriptions\"): full price, paid offers and free periods. A free trial enters at its start and its conversion to paid continues the same entry; a trial that never pays churns at its end. `paid`: full price and paid intro or promotional offers. A free trial enters at its first payment (a trial started on January 28 that converts on February 4 joins the February cohort) and a trial that never pays is in no cohort. `full_price`: full-price payments only; a paid intro offer started in January that converts in April enters January under `paid` and April under `full_price`. There is no `free` or `discounted` segment.\n- Cohort entry: the period in which the subscription starts to match the segment, after no payment or after a payment that does not match. Cohort exit, counted as churn: the first of a churn of the subscription (termination at expiry, cancellation during a grace period, Google Play pause, entering billing retry, grace period ended unpaid, refund, refund of the first payment after an offer) or a later payment that no longer matches the segment (under `paid`, a free period; under `full_price`, a paid offer or a free period). A return is a new entry: a reactivation, a billing retry recovery, an unpause, or a payment that matches the segment again. So one subscription can have several entries, and `total_count` counts entries, not unique subscribers.\n- Retained in period N: the entry has not ended by the end of period N. An entry that ends during period N is not retained in period N, so period 0 can be below 1; a subscription that starts and churns in the same period is in that cohort and not retained in period 0. A grace period keeps the entry retained. A plan change is not a churn, but under `paid` or `full_price` it ends the entry, or starts one, when it changes the payment type.\n- Cohorts are the entries inside `date_range`, from the start of its first period; the retention periods run until today (100 at most). Events before the first cohort period are not read: a subscription that already matched the segment before it is in no cohort until it returns after an exit, so this is not the active base.\n- Revenue: the transactions of the cohort's entries from their entry until their exit (the payment that ends an entry counts in that entry) or today, refunds deducted, including transactions after the `date_range` end date, converted to the app's dashboard currency (app settings) at the rate of the cohort date. `revenue_per_subscription` divides it by the cohort size.\n- Unit: counts of subscriptions and 0 to 1 ratios; revenue in the app's dashboard currency. Never sum cohorts across periods, and never reconcile totals across periodicities: monthly cohorts hide churn-and-recovery pairs that weekly cohorts show twice.\n- Not this tool: the active base per period (`subscription_evolution`), entries and exits per period (`paid_subscription_movements`, `subscription_activations`), the conversion of trials and intro offers (no v2 tool yet).\n- How each number is computed and the edge cases (subscriptions already active before the range, same-period churn, reactivations across weekly cohorts, currency conversion): https://docs.purchasely.com/docs/subscription-retention\n- Recommended periodicity: MONTH, matched to the plans' billing period with `period_types`. Filters apply to the latest state of each subscription's lifecycle, not to its state at entry. Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription retention: a cohort matrix. Subscriptions are grouped by the period in which they entered the selected segment, and each cohort is followed period after period to see how many are still in it, with the revenue each cohort has generated.\n\n- Returns `{rows, totals, grand_total}`. `rows`: one per (`cohort_date`, `period_date`), with `period_name` (\"MONTH 3\"), `retained_count`, `retained_ratio` (a 0 to 1 fraction, not a percentage) and `is_partial` (the period is still running). `totals`: one per cohort, with `total_count`, `total_revenue_in_dashboard_currency` and `revenue_per_subscription_in_dashboard_currency`. `grand_total`: the \"Total\" row of the console, where each period's ratio is computed only over the cohorts old enough to have reached it (not an average of the rows).\n- The segment is a payment state: a subscription is in it while its last payment matches it. `all` (default, console \"All subscriptions\"): full price, paid offers and free periods. A free trial enters at its start and its conversion to paid continues the same entry; an unpaid trial churns at its end. `paid`: full price and paid intro or promotional offers. A free trial enters at its first payment (a trial started on January 28 that converts on February 4 joins the February cohort) and an unpaid trial is in no cohort. `full_price`: full-price payments only; a paid intro offer started in January that converts in April enters January under `paid` and April under `full_price`. There is no `free` or `discounted` segment.\n- Cohort entry: the period in which the subscription starts to match the segment, after no payment or after a payment that does not match. Cohort exit, counted as churn: the first of a churn of the subscription (termination at expiry, cancellation during a grace period, Google Play pause, entering billing retry, grace period ended unpaid, refund, refund of the first payment after an offer) or a later payment that no longer matches the segment (under `paid`, a free period; under `full_price`, a paid offer or a free period). A return is a new entry: a reactivation, a billing retry recovery, an unpause, or a payment that matches the segment again. So one subscription can have several entries, and `total_count` counts entries, not unique subscribers.\n- Retained in period N: the entry has not ended by the end of period N. An entry that ends during period N is not retained in period N, so period 0 can be below 1; a subscription that starts and churns in the same period is in that cohort and not retained in period 0. A grace period keeps the entry retained. A plan change is not a churn, but under `paid` or `full_price` it ends the entry, or starts one, when it changes the payment type.\n- Cohorts are the entries inside `date_range`, from the start of its first period; the retention periods run until today (100 at most). Events before the first cohort period are not read: a subscription that already matched the segment before it is in no cohort until it returns after an exit, so this is not the active base.\n- Revenue: the transactions of the cohort's entries from their entry until their exit (the payment that ends an entry counts in that entry) or today, refunds deducted, including transactions after the `date_range` end date, converted to the app's dashboard currency (app settings) at the rate of the cohort date. `revenue_per_subscription` divides it by the cohort size.\n- Unit: counts of subscriptions and 0 to 1 ratios; revenue in the app's dashboard currency. Cohorts do not add up across periods, and totals do not reconcile across periodicities: monthly cohorts hide churn-and-recovery pairs that weekly cohorts show twice.\n- Not covered here: the active base per period, entries and exits per period, the conversion of trials and intro offers (no v2 tool yet).\n- How each number is computed and the edge cases (subscriptions already active before the range, same-period churn, reactivations across weekly cohorts, currency conversion): https://docs.purchasely.com/docs/subscription-retention\n- Recommended periodicity: MONTH, matched to the plans' billing period with `period_types`. Filters apply to the latest state of each subscription's lifecycle, not to its state at entry. Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_paid_subscription_retention",
         "parameters": [
           {
@@ -9817,7 +9813,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -9835,7 +9831,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -10183,7 +10179,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -10201,7 +10197,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -10343,7 +10339,7 @@
             "style": "form"
           },
           {
-            "description": "Split the series by one dimension. Omit for a single, ungrouped series. With sdk_version, a version gets its own series when it reaches 3% of app starts in at least one period. The newest version always gets its own series. At most 8 versions get their own series. The other versions are summed into one \"Other\" series. sdk_running_mode is never collapsed. sdk_version = SDK version; sdk_running_mode = SDK running mode.",
+            "description": "Split the series by one dimension. Without it, a single, ungrouped series. With sdk_version, a version gets its own series when it reaches 3% of app starts in at least one period. The newest version gets its own series. At most 8 versions get their own series. The other versions are summed into one \"Other\" series. sdk_running_mode is not collapsed. sdk_version = SDK version; sdk_running_mode = SDK running mode.",
             "in": "query",
             "name": "group_by",
             "required": false,
@@ -10425,7 +10421,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -10626,7 +10622,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/subscription_activations": {
       "get": {
-        "description": "Subscription activations: how many subscriptions started in each period.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, total_activations_count}` rows, one per period (and per `group_by` value when set).\n- Each subscription counts once, on its first activation event inside the chosen segment: direct purchase, free-trial/intro/promo start, or trial/intro/promo conversion to paid.\n- For `segment=paid`, only the first PAYING activation counts.\n- Reactivations, billing-retry recoveries and unpauses are never counted, but they take part in choosing a subscription's earliest event and can hide a later start. Family-shared subscriptions are excluded.\n- Store asymmetry: on iOS a customer who resubscribes in the same subscription group continues the same subscription (a reactivation, not an activation); on Android a purchase after full expiry is a new subscription (Google does not link it to the old one), so a returning Android customer IS an activation, usually at full price. Do not compare iOS and Android activations one to one; `paid_subscription_movements` entries are comparable across stores.\n- Filter order: `platform_names`, `countries` and `segment` apply before the earliest event is chosen; `plans`, `period_types`, `screens`, `placements`, `audiences`, `campaigns`, `ab_test_variants` and `offer_types` apply after and can only remove activations. `offer_types` is the offer of the earliest event (FREE_TRIAL returns subscriptions that started with a trial).\n- Unit: count of subscriptions, not people. Dated on the day Purchasely recorded the event, not the store purchase date. A flow: summable across periods.\n- Recommended periodicity: MONTH, or WEEK for ranges under ~6 months.\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription activations: how many subscriptions started in each period.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, total_activations_count}` rows, one per period (and per `group_by` value when set).\n- Each subscription counts once, on its first activation event inside the chosen segment: direct purchase, free-trial/intro/promo start, or trial/intro/promo conversion to paid.\n- For `segment=paid`, only the first PAYING activation counts.\n- Reactivations, billing-retry recoveries and unpauses are not counted, but they take part in choosing a subscription's earliest event and can hide a later start. Family-shared subscriptions are excluded.\n- Store asymmetry: on iOS a customer who resubscribes in the same subscription group continues the same subscription (a reactivation, not an activation); on Android a purchase after full expiry is a new subscription (Google does not link it to the old one), so a returning Android customer IS an activation, usually at full price. iOS and Android activations are not comparable one to one; entries into the paid base are comparable across stores.\n- Filter order: `platform_names`, `countries` and `segment` apply before the earliest event is chosen; `plans`, `period_types`, `screens`, `placements`, `audiences`, `campaigns`, `ab_test_variants` and `offer_types` apply after and can only remove activations. `offer_types` is the offer of the earliest event (FREE_TRIAL returns subscriptions that started with a trial).\n- Unit: count of subscriptions, not people. Dated on the day Purchasely recorded the event, not the store purchase date. A flow: summable across periods.\n- Recommended periodicity: MONTH, or WEEK for ranges under ~6 months.\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_subscription_activations",
         "parameters": [
           {
@@ -10639,7 +10635,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -10657,7 +10653,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -10827,7 +10823,7 @@
             "style": "form"
           },
           {
-            "description": "Split the series by one dimension. Omit for a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); campaign = campaign; event_types = activation event (SUBSCRIPTION_STARTED, TRIAL_STARTED, TRIAL_CONVERTED, INTRO_OFFER_STARTED/CONVERTED, PROMO_CODE_STARTED/CONVERTED, PROMOTIONAL_OFFER_STARTED/CONVERTED).",
+            "description": "Split the series by one dimension. Without it, a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); campaign = campaign; event_types = activation event (SUBSCRIPTION_STARTED, TRIAL_STARTED, TRIAL_CONVERTED, INTRO_OFFER_STARTED/CONVERTED, PROMO_CODE_STARTED/CONVERTED, PROMOTIONAL_OFFER_STARTED/CONVERTED).",
             "in": "query",
             "name": "group_by",
             "required": false,
@@ -10922,7 +10918,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/subscription_evolution": {
       "get": {
-        "description": "Active subscription base per period.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, count}` rows, one per period (and per `group_by` value when set).\n- `count`: the number of subscriptions active at the close of the period. The last row is the number active at the end of `date_range` (end date included), so a range ending mid-period reads the base on that date.\n- Auto-renewing, cancelled-but-not-expired and grace-period subscriptions all count as active. Not active: billing retry (on hold), paused, expired, revoked, refunded. Family-shared subscriptions and transfers are excluded.\n- The console's \"Subscription Status\" chart is this tool with `group_by=subscription_status` (AUTO_RENEWING, AUTO_RENEWING_CANCELED, IN_GRACE_PERIOD); there is no separate status tool.\n- `segment` reads the price at which the subscription's current segment opened: a free trial moves from `free` to `paid` on the day it converts, so a drop of the free base is usually conversions, not churn.\n- Unit: count of active subscriptions. A stock, not a flow: never sum it across periods. Read the last period for the current base.\n- The `paid_subscription_movements` flows do not reconcile exactly with this base: a close is not the previous close plus `net_movement_count`, because the two follow different rules. This base counts every ACTIVATE and DEACTIVATE, keeps a grace-period subscription active until its DEACTIVATE, and ends a paid segment when the offer changes from paid to free.\n- For the exact base on a date, read the last row of a `date_range` that ends on that date, or use `periodicity=DAY`, not a close plus movements.\n- Recommended periodicity: MONTH (WEEK for a close look at the last few months).\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Active subscription base per period.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, count}` rows, one per period (and per `group_by` value when set).\n- `count`: the number of subscriptions active at the close of the period. The last row is the number active at the end of `date_range` (end date included), so a range ending mid-period reads the base on that date.\n- Auto-renewing, cancelled-but-not-expired and grace-period subscriptions all count as active. Not active: billing retry (on hold), paused, expired, revoked, refunded. Family-shared subscriptions and transfers are excluded.\n- The console's \"Subscription Status\" chart is this tool with `group_by=subscription_status` (AUTO_RENEWING, AUTO_RENEWING_CANCELED, IN_GRACE_PERIOD); there is no separate status tool.\n- `segment` reads the price at which the subscription's current segment opened: a free trial moves from `free` to `paid` on the day it converts, so a drop of the free base is usually conversions, not churn.\n- Unit: count of active subscriptions. A stock, not a flow: a sum across periods has no meaning. The last period is the current base.\n- The paid subscription movements do not reconcile exactly with this base: a close is not the previous close plus `net_movement_count`, because the two follow different rules. This base counts every ACTIVATE and DEACTIVATE, keeps a grace-period subscription active until its DEACTIVATE, and ends a paid segment when the offer changes from paid to free.\n- The exact base on a date is the last row of a `date_range` that ends on that date, or a `periodicity=DAY` row, not a close plus movements.\n- Recommended periodicity: MONTH (WEEK for a close look at the last few months).\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_subscription_evolution",
         "parameters": [
           {
@@ -10935,7 +10931,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -10953,7 +10949,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -11123,7 +11119,7 @@
             "style": "form"
           },
           {
-            "description": "Split the active base by one dimension. Omit for a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); subscription_status = subscription status (AUTO_RENEWING, AUTO_RENEWING_CANCELED, IN_GRACE_PERIOD); campaign = campaign.",
+            "description": "Split the active base by one dimension. Without it, a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); subscription_status = subscription status (AUTO_RENEWING, AUTO_RENEWING_CANCELED, IN_GRACE_PERIOD); campaign = campaign.",
             "in": "query",
             "name": "group_by",
             "required": false,
@@ -11218,7 +11214,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/subscription_reactivations": {
       "get": {
-        "description": "Subscription reactivations: how many subscriptions known to Purchasely regained access in each period after having lost it.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, total_reactivations_count}` rows, one per period (and per `group_by` value when set).\n- Counted, for the SAME store subscription: a re-subscription after expiry or cancellation (iOS: any product of the same subscription group, identified by Apple's original transaction id; Android: the same purchase token, or a token Google linked to it, which only happens before the previous subscription expired), a recovery after a billing retry, a resume after a Google Play pause.\n- Not counted: a grace-period recovery (access was never lost), a refund reversal, a plan change, and any return with a NEW store subscription. On Android a purchase after full expiry always gets a new, unlinked token: it is an activation in `subscription_activations`, even when the customer is known. Android reactivations are therefore structurally low and are not a win-back measure; most Android SUBSCRIPTION_REACTIVATED events are renewals confirmed by Google just after Purchasely terminated the subscription at its expiry time.\n- `group_by=event_types`: SUBSCRIPTION_REACTIVATED (re-subscription), SUBSCRIPTION_RECOVERED_FROM_BILLING_RETRY, SUBSCRIPTION_UNPAUSED. When the offer changed at the reactivation (a trial converting during a billing retry recovery), the row is labelled TRIAL_CONVERTED, INTRO_OFFER_CONVERTED, PROMO_CODE_CONVERTED or PROMOTIONAL_OFFER_CONVERTED instead. Use it to separate voluntary returns from billing recoveries.\n- `segment` is the price the subscription came back at: `free` (a free win-back offer; the stores rarely grant a second free trial), `discounted` (paid offer), `full_price`, `paid`.\n- One count per subscription per day. Family-shared subscriptions and transfers are excluded.\n- Unit: count of subscriptions. A flow: summable across periods. A reactivation is never an activation; a reactivation at a paid price is also an entry in `paid_subscription_movements`. To compare stores, add activations and reactivations.\n- Recommended periodicity: MONTH; DAY to read the days after a win-back campaign.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-reactivations\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription reactivations: how many subscriptions known to Purchasely regained access in each period after having lost it.\n\n- Returns an array of `{period, group_by, group_by_public_id, group_by_name, total_reactivations_count}` rows, one per period (and per `group_by` value when set).\n- Counted, for the SAME store subscription: a re-subscription after expiry or cancellation (iOS: any product of the same subscription group, identified by Apple's original transaction id; Android: the same purchase token, or a token Google linked to it, which only happens before the previous subscription expired), a recovery after a billing retry, a resume after a Google Play pause.\n- Not counted: a grace-period recovery (access was not lost), a refund reversal, a plan change, and any return with a NEW store subscription. On Android a purchase after full expiry gets a new, unlinked token: it is a subscription activation, even when the customer is known. Android reactivations are therefore structurally low and are not a win-back measure; most Android SUBSCRIPTION_REACTIVATED events are renewals confirmed by Google just after Purchasely terminated the subscription at its expiry time.\n- `group_by=event_types`: SUBSCRIPTION_REACTIVATED (re-subscription), SUBSCRIPTION_RECOVERED_FROM_BILLING_RETRY, SUBSCRIPTION_UNPAUSED. When the offer changed at the reactivation (a trial converting during a billing retry recovery), the row is labelled TRIAL_CONVERTED, INTRO_OFFER_CONVERTED, PROMO_CODE_CONVERTED or PROMOTIONAL_OFFER_CONVERTED instead. It separates voluntary returns from billing recoveries.\n- `segment` is the price the subscription came back at: `free` (a free win-back offer; the stores rarely grant a second free trial), `discounted` (paid offer), `full_price`, `paid`.\n- One count per subscription per day. Family-shared subscriptions and transfers are excluded.\n- Unit: count of subscriptions. A flow: summable across periods. A reactivation is not an activation; a reactivation at a paid price is also an entry into the paid base. To compare stores, add activations and reactivations.\n- Recommended periodicity: MONTH; DAY to read the days after a win-back campaign.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-reactivations\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_subscription_reactivations",
         "parameters": [
           {
@@ -11231,7 +11227,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Every time-series tool in this namespace needs it. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -11249,7 +11245,7 @@
             "style": "form"
           },
           {
-            "description": "Bucket granularity. Defaults to MONTH. Use DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
+            "description": "Bucket granularity. Defaults to MONTH. DAY suits ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond. Each row's `period` is the bucket's start date.",
             "in": "query",
             "name": "periodicity",
             "required": false,
@@ -11419,7 +11415,7 @@
             "style": "form"
           },
           {
-            "description": "Split the series by one dimension. Omit for a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); campaign = campaign; event_types = reactivation cause (SUBSCRIPTION_REACTIVATED, SUBSCRIPTION_RECOVERED_FROM_BILLING_RETRY, SUBSCRIPTION_UNPAUSED), or the offer conversion it revealed (TRIAL_CONVERTED, INTRO_OFFER_CONVERTED, PROMO_CODE_CONVERTED, PROMOTIONAL_OFFER_CONVERTED).",
+            "description": "Split the series by one dimension. Without it, a single, ungrouped series. Values beyond the 10 largest groups are collapsed into one \"Other\" row. platform = store platform (ios, android, …); screen = paywall screen the subscription was purchased from; placement = placement the paywall was shown at; audience = audience the user matched; ab_test_variant = A/B test variant; plan = subscription plan; country = store country (ISO code); offer_types = offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMO_CODE, PROMOTIONAL_OFFER); payment_types = payment type (FULL_PRICE, PAID_OFFER, FREE_OFFER); period_types = plan billing period (P1W, P1M, P1Y, …); campaign = campaign; event_types = reactivation cause (SUBSCRIPTION_REACTIVATED, SUBSCRIPTION_RECOVERED_FROM_BILLING_RETRY, SUBSCRIPTION_UNPAUSED), or the offer conversion it revealed (TRIAL_CONVERTED, INTRO_OFFER_CONVERTED, PROMO_CODE_CONVERTED, PROMOTIONAL_OFFER_CONVERTED).",
             "in": "query",
             "name": "group_by",
             "required": false,
@@ -11618,7 +11614,7 @@
         "x-required-scope": "experiences.flows:view"
       },
       "post": {
-        "description": "Create an in-app flow: a graph of steps, each displaying a screen, that the SDK opens through the deeplink ply/flows/<vendor_id>. Send the same content as draft_content to publish it right away.\n\n**Required scope:** `experiences.flows:create`",
+        "description": "Create an in-app flow: a graph of steps, each displaying a screen, that the SDK opens through the deeplink ply/flows/<vendor_id>. content equal to draft_content publishes it right away.\n\n**Required scope:** `experiences.flows:create`",
         "operationId": "post_management_v1_applications_application_id_flows",
         "parameters": [
           {
@@ -11656,7 +11652,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. Send the same value as draft_content to publish on creation.",
+                    "description": "Published content. The same value as draft_content publishes the flow on creation.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -11769,7 +11765,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -11962,7 +11958,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -12045,7 +12041,7 @@
                     "type": "string"
                   },
                   "web_flow": {
-                    "description": "Must be false: web2app flows are not available on this API.",
+                    "description": "Only false is accepted: web2app flows are not available on this API.",
                     "type": "boolean"
                   }
                 },
@@ -12348,7 +12344,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. Send the same value as draft_content to publish.",
+                    "description": "Published content. The same value as draft_content publishes the draft.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -12461,7 +12457,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -12654,7 +12650,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -12737,7 +12733,7 @@
                     "type": "string"
                   },
                   "web_flow": {
-                    "description": "Must be false: web2app flows are not available on this API.",
+                    "description": "Only false is accepted: web2app flows are not available on this API.",
                     "type": "boolean"
                   }
                 },
@@ -13523,7 +13519,7 @@
             }
           },
           {
-            "description": "Confirmation token from a prior call that returned CONFIRMATION_REQUIRED. Resend with identical params to proceed.",
+            "description": "Confirmation token from a prior call that returned CONFIRMATION_REQUIRED. With the same other arguments, it confirms the deletion.",
             "in": "query",
             "name": "confirm_token",
             "required": false,
@@ -13532,7 +13528,7 @@
             }
           },
           {
-            "description": "Safe cleanup: refuse any incoming references and never remove associations. Defaults to false.",
+            "description": "Safe cleanup: when true, any incoming reference refuses the deletion and no association is removed. Defaults to false.",
             "in": "query",
             "name": "only_if_unused",
             "required": false,
@@ -13817,7 +13813,7 @@
     },
     "/management/v1/applications/{application_id}/placements/{id}/audiences": {
       "put": {
-        "description": "Replace the ordered audience-targeting list for a placement. Must include every currently-targeted audience (even if unchanged) — an outdated/stale list is rejected with VALIDATION_FAILED. Every audience and presentable referenced must belong to this application, or the call is rejected.\n\n**Required scope:** `targeting.placements:edit`",
+        "description": "Replace the ordered audience-targeting list for a placement. A list without every currently-targeted audience (even unchanged) is outdated and rejected with VALIDATION_FAILED. An audience or presentable of another application is rejected.\n\n**Required scope:** `targeting.placements:edit`",
         "operationId": "put_management_v1_applications_application_id_placements_id_audiences",
         "parameters": [
           {
@@ -13859,7 +13855,7 @@
               "schema": {
                 "properties": {
                   "audiences": {
-                    "description": "Ordered list of { id: <audience public_id>, priority: <integer>, presentable_id: <optional> }. Fully replaces the existing targeting list — every currently-targeted audience must be present (even if unchanged) or the call is rejected as stale; new entries may be added. Every audience/presentable must belong to this placement's mobile application.",
+                    "description": "Ordered list of { id: <audience public_id>, priority: <integer>, presentable_id: <optional> }. Fully replaces the existing targeting list. A list without every currently-targeted audience (even unchanged) is rejected as stale; new entries may be added. Every audience/presentable belongs to this placement's mobile application, or the request is rejected.",
                     "items": {
                       "properties": {
                         "id": {
@@ -13868,7 +13864,7 @@
                           "type": "string"
                         },
                         "presentable_id": {
-                          "description": "Optional screen/flow public ID (pres_… or flow_…). Omit or use null for no assigned content.",
+                          "description": "Optional screen/flow public ID (pres_… or flow_…). Absent or null: no assigned content.",
                           "type": [
                             "string",
                             "null"
@@ -14048,7 +14044,7 @@
     },
     "/management/v1/applications/{application_id}/placements/{id}/duplicate": {
       "post": {
-        "description": "Duplicate a placement's audience-targeting configuration — either into a NEW placement (name + vendor_id) or by copying it onto an EXISTING placement (target_id). Exactly one of target_id or (name and vendor_id) must be given.\n\n**Required scope:** `targeting.placements:create`",
+        "description": "Duplicate a placement's audience-targeting configuration — either into a NEW placement (name + vendor_id) or by copying it onto an EXISTING placement (target_id). Exactly one of target_id or (name and vendor_id) is required.\n\n**Required scope:** `targeting.placements:create`",
         "operationId": "post_management_v1_applications_application_id_placements_id_duplicate",
         "parameters": [
           {
@@ -14450,7 +14446,7 @@
         "x-required-scope": "setup.plans:view"
       },
       "post": {
-        "description": "Create a plan for a product. product_type/period_type/level define the plan and cannot be changed once it has purchases — collect them from the user, never guess. Store distributions (SKUs) are managed separately, via the distributions endpoints.\n\n**Required scope:** `setup.plans:create`",
+        "description": "Create a plan for a product. product_type/period_type/level define the plan and cannot be changed once it has purchases. Their values are the user's choice, with no safe default. Store distributions (SKUs) are managed separately, via the distributions endpoints.\n\n**Required scope:** `setup.plans:create`",
         "operationId": "post_management_v1_applications_application_id_plans",
         "parameters": [
           {
@@ -14491,15 +14487,15 @@
                     "type": "string"
                   },
                   "default_screen_id": {
-                    "description": "Public ID of the screen (pres_…) to use as this plan's default.",
+                    "description": "Public ID of the screen (pres_…) that is this plan's default.",
                     "type": "string"
                   },
                   "internal_notes": {
-                    "description": "Internal-only notes, never shown to end users.",
+                    "description": "Internal-only notes, not shown to end users.",
                     "type": "string"
                   },
                   "level": {
-                    "description": "Ranking level (integer) used to compare plans for upgrade/downgrade detection. Ask the user which level this plan should have; do not guess or default it.",
+                    "description": "Ranking level (integer) used to compare plans for upgrade/downgrade detection. The value is the user's choice, with no default.",
                     "type": "integer"
                   },
                   "name": {
@@ -14507,7 +14503,7 @@
                     "type": "string"
                   },
                   "period_type": {
-                    "description": "ISO-8601-ish billing period, e.g. P1M, P1Y. REQUIRED for subscription plans (RENEWING_SUBSCRIPTION / NON_RENEWING_SUBSCRIPTION); leave blank for CONSUMABLE / NON_CONSUMABLE. Effectively permanent once the plan has purchases — ask the user.",
+                    "description": "ISO-8601-ish billing period, e.g. P1M, P1Y. REQUIRED for subscription plans (RENEWING_SUBSCRIPTION / NON_RENEWING_SUBSCRIPTION); leave blank for CONSUMABLE / NON_CONSUMABLE. Effectively permanent once the plan has purchases; the value is the user's choice.",
                     "type": "string"
                   },
                   "product_id": {
@@ -14515,7 +14511,7 @@
                     "type": "string"
                   },
                   "product_type": {
-                    "description": "One of CONSUMABLE, NON_CONSUMABLE, NON_RENEWING_SUBSCRIPTION, RENEWING_SUBSCRIPTION. PERMANENT — cannot be changed once the plan has purchases. Ask the user; never guess.",
+                    "description": "One of CONSUMABLE, NON_CONSUMABLE, NON_RENEWING_SUBSCRIPTION, RENEWING_SUBSCRIPTION. PERMANENT — cannot be changed once the plan has purchases. The value is the user's choice, with no safe default.",
                     "type": "string"
                   },
                   "promo_offers": {
@@ -14784,11 +14780,11 @@
                     "type": "string"
                   },
                   "default_screen_id": {
-                    "description": "Public ID of the screen (pres_…) to use as this plan's default.",
+                    "description": "Public ID of the screen (pres_…) that is this plan's default.",
                     "type": "string"
                   },
                   "internal_notes": {
-                    "description": "Internal-only notes, never shown to end users.",
+                    "description": "Internal-only notes, not shown to end users.",
                     "type": "string"
                   },
                   "level": {
@@ -14947,7 +14943,7 @@
         "x-required-scope": "setup.plans:view"
       },
       "post": {
-        "description": "Add a store distribution (the store SKU / store_product_id) to a plan. The app must already have that store's platform configured. For stripe, pass store_product_ids (an array of Stripe price IDs). store_product_id is frozen once a purchase has been made.\n\n**Required scope:** `setup.plans:edit`",
+        "description": "Add a store distribution (the store SKU / store_product_id) to a plan. Requires that store's platform configured on the app. For stripe, store_product_ids carries (an array of Stripe price IDs). store_product_id is frozen once a purchase has been made.\n\n**Required scope:** `setup.plans:edit`",
         "operationId": "post_management_v1_applications_application_id_plans_plan_id_distributions",
         "parameters": [
           {
@@ -14989,11 +14985,11 @@
               "schema": {
                 "properties": {
                   "google_base_plan_backwards_compatible": {
-                    "description": "play_store subscriptions only — true keeps Google Play Billing v4 backwards compatibility, false is v5-only. REQUIRED for a Play Store renewing subscription (a DB default of true would otherwise apply silently) — ask the user, do not guess. Ignored for one-time purchases; forced to false for non-renewing subs.",
+                    "description": "play_store subscriptions only — true keeps Google Play Billing v4 backwards compatibility, false is v5-only. REQUIRED for a Play Store renewing subscription (a DB default of true would otherwise apply silently); the value is the user's choice, with no safe default. Ignored for one-time purchases; forced to false for non-renewing subs.",
                     "type": "boolean"
                   },
                   "google_base_plan_id": {
-                    "description": "play_store subscriptions only — the Google Play base plan id (Billing v5): the part after \":\" in a combined \"<subscription_id>:<base_plan_id>\" SKU. OMIT it when you already included \":<base_plan_id>\" in store_product_id.",
+                    "description": "play_store subscriptions only — the Google Play base plan id (Billing v5): the part after \":\" in a combined \"<subscription_id>:<base_plan_id>\" SKU. Absent when store_product_id already carries \":<base_plan_id>\".",
                     "type": "string"
                   },
                   "is_swg": {
@@ -15001,7 +14997,7 @@
                     "type": "boolean"
                   },
                   "only_if_new": {
-                    "description": "When true, refuse replacing any existing has-one store distribution or re-adding a linked Stripe price. New Stripe prices remain additive. Use for safe catalog imports.",
+                    "description": "When true, refuse replacing any existing has-one store distribution or re-adding a linked Stripe price. New Stripe prices remain additive. A repeated import changes no existing distribution.",
                     "type": "boolean"
                   },
                   "store": {
@@ -15009,11 +15005,11 @@
                     "type": "string"
                   },
                   "store_product_id": {
-                    "description": "The store SKU / product identifier for app_store/play_store/amazon/huawei. Frozen once a purchase has been made against it. For a play_store subscription the Google Play SKU is \"<subscription_id>:<base_plan_id>\" (\":\" separator) — pass the combined value here directly (do this when the user gives you a SKU containing \":\"), OR pass the subscription_id here and the base plan id separately in google_base_plan_id. Never do both, or the base plan id is duplicated.",
+                    "description": "The store SKU / product identifier for app_store/play_store/amazon/huawei. Frozen once a purchase has been made against it. For a play_store subscription the Google Play SKU is \"<subscription_id>:<base_plan_id>\" (\":\" separator). This field takes either the combined value, or the subscription_id alone with the base plan id in google_base_plan_id. A base plan id in both places is duplicated.",
                     "type": "string"
                   },
                   "store_product_ids": {
-                    "description": "stripe only — the Stripe price IDs. A plan can have many stripe distributions; pass the full set (stripe is has_many, not one-per-plan).",
+                    "description": "stripe only — the Stripe price IDs. A plan can have many stripe distributions; this field carries the full set (stripe is has_many, not one-per-plan).",
                     "items": {
                       "type": "string"
                     },
@@ -15301,11 +15297,11 @@
               "schema": {
                 "properties": {
                   "google_base_plan_backwards_compatible": {
-                    "description": "play_store subscriptions only — true keeps Google Play Billing v4 backwards compatibility, false is v5-only. REQUIRED for a Play Store renewing subscription (a DB default of true would otherwise apply silently) — ask the user, do not guess. Ignored for one-time purchases; forced to false for non-renewing subs.",
+                    "description": "play_store subscriptions only — true keeps Google Play Billing v4 backwards compatibility, false is v5-only. REQUIRED for a Play Store renewing subscription (a DB default of true would otherwise apply silently); the value is the user's choice, with no safe default. Ignored for one-time purchases; forced to false for non-renewing subs.",
                     "type": "boolean"
                   },
                   "google_base_plan_id": {
-                    "description": "play_store subscriptions only — the Google Play base plan id (Billing v5): the part after \":\" in a combined \"<subscription_id>:<base_plan_id>\" SKU. OMIT it when you already included \":<base_plan_id>\" in store_product_id.",
+                    "description": "play_store subscriptions only — the Google Play base plan id (Billing v5): the part after \":\" in a combined \"<subscription_id>:<base_plan_id>\" SKU. Absent when store_product_id already carries \":<base_plan_id>\".",
                     "type": "string"
                   },
                   "is_swg": {
@@ -15313,11 +15309,11 @@
                     "type": "boolean"
                   },
                   "store_product_id": {
-                    "description": "The store SKU / product identifier for app_store/play_store/amazon/huawei. Frozen once a purchase has been made against it. For a play_store subscription the Google Play SKU is \"<subscription_id>:<base_plan_id>\" (\":\" separator) — pass the combined value here directly (do this when the user gives you a SKU containing \":\"), OR pass the subscription_id here and the base plan id separately in google_base_plan_id. Never do both, or the base plan id is duplicated.",
+                    "description": "The store SKU / product identifier for app_store/play_store/amazon/huawei. Frozen once a purchase has been made against it. For a play_store subscription the Google Play SKU is \"<subscription_id>:<base_plan_id>\" (\":\" separator). This field takes either the combined value, or the subscription_id alone with the base plan id in google_base_plan_id. A base plan id in both places is duplicated.",
                     "type": "string"
                   },
                   "store_product_ids": {
-                    "description": "stripe only — the Stripe price IDs. REPLACES the plan's entire stripe distribution set: send the full desired set; any existing price id you omit is removed.",
+                    "description": "stripe only — the Stripe price IDs. REPLACES the plan's entire stripe distribution set: the full desired set; an existing price id absent from it is removed.",
                     "items": {
                       "type": "string"
                     },
@@ -15963,7 +15959,7 @@
               "schema": {
                 "properties": {
                   "default_screen_id": {
-                    "description": "Public ID of the screen (pres_…) to use as this product's default.",
+                    "description": "Public ID of the screen (pres_…) that is this product's default.",
                     "type": "string"
                   },
                   "description": {
@@ -16245,7 +16241,7 @@
               "schema": {
                 "properties": {
                   "default_screen_id": {
-                    "description": "Public ID of the screen (pres_…) to use as this product's default.",
+                    "description": "Public ID of the screen (pres_…) that is this product's default.",
                     "type": "string"
                   },
                   "description": {
@@ -16676,7 +16672,7 @@
             }
           },
           {
-            "description": "Only subscriptions created in Purchasely at or after this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). Use it to reach older subscriptions instead of requesting a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
+            "description": "Only subscriptions created in Purchasely at or after this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches older subscriptions without a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
             "in": "query",
             "name": "created_after",
             "required": false,
@@ -16685,7 +16681,7 @@
             }
           },
           {
-            "description": "Only subscriptions created in Purchasely before this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). Use it to reach older subscriptions instead of requesting a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
+            "description": "Only subscriptions created in Purchasely before this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches older subscriptions without a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
             "in": "query",
             "name": "created_before",
             "required": false,
@@ -16745,7 +16741,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO 8601 dates on the first purchase date (original_purchased_at), both ends inclusive. Over REST, send it as purchase_date_range[]=2026-10-01&purchase_date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO 8601 dates on the first purchase date (original_purchased_at), both ends inclusive. REST form: purchase_date_range[]=2026-10-01&purchase_date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -16954,7 +16950,7 @@
     },
     "/management/v1/applications/{application_id}/purchasely_subscriptions/{id}/redemption_link": {
       "post": {
-        "description": "Return the URL, app deeplinks, and expiry date for an active web2app subscription. Return a live link with its expiry set to 3 days from the call. If the last link has expired, create a new link without sending an email. Errors: ALREADY_REDEEMED (409), NOT_REDEEMABLE (422), LINK_LIMIT_REACHED (422).\n\n**Required scope:** `customers.redemption_links:create`",
+        "description": "Returns the URL, app deeplinks, and expiry date for an active web2app subscription. The live link expires 3 days after the request. When the last link has expired, a new link is created, with no email sent. Errors: ALREADY_REDEEMED (409), NOT_REDEEMABLE (422), LINK_LIMIT_REACHED (422).\n\n**Required scope:** `customers.redemption_links:create`",
         "operationId": "post_management_v1_applications_application_id_purchasely_subscriptions_id_redemption_link",
         "parameters": [
           {
@@ -17162,7 +17158,7 @@
             }
           },
           {
-            "description": "Confirmation token from a prior call that returned CONFIRMATION_REQUIRED. Resend with identical params to proceed.",
+            "description": "Confirmation token from a prior call that returned CONFIRMATION_REQUIRED. With the same other arguments, it confirms the deletion.",
             "in": "query",
             "name": "confirm_token",
             "required": false,
@@ -17902,7 +17898,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -18793,7 +18789,7 @@
         "x-required-scope": "experiences.web2app:view"
       },
       "post": {
-        "description": "Create a web2app flow: a graph of steps, each displaying a screen, served as a funnel in the browser once activated. Send the same content as draft_content to publish it right away.\n\n**Required scope:** `experiences.web2app:create`",
+        "description": "Create a web2app flow: a graph of steps, each displaying a screen, served as a funnel in the browser once activated. content equal to draft_content publishes it right away.\n\n**Required scope:** `experiences.web2app:create`",
         "operationId": "post_management_v1_applications_application_id_web_flows",
         "parameters": [
           {
@@ -18831,7 +18827,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. Send the same value as draft_content to publish on creation.",
+                    "description": "Published content. The same value as draft_content publishes the flow on creation.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -18944,7 +18940,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -19137,7 +19133,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -19523,7 +19519,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. Send the same value as draft_content to publish.",
+                    "description": "Published content. The same value as draft_content publishes the draft.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -19636,7 +19632,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -19829,7 +19825,7 @@
                                     "type": "string"
                                   },
                                   "audience_ids": {
-                                    "description": "Audience public IDs the user must match for this action to apply.",
+                                    "description": "Audience public IDs: the action applies only to a user who matches them.",
                                     "items": {
                                       "type": "string"
                                     },
@@ -20418,7 +20414,7 @@
             "style": "form"
           },
           {
-            "description": "Optional fields to include. Use [\"stats\"] with an application ID to get conversion metrics.",
+            "description": "Optional fields to include. [\"stats\"] with an application ID adds conversion metrics.",
             "explode": true,
             "in": "query",
             "name": "include[]",
@@ -21008,11 +21004,11 @@
     },
     "/management/v1/dashboard/events": {
       "get": {
-        "description": "Server-side events recorded by Purchasely, counted per period and per event type: the raw layer under every other chart, with the webhook event names.\n\n- Returns `{data: {\"<period>\": {period, Activate: n, SubscriptionStarted: n, SubscriptionRenewed: n, TransactionProcessed: n, ...}}}`: one object per period, one key per event type that occurred, names in CamelCase (`SUBSCRIPTION_STARTED` → `SubscriptionStarted`). Every event type is returned, there is no event selection.\n- Definition: one count per backend event, dated on the day Purchasely created it. No deduplication and no lifecycle logic: a renewal counts one `SubscriptionRenewed`, one `TransactionProcessed` and one `Activate` the same day. `Activate` / `Deactivate` are entitlement events (access granted or removed) and fire on every receipt; the others are lifecycle events.\n- Counted: production events, one-time purchase events included, every listed event type included (`RetentionMessageRequested`, `InstallmentPaid`, `RenewalDisabled`, `SubscriptionDeferred`, ...). Not counted: sandbox, SDK events, future-dated events, and the events of subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted), so `FamilySharedRevoked` is always 0 here.\n- Unit: count of events. A flow: summable across periods, never comparable to subscription counts (`subscription_activations`, `paid_subscription_movements` dedup per subscription and apply rules).\n- Filters applied: platform_names, plans, period_types, countries (store country), audiences, placements, screens, campaigns, ab_test_variants. The table has no offer type, promotional offer or family-sharing column, so those filters are not offered. Omitting `application_id` blends every app you can access.\n- Not this tool: activations, movements, retention, revenue; use the dedicated tools. Use this one to audit volumes (billing retries, grace periods, refunds, pauses) and to reconcile with webhooks.\n- Store specifics: pause events are Google Play only; `InstallmentPaid` / `InstallmentRefunded` are App Store monthly-commitment plans only.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-events\n- Recommended periodicity: DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Server-side events recorded by Purchasely, counted per period and per event type: the raw layer under every other chart, with the webhook event names.\n\n- Returns `{data: {\"<period>\": {period, Activate: n, SubscriptionStarted: n, SubscriptionRenewed: n, TransactionProcessed: n, ...}}}`: one object per period, one key per event type that occurred, names in CamelCase (`SUBSCRIPTION_STARTED` → `SubscriptionStarted`). Every event type is returned, there is no event selection.\n- Definition: one count per backend event, dated on the day Purchasely created it. No deduplication and no lifecycle logic: a renewal counts one `SubscriptionRenewed`, one `TransactionProcessed` and one `Activate` the same day. `Activate` / `Deactivate` are entitlement events (access granted or removed) and fire on every receipt; the others are lifecycle events.\n- Counted: production events, one-time purchase events included, every listed event type included (`RetentionMessageRequested`, `InstallmentPaid`, `RenewalDisabled`, `SubscriptionDeferred`, ...). Not counted: sandbox, SDK events, future-dated events, and the events of subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted), so `FamilySharedRevoked` is 0 here.\n- Unit: count of events. A flow: summable across periods, not comparable to subscription counts (the activation and paid-movement counts dedup per subscription and apply rules).\n- Filters applied: platform_names, plans, period_types, countries (store country), audiences, placements, screens, campaigns, ab_test_variants. The table has no offer type, promotional offer or family-sharing column, so those filters are not offered. Omitting `application_id` blends every app you can access.\n- Not covered here: activations, movements, retention, revenue, each in its own chart. This chart audits volumes (billing retries, grace periods, refunds, pauses) and reconciles with webhooks.\n- Store specifics: pause events are Google Play only; `InstallmentPaid` / `InstallmentRefunded` are App Store monthly-commitment plans only.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/subscription-events\n- Recommended periodicity: DAY for ranges up to ~60 days, WEEK up to ~6 months, MONTH beyond.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_events",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -21242,7 +21238,7 @@
         "operationId": "get_management_v1_dashboard_funnel",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -21540,7 +21536,7 @@
         "operationId": "get_management_v1_dashboard_header_today",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -21818,11 +21814,11 @@
     },
     "/management/v1/dashboard/mrr_evolution_live": {
       "get": {
-        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is always empty: compute changes from `by_month`.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, never a flow: never sum points, never average them; read one date. For a month-end figure, read `selected_date` with `date_range` ending on the last day of the month, or use `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not this tool: cash revenue by day (`subscriptions_revenues`), the paying base (`subscription_evolution` with segment=paid), entries and exits (`paid_subscription_movements`).\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is empty: `by_month` carries the snapshots to compare.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, not a flow: a sum or an average of points has no meaning; each point is the value on one date. A month-end figure is `selected_date` with a `date_range` ending on the last day of the month, or the last point with `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not covered here: cash revenue by day, the paying base, entries into and exits from the paid base.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_mrr_evolution_live",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -22105,7 +22101,7 @@
         "operationId": "get_management_v1_dashboard_one_time_purchases_revenues",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -22402,7 +22398,7 @@
         "operationId": "get_management_v1_dashboard_one_time_purchases_stats",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -22719,7 +22715,7 @@
         "operationId": "get_management_v1_dashboard_subscriptions_revenues",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -23016,7 +23012,7 @@
         "operationId": "get_management_v1_dashboard_subscriptions_stats",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -23312,7 +23308,7 @@
         "operationId": "get_management_v1_dashboard_trials_live",
         "parameters": [
           {
-            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive (the end date's events are counted). REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -23468,11 +23464,11 @@
     },
     "/management/v1/dashboard_v2/mau_reports": {
       "get": {
-        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today, or over `date_range` when you give one.\n\n- Always monthly: takes no `periodicity` or other filter.\n- `date_range` is optional and starts no earlier than 2025-06-01, the first day with data. Without it, the window is the last 12 months.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are never summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: do not sum it across months.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Monthly active users: app starts and distinct users who started the app, per calendar month, over the rolling 12 months ending today, or over `date_range` when you give one.\n\n- Monthly only: takes no `periodicity` or other filter.\n- `date_range` is optional and starts no earlier than 2025-06-01, the first day with data. Without it, the window is the last 12 months.\n- For one application, returns `{data: {app_starts: [{period: \"YYYY-MM\", value}], unique_users: [{period, value}]}}`.\n- Without `application_id`, returns `{data: {applications: [{mobile_application_id, mobile_application_name, client_name, chart_data: {app_starts, unique_users}}]}}`, with one entry per application you can access. Values are not summed across applications.\n- Unit: count of app starts, or of unique users, per month.\n- `unique_users` is a per-month distinct count: a sum across months counts a user once per month.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_v2_mau_reports",
         "parameters": [
           {
-            "description": "Optional two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive. Defaults to the last 12 months. Data starts on 2025-06-01. Over REST, send it as date_range[]=2026-10-01&date_range[]=2026-10-25.",
+            "description": "Optional two-element [start_date, end_date] window of ISO8601 dates (YYYY-MM-DD); both ends inclusive. Defaults to the last 12 months. Data starts on 2025-06-01. REST form: date_range[]=2026-10-01&date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
@@ -24162,7 +24158,7 @@
             }
           },
           {
-            "description": "Only subscriptions created in Purchasely at or after this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). Use it to reach older subscriptions instead of requesting a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
+            "description": "Only subscriptions created in Purchasely at or after this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches older subscriptions without a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
             "in": "query",
             "name": "created_after",
             "required": false,
@@ -24171,7 +24167,7 @@
             }
           },
           {
-            "description": "Only subscriptions created in Purchasely before this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). Use it to reach older subscriptions instead of requesting a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
+            "description": "Only subscriptions created in Purchasely before this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches older subscriptions without a high page number. The creation date is when Purchasely started to track the subscription, not when the user subscribed in the store: the user can have held it for much longer.",
             "in": "query",
             "name": "created_before",
             "required": false,
@@ -24231,7 +24227,7 @@
             }
           },
           {
-            "description": "Two-element [start_date, end_date] window of ISO 8601 dates on the first purchase date (original_purchased_at), both ends inclusive. Over REST, send it as purchase_date_range[]=2026-10-01&purchase_date_range[]=2026-10-25.",
+            "description": "Two-element [start_date, end_date] window of ISO 8601 dates on the first purchase date (original_purchased_at), both ends inclusive. REST form: purchase_date_range[]=2026-10-01&purchase_date_range[]=2026-10-25.",
             "example": [
               "2026-10-01",
               "2026-10-25"
