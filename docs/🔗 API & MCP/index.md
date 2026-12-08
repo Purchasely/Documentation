@@ -20,6 +20,9 @@ next:
     - type: basic
       slug: custom-audiences-api
       title: Custom Audiences API
+    - type: basic
+      slug: custom-user-attributes-api
+      title: Custom User Attributes API
 ---
 
 Purchasely offers two APIs to interact with your Purchasely data programmatically:
@@ -48,3 +51,4 @@ https://api.purchasely.io/client/mobile_applications/{app_id}
 ## Available APIs
 
 * [Custom Audiences API](custom-audiences-api) — Create and sync user custom audiences from external tools
+* [Custom User Attributes API](custom-user-attributes-api) — Set user attributes from your server, your CRM or your CDP, and use them in your Audiences
