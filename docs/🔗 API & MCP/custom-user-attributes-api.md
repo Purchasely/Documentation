@@ -92,6 +92,8 @@ The API uses the same **Client API keys** as the [Custom Audiences API](custom-a
 2. Click **Create API Key** and give it a name
 3. Copy the token. **The Console displays it only once.**
 
+<Image src="https://files.readme.io/913ccc6f4de987343f131b3ca581147fca67c0e8fdf56194c8760e1b1755020e-image.png" border={true} />
+
 Include the token in the `Authorization` header of every request:
 
 ```
