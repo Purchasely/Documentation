@@ -33,6 +33,10 @@ next:
 > 1. **By your CDP / CRM / analytics vendor**, so the integration is available in the tool you already use. Some vendors can use their existing "Custom Integration" or webhook capability. Others need a dedicated development on their side.
 > 2. **By you directly**, typically from your backend or your data warehouse, when you prefer to keep control of the synchronization.
 > 3. **Via a middleware** (fallback): a small service that reads the attributes in your tools and sends them to the Purchasely API.
+>
+> **Existing integrations:**
+>
+> * ✅ Amplitude ([setup guide](amplitude-user-attributes-sync))
 
 # Benefits
 

@@ -1,5 +1,6 @@
 - amplitude
 - amplitude-cohort-sync
+- amplitude-user-attributes-sync
 - google-analytics-for-firebase
 - mixpanel
 - mixpanel-cohort-sync
