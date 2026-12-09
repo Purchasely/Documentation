@@ -387,6 +387,11 @@
                           },
                           "show_purchasely": {},
                           "stripe_platform": {},
+                          "test_store": {
+                            "description": "True for a test-store app, which accepts Xcode StoreKit test transactions. Only Purchasely staff sets it.",
+                            "readOnly": true,
+                            "type": "boolean"
+                          },
                           "updated_at": {}
                         },
                         "type": "object"
@@ -480,6 +485,11 @@
                         },
                         "show_purchasely": {},
                         "stripe_platform": {},
+                        "test_store": {
+                          "description": "True for a test-store app, which accepts Xcode StoreKit test transactions. Only Purchasely staff sets it.",
+                          "readOnly": true,
+                          "type": "boolean"
+                        },
                         "updated_at": {}
                       },
                       "type": "object"
@@ -605,6 +615,11 @@
                         },
                         "show_purchasely": {},
                         "stripe_platform": {},
+                        "test_store": {
+                          "description": "True for a test-store app, which accepts Xcode StoreKit test transactions. Only Purchasely staff sets it.",
+                          "readOnly": true,
+                          "type": "boolean"
+                        },
                         "updated_at": {}
                       },
                       "type": "object"
