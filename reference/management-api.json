@@ -8386,7 +8386,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/subscriptions_revenues": {
       "get": {
-        "description": "Subscription revenue: gross money paid by users for subscriptions (purchases and renewals), tax included, before store commission, in the app's dashboard currency. Slow, and scheduled to be rebuilt on the faster analytics stack.\n\n- Returns `{data: {revenue: {values: [{period, apple, google, stripe, ...}]}, revenue_by_country: {values: [{period, <country name>: amount, ...}]}, revenue_by_plan: {values: [{period, <plan name>: amount, ...}]}}}`. Three views of the same total; amounts in the dashboard currency, with up to two decimals.\n- Cash on the day of the transaction: a yearly plan shows its full price on its purchase day; a refund is a negative amount on the day the store processed it. Not MRR (`mrr_evolution_live` spreads and normalises). Intro and promotional offers count at their real price; free trials count nothing.\n- Converted from USD at the exchange rate of the day before the transaction. Estimated when the store gives no price (guessed from the plan pricing). Subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted) excluded unless `family_sharing` asks for them.\n- Filters applied: platform_names, plans, period_types, countries (store country), offer_types, family_sharing. Declared but NOT applied by the query: screens, placements, audiences, campaigns, ab_test_variants.\n- Not this tool: one-time purchase revenue (`one_time_purchases_revenues`), the recurring run rate (`mrr_evolution_live`), refund rates (`subscriptions_stats`).\n- Latency: prefer MONTH and ranges under a year. Omitting `application_id` blends every app you can access, in the currency of the oldest one.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/revenue\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription revenue: gross money paid by users for subscriptions (purchases and renewals), tax included, before store commission, in the app's dashboard currency. Slow, and scheduled to be rebuilt on the faster analytics stack.\n\n- Returns `{data: {revenue: {values: [{period, apple, google, stripe, ...}]}, revenue_by_country: {values: [{period, <country name>: amount, ...}]}, revenue_by_plan: {values: [{period, <plan name>: amount, ...}]}}}`. Three views of the same total; amounts in the dashboard currency, with up to two decimals.\n- Cash on the day of the transaction: a yearly plan shows its full price on its purchase day; a refund is a negative amount on the day the store processed it. Not MRR (`mrr_evolution_live` spreads and normalises). Intro and promotional offers count at their real price; free trials count nothing.\n- Converted from USD at the exchange rate of the day before the transaction. Estimated when the store gives no price (guessed from the plan pricing). Subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted) excluded unless `family_sharing` asks for them.\n- Filters: platform_names, plans, period_types, countries (store country), offer_types, family_sharing. The revenue transactions do not record the screen, placement, audience, campaign, A/B test variant or promotional offer. This tool cannot filter by them.\n- Not this tool: one-time purchase revenue (`one_time_purchases_revenues`), the recurring run rate (`mrr_evolution_live`), refund rates (`subscriptions_stats`).\n- Latency: prefer MONTH and ranges under a year. Omitting `application_id` blends every app you can access, in the currency of the oldest one.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/revenue\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_subscriptions_revenues",
         "parameters": [
           {
@@ -8529,108 +8529,6 @@
               "type": "array"
             },
             "style": "form"
-          },
-          {
-            "description": "Filter by promotional offer public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "promotional_offers[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by audience public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "audiences[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by campaign public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "campaigns[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by placement public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "placements[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by screen (paywall) public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "screens[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by A/B test variant public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "ab_test_variants[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Restrict to unique users (\"true\"/\"false\").",
-            "in": "query",
-            "name": "unique_users",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Filter by survey identifier.",
-            "in": "query",
-            "name": "survey",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           },
           {
             "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
@@ -22711,7 +22609,7 @@
     },
     "/management/v1/dashboard/subscriptions_revenues": {
       "get": {
-        "description": "Subscription revenue: gross money paid by users for subscriptions (purchases and renewals), tax included, before store commission, in the app's dashboard currency. Slow, and scheduled to be rebuilt on the faster analytics stack.\n\n- Returns `{data: {revenue: {values: [{period, apple, google, stripe, ...}]}, revenue_by_country: {values: [{period, <country name>: amount, ...}]}, revenue_by_plan: {values: [{period, <plan name>: amount, ...}]}}}`. Three views of the same total; amounts in the dashboard currency, with up to two decimals.\n- Cash on the day of the transaction: a yearly plan shows its full price on its purchase day; a refund is a negative amount on the day the store processed it. Not MRR (`mrr_evolution_live` spreads and normalises). Intro and promotional offers count at their real price; free trials count nothing.\n- Converted from USD at the exchange rate of the day before the transaction. Estimated when the store gives no price (guessed from the plan pricing). Subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted) excluded unless `family_sharing` asks for them.\n- Filters applied: platform_names, plans, period_types, countries (store country), offer_types, family_sharing. Declared but NOT applied by the query: screens, placements, audiences, campaigns, ab_test_variants.\n- Not this tool: one-time purchase revenue (`one_time_purchases_revenues`), the recurring run rate (`mrr_evolution_live`), refund rates (`subscriptions_stats`).\n- Latency: prefer MONTH and ranges under a year. Omitting `application_id` blends every app you can access, in the currency of the oldest one.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/revenue\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Subscription revenue: gross money paid by users for subscriptions (purchases and renewals), tax included, before store commission, in the app's dashboard currency. Slow, and scheduled to be rebuilt on the faster analytics stack.\n\n- Returns `{data: {revenue: {values: [{period, apple, google, stripe, ...}]}, revenue_by_country: {values: [{period, <country name>: amount, ...}]}, revenue_by_plan: {values: [{period, <plan name>: amount, ...}]}}}`. Three views of the same total; amounts in the dashboard currency, with up to two decimals.\n- Cash on the day of the transaction: a yearly plan shows its full price on its purchase day; a refund is a negative amount on the day the store processed it. Not MRR (`mrr_evolution_live` spreads and normalises). Intro and promotional offers count at their real price; free trials count nothing.\n- Converted from USD at the exchange rate of the day before the transaction. Estimated when the store gives no price (guessed from the plan pricing). Subscriptions received through Family Sharing (family members' subscriptions; the purchaser's own is counted) excluded unless `family_sharing` asks for them.\n- Filters: platform_names, plans, period_types, countries (store country), offer_types, family_sharing. The revenue transactions do not record the screen, placement, audience, campaign, A/B test variant or promotional offer. This tool cannot filter by them.\n- Not this tool: one-time purchase revenue (`one_time_purchases_revenues`), the recurring run rate (`mrr_evolution_live`), refund rates (`subscriptions_stats`).\n- Latency: prefer MONTH and ranges under a year. Omitting `application_id` blends every app you can access, in the currency of the oldest one.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/revenue\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_subscriptions_revenues",
         "parameters": [
           {
@@ -22845,108 +22743,6 @@
               "type": "array"
             },
             "style": "form"
-          },
-          {
-            "description": "Filter by promotional offer public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "promotional_offers[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by audience public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "audiences[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by campaign public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "campaigns[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by placement public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "placements[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by screen (paywall) public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "screens[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Filter by A/B test variant public_id.",
-            "explode": true,
-            "in": "query",
-            "name": "ab_test_variants[]",
-            "required": false,
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "style": "form"
-          },
-          {
-            "description": "Restrict to unique users (\"true\"/\"false\").",
-            "in": "query",
-            "name": "unique_users",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Filter by survey identifier.",
-            "in": "query",
-            "name": "survey",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
           },
           {
             "description": "Field selection for token economy: an explicit list of field names to include in the response, or [\"*\"] for every field. Omit for this endpoint's own default field set.",
