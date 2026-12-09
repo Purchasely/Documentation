@@ -237,32 +237,11 @@ The **Emit event** [action](action-types#emit-event) of the Screen Composer send
 2. In **On tap > Action**, select **Emit event**.
 
 
-> ❗️ TODO Nico
->
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
-
-<Image src="https://files.readme.io/15200e381c4a1626c677a1fd91b8350522374da4d2dc5f4c6ebc91b9a54d543e-9-action-list.png" align="center" caption="The Emit event action in the Action list" border={true} />
-
-
 3. In **Custom event**, select the event.
 
+4) Optionally, select a **Second action**, for example **Close/Back**.
 
-> ❗️ TODO Nico
->
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
-
-<Image src="https://files.readme.io/878b5d1d7097049916182e5498a825a39268ed457e517a09336fd26cc088b5c6-10-select-custom-event.png" align="center" caption="Select the custom event of the Emit event action" border={true} />
-
-
-4. Optionally, select a **Second action**, for example **Close/Back**.
-
-
-> ❗️ TODO Nico
->
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
-
-<Image src="https://files.readme.io/3326eb19ae01f4d5cfac0cb5a5abe0cb0d411a7c2259de0641d70092e8120a6a-11-track-event-action.png" align="center" caption="A Learn More button that sends ARTICLE_READ and then closes the Screen" border={true} />
-
+![](https://files.readme.io/4b7de82e07e5085fc2864875489af91668c001b5cfd4468b7741c8e93ea2625a-image.png)
 
 <br />The event carries the context of the Screen: presentation, placement, audience, A/B test and variant, campaign, and flow and step. You do not set property values in the action.
 
