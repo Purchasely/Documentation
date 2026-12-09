@@ -75,6 +75,14 @@ Purchasely gives AI assistants three tools. They work together.
 
 If something does not work, read [Troubleshooting](/docs/mcp-troubleshooting) and [Limits](/docs/mcp-limits).
 
+# Documentation server
+
+A separate MCP server lets your assistant search this documentation and the API reference. It does not reach your account. Add it next to the Purchasely MCP server when your assistant writes code against the SDK or the API:
+
+```text
+https://docs.purchasely.com/mcp
+```
+
 <Callout icon="ℹ️" theme="info">
-  An earlier version of this page described the address `https://docs.purchasely.com/mcp`. To work with your Purchasely account, use `https://mcp.purchasely.io/mcp`.
+  An earlier version of this page described only the documentation server. To work with your Purchasely account, use `https://mcp.purchasely.io/mcp`.
 </Callout>
