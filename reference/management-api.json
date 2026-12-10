@@ -121,15 +121,21 @@
   "paths": {
     "/management/v1/ab_tests": {
       "get": {
-        "description": "List AB tests for an application (excludes campaign-owned draft AB tests).\n\n**Required scope:** `experimentation.ab_tests:view`",
+        "description": "List the AB tests of an application: the tests on placements, and the AB tests of version 1 campaigns once they leave draft. A version 2 campaign tests through an experiment (exp_ id), not listed here: it is part of the campaign, under `experiment`.\n\n**Required scope:** `experimentation.ab_tests:view`",
         "operationId": "get_management_v1_ab_tests",
         "parameters": [
           {
-            "description": "Filter by status: DRAFT, RUNNING, COMPLETED, or CANCELLED.",
+            "description": "Filter by status.",
             "in": "query",
             "name": "status",
             "required": false,
             "schema": {
+              "enum": [
+                "DRAFT",
+                "RUNNING",
+                "COMPLETED",
+                "CANCELLED"
+              ],
               "type": "string"
             }
           },
@@ -521,7 +527,7 @@
         "x-required-scope": "setup.apps:view"
       },
       "patch": {
-        "description": "Update an application's settings. Configure store credentials on the corresponding platform.\n\n**Required scope:** `setup.apps:edit`",
+        "description": "Update an application's settings. Store credentials are not set here: they are configured in the Purchasely console.\n\n**Required scope:** `setup.apps:edit`",
         "operationId": "patch_management_v1_applications_application_id",
         "parameters": [
           {
@@ -554,7 +560,7 @@
               "schema": {
                 "properties": {
                   "client_webhook_url": {
-                    "description": "URL Purchasely calls for client webhook notifications.",
+                    "description": "https URL Purchasely sends client webhook notifications to. An empty string removes it.",
                     "type": "string"
                   },
                   "default_dashboard_currency": {
@@ -653,7 +659,7 @@
     },
     "/management/v1/applications/{application_id}/ab_tests": {
       "get": {
-        "description": "List AB tests for an application (excludes campaign-owned draft AB tests).\n\n**Required scope:** `experimentation.ab_tests:view`",
+        "description": "List the AB tests of an application: the tests on placements, and the AB tests of version 1 campaigns once they leave draft. A version 2 campaign tests through an experiment (exp_ id), not listed here: it is part of the campaign, under `experiment`.\n\n**Required scope:** `experimentation.ab_tests:view`",
         "operationId": "get_management_v1_applications_application_id_ab_tests",
         "parameters": [
           {
@@ -666,11 +672,17 @@
             }
           },
           {
-            "description": "Filter by status: DRAFT, RUNNING, COMPLETED, or CANCELLED.",
+            "description": "Filter by status.",
             "in": "query",
             "name": "status",
             "required": false,
             "schema": {
+              "enum": [
+                "DRAFT",
+                "RUNNING",
+                "COMPLETED",
+                "CANCELLED"
+              ],
               "type": "string"
             }
           },
@@ -1027,7 +1039,7 @@
         "x-required-scope": "experimentation.ab_tests:delete"
       },
       "get": {
-        "description": "Show an AB test.\n\n**Required scope:** `experimentation.ab_tests:view`",
+        "description": "Show an AB test (abtest_ id). The experiment of a version 2 campaign (exp_ id) is not an AB test: it is part of the campaign, under `experiment`.\n\n**Required scope:** `experimentation.ab_tests:view`",
         "operationId": "get_management_v1_applications_application_id_ab_tests_id",
         "parameters": [
           {
@@ -1309,7 +1321,7 @@
     },
     "/management/v1/applications/{application_id}/ab_tests/{id}/ab_test_variants/{ab_test_variant_id}/detailed_stats": {
       "get": {
-        "description": "Per-dimension conversion + revenue stats for the variants of one AB test. Without ab_test_variant_id (MCP only), returns every variant in one call under `variants`, in position order. With it, returns one variant.\n\n**Required scope:** `experimentation.ab_tests:view`",
+        "description": "Per-dimension conversion + revenue stats for the variants of one AB test. Without ab_test_variant_id (MCP only), returns every variant in one call, in position order: `{variants: [{ab_test_variant_id, vendor_id, position, detailed_stats: [rows]}]}`. With it, returns that variant's rows directly: `[rows]`. A variant with no data has no rows.\n\n**Required scope:** `experimentation.ab_tests:view`",
         "operationId": "get_management_v1_applications_application_id_ab_tests_id_ab_test_variants_ab_test_variant_id_detailed_stats",
         "parameters": [
           {
@@ -1792,7 +1804,7 @@
     },
     "/management/v1/applications/{application_id}/audiences": {
       "get": {
-        "description": "List audiences for an application.\n\n**Required scope:** `targeting.audiences:view`",
+        "description": "List audiences for an application. Each audience carries its rule as top-level `operator` and `criterias`; the audience writes take the same two keys inside `definition`.\n\n**Required scope:** `targeting.audiences:view`",
         "operationId": "get_management_v1_applications_application_id_audiences",
         "parameters": [
           {
@@ -1888,7 +1900,7 @@
         "x-required-scope": "targeting.audiences:view"
       },
       "post": {
-        "description": "Create a targeting audience on an application.\n\n**Required scope:** `targeting.audiences:create`",
+        "description": "Create a targeting audience on an application. The rule goes in `definition: {operator, criterias}`; the answer and the audience list return those two keys at the top level.\n\n**Required scope:** `targeting.audiences:create`",
         "operationId": "post_management_v1_applications_application_id_audiences",
         "parameters": [
           {
@@ -2274,7 +2286,7 @@
     },
     "/management/v1/applications/{application_id}/audiences/{id}": {
       "delete": {
-        "description": "Delete an audience. Requires confirm_token, from a first request, when live placements, screens or flows still reference the audience.\n\n**Required scope:** `targeting.audiences:delete`",
+        "description": "Delete an audience. A draft or running campaign or A/B test, or another audience, that uses it blocks the delete. Requires confirm_token, from a first request, when placements, screens, flows or deactivated campaigns still reference the audience: the delete removes it from the placements, and the deactivated campaigns keep a reference to the deleted audience.\n\n**Required scope:** `targeting.audiences:delete`",
         "operationId": "delete_management_v1_applications_application_id_audiences_id",
         "parameters": [
           {
@@ -2376,7 +2388,7 @@
         "x-required-scope": "targeting.audiences:delete"
       },
       "patch": {
-        "description": "Update an audience's name, vendor_id, targeting definition, and/or category tags.\n\n**Required scope:** `targeting.audiences:edit`",
+        "description": "Update an audience's name, vendor_id, targeting definition, and/or category tags. The rule goes in `definition` as `operator` and `criterias`: the two keys the audience list returns at the top level.\n\n**Required scope:** `targeting.audiences:edit`",
         "operationId": "patch_management_v1_applications_application_id_audiences_id",
         "parameters": [
           {
@@ -2779,11 +2791,16 @@
             }
           },
           {
-            "description": "Filter by status: draft, running, or deactivated.",
+            "description": "Filter by status.",
             "in": "query",
             "name": "status",
             "required": false,
             "schema": {
+              "enum": [
+                "draft",
+                "running",
+                "deactivated"
+              ],
               "type": "string"
             }
           },
@@ -3455,11 +3472,16 @@
             }
           },
           {
-            "description": "Filter by status: draft, running, or deactivated.",
+            "description": "Filter by status.",
             "in": "query",
             "name": "status",
             "required": false,
             "schema": {
+              "enum": [
+                "draft",
+                "running",
+                "deactivated"
+              ],
               "type": "string"
             }
           },
@@ -3543,7 +3565,7 @@
     },
     "/management/v1/applications/{application_id}/campaigns/positions": {
       "put": {
-        "description": "Bulk-reorder running campaigns by public_id.\n\n**Required scope:** `targeting.campaigns:edit`",
+        "description": "Bulk-reorder running campaigns by public_id. Returns the running campaigns in their new order.\n\n**Required scope:** `targeting.campaigns:edit`",
         "operationId": "put_management_v1_applications_application_id_campaigns_positions",
         "parameters": [
           {
@@ -3576,9 +3598,22 @@
               "schema": {
                 "properties": {
                   "campaigns": {
-                    "description": "Ordered list of { id: <campaign public_id>, position: <integer> }. Only RUNNING campaigns owned by this app are reordered; other entries are silently ignored.",
+                    "description": "Ordered list of { id: <campaign public_id>, position: <integer> }. An id that is not a running campaign of this application refuses the whole list: nothing is reordered.",
                     "items": {
-                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "Running campaign public_id (camp_...).",
+                          "type": "string"
+                        },
+                        "position": {
+                          "description": "New position; 1 is the top.",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "position"
+                      ],
                       "type": "object"
                     },
                     "type": "array"
@@ -4856,7 +4891,26 @@
                   "client_errors": {
                     "description": "Array of {id, read, status}. id is required; read (boolean) and status ('resolved') are optional.",
                     "items": {
-                      "additionalProperties": true,
+                      "properties": {
+                        "id": {
+                          "description": "Client error id (UUID).",
+                          "type": "string"
+                        },
+                        "read": {
+                          "description": "true marks it read, false unread.",
+                          "type": "boolean"
+                        },
+                        "status": {
+                          "description": "resolved marks it resolved.",
+                          "enum": [
+                            "resolved"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
                       "type": "object"
                     },
                     "type": "array"
@@ -5619,7 +5673,32 @@
                     "type": "array"
                   },
                   "color": {
-                    "description": "Display color (hex) shown in console.",
+                    "description": "Console badge color: a palette name such as green-500 (not a hex code).",
+                    "enum": [
+                      "blue-900",
+                      "blue-700",
+                      "blue-500",
+                      "blue-300",
+                      "red-800",
+                      "red-600",
+                      "red-400",
+                      "orange-500",
+                      "yellow-600",
+                      "yellow-400",
+                      "amber-300",
+                      "green-500",
+                      "purple-600",
+                      "pink-500",
+                      "gray-500",
+                      "gray-900",
+                      "red",
+                      "orange",
+                      "yellow",
+                      "green",
+                      "blue",
+                      "purple",
+                      "pink"
+                    ],
                     "type": "string"
                   },
                   "custom_event_properties": {
@@ -5842,7 +5921,32 @@
                     "type": "array"
                   },
                   "color": {
-                    "description": "Display color (hex) shown in console.",
+                    "description": "Console badge color: a palette name such as green-500 (not a hex code).",
+                    "enum": [
+                      "blue-900",
+                      "blue-700",
+                      "blue-500",
+                      "blue-300",
+                      "red-800",
+                      "red-600",
+                      "red-400",
+                      "orange-500",
+                      "yellow-600",
+                      "yellow-400",
+                      "amber-300",
+                      "green-500",
+                      "purple-600",
+                      "pink-500",
+                      "gray-500",
+                      "gray-900",
+                      "red",
+                      "orange",
+                      "yellow",
+                      "green",
+                      "blue",
+                      "purple",
+                      "pink"
+                    ],
                     "type": "string"
                   },
                   "custom_event_properties": {
@@ -6583,7 +6687,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/flow_paths": {
       "get": {
-        "description": "Flow-paths funnel for a single application.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Flow-paths funnel of one flow: how often each step was displayed and which step followed.\n\nReturns `{data: [{id, name, views, results: [{id, name, transitions}]}]}`, one entry per step that leads\nto another: `id` is the step id, `name` its screen, `views` its displays. `results` lists the following\nsteps, highest transitions at the top, then a `dropoff_<step id>` row: views followed by no other step.\nUnits: screen displays, not users.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_flow_paths",
         "parameters": [
           {
@@ -7478,7 +7582,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard/mrr_evolution_live": {
       "get": {
-        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is empty: `by_month` carries the snapshots to compare.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, not a flow: a sum or an average of points has no meaning; each point is the value on one date. A month-end figure is `selected_date` with a `date_range` ending on the last day of the month, or the last point with `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not covered here: cash revenue by day, the paying base, entries into and exits from the paid base.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns, under the `mrr_evolution_live` key on MCP, `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is empty: `by_month` carries the snapshots to compare.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, not a flow: a sum or an average of points has no meaning; each point is the value on one date. A month-end figure is `selected_date` with a `date_range` ending on the last day of the month, or the last point with `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not covered here: cash revenue by day, the paying base, entries into and exits from the paid base.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_mrr_evolution_live",
         "parameters": [
           {
@@ -9080,7 +9184,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/conversion": {
       "get": {
-        "description": "Paywall conversion: paywall views and the purchases they led to, from 2024-01-01 onwards.\n\nReturns one object with five keys:\n\n- `primary_metric_by_period`: `[{period, group_by, group_by_public_id, group_by_name, presentation_views_count, unique_viewers_count}]`. Views and distinct viewers per period, split by `primary_metric_group_by`.\n- `secondary_metric_by_period`: `[{period, group_by, group_by_public_id, group_by_name, purchase_tapped_count, conversions_to_offer_count, conversions_to_regular_count, total_conversions_count, conversions_to_offer_ratio, conversions_to_regular_ratio, total_conversions_ratio, click_through_rate_purchase_tapped_ratio}]`. Counts split by `secondary_metric_group_by`. Each ratio divides the group's count by the unique viewers of the whole period, not of the group.\n- `primary_metric_table` and `secondary_metric_table`: the same counts totalled over the whole range per dimension value, with `*_by_presentation_views_ratio` and `*_by_unique_viewers_ratio`.\n- `kpi`: `[{presentation_views_count, unique_viewers_count, paywalls_viewed_per_user_average, conversions_to_offer_ratio, conversions_to_regular_ratio, total_conversions_ratio}]` for the whole range.\n\nDefinitions:\n\n- `conversions_to_offer`: free-trial, intro-offer and promotional-offer starts.\n- `conversions_to_regular`: those offers converting to paid, plus direct full-price purchases.\n- `total_conversions`: offer starts plus direct purchases.\n\nUnits and constraints:\n\n- Units: counts, and ratios of a count to a viewer count. A viewer can start several subscriptions, so a ratio can exceed 1. A ratio is not a percentage.\n- `date_range` is mandatory here.\n- Recommended periodicity: WEEK or MONTH.\n- Single application only.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "Paywall conversion: paywall views and the purchases they led to, from 2024-01-01 onwards.\n\nReturns one object with five keys:\n\n- `primary_metric_by_period`: `[{period, group_by, group_by_public_id, group_by_name, presentation_views_count, unique_viewers_count}]`. Views and distinct viewers per period, split by `primary_metric_group_by`.\n- `secondary_metric_by_period`: `[{period, group_by, group_by_public_id, group_by_name, purchase_tapped_count, conversions_to_offer_count, conversions_to_regular_count, total_conversions_count, conversions_to_offer_ratio, conversions_to_regular_ratio, total_conversions_ratio, click_through_rate_purchase_tapped_ratio}]`. Counts split by `secondary_metric_group_by`. Each ratio divides the group's count by the unique viewers of the whole period, not of the group.\n- `primary_metric_table` and `secondary_metric_table`: the same counts totalled over the whole range per dimension value, with `*_by_presentation_views_ratio` and `*_by_unique_viewers_ratio`.\n- `kpi`: `[{presentation_views_count, unique_viewers_count, paywalls_viewed_per_user_average, conversions_to_offer_ratio, conversions_to_regular_ratio, total_conversions_ratio}]` for the whole range.\n\nDefinitions:\n\n- `conversions_to_offer`: free-trial, intro-offer and promotional-offer starts.\n- `conversions_to_regular`: those offers converting to paid, plus direct full-price purchases.\n- `total_conversions`: offer starts plus direct purchases.\n\nUnits and constraints:\n\n- Units: counts, and ratios of a count to a viewer count. A viewer can start several subscriptions, so a ratio can exceed 1. A ratio is not a percentage.\n- `date_range` is mandatory here.\n- Recommended periodicity: WEEK or MONTH.\n- Single application only.\n- `fields` (e.g. `[\"kpi\"]`) returns only the named keys: a grouped answer over several months can exceed 50 KB.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_conversion",
         "parameters": [
           {
@@ -10322,7 +10426,7 @@
     },
     "/management/v1/applications/{application_id}/dashboard_v2/sdk_versions": {
       "get": {
-        "description": "Current SDK-version breakdown for a single application.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "SDK-version breakdown for a single application: `[{sdk_version, events_count}]`, highest events_count at the top. `events_count` is the number of app starts with that SDK version (the same count as `app_starts_count` in the SDK evolution chart). Without date_range, the window runs from the app's creation to today.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_applications_application_id_dashboard_v2_sdk_versions",
         "parameters": [
           {
@@ -11528,7 +11632,7 @@
         "x-required-scope": "experiences.flows:view"
       },
       "post": {
-        "description": "Create an in-app flow: a graph of steps, each displaying a screen, that the SDK opens through the deeplink ply/flows/<vendor_id>. content equal to draft_content publishes it right away.\n\n**Required scope:** `experiences.flows:create`",
+        "description": "Create an in-app flow: a graph of steps, each displaying a screen, that the SDK opens through the deeplink ply/flows/<vendor_id>. Sending content publishes it at once. Checked: step_ids are unique lowercase UUIDs; each action opens a step of the flow, from a button (action_id) of its step's published screen.\n\n**Required scope:** `experiences.flows:create`",
         "operationId": "post_management_v1_applications_application_id_flows",
         "parameters": [
           {
@@ -11566,7 +11670,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. The same value as draft_content publishes the flow on creation.",
+                    "description": "Published content: publishes the flow on creation. Also the draft when draft_content is absent.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -11752,6 +11856,10 @@
                       }
                     },
                     "type": "object"
+                  },
+                  "default_presentation_store_id": {
+                    "description": "Alias of default_presentation_store_public_id, as reads name it.",
+                    "type": "string"
                   },
                   "default_presentation_store_public_id": {
                     "description": "Screen public id (pres_…) shown when a step cannot be resolved.",
@@ -11955,7 +12063,7 @@
                     "type": "string"
                   },
                   "web_flow": {
-                    "description": "Only false is accepted: web2app flows are not available on this API.",
+                    "description": "Only false is accepted: in-app flows only.",
                     "type": "boolean"
                   }
                 },
@@ -12106,7 +12214,7 @@
             "$ref": "#/components/responses/Forbidden"
           },
           "422": {
-            "$ref": "#/components/responses/ValidationFailed"
+            "$ref": "#/components/responses/ConfirmationRequired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -12119,7 +12227,7 @@
         "x-required-scope": "experiences.flows:delete"
       },
       "get": {
-        "description": "Show an in-app flow with its published and draft content.\n\n**Required scope:** `experiences.flows:view`",
+        "description": "Show an in-app flow with its published and draft content. action_discrepancy is true when a screen publish removed a button an action of the flow uses. preview_url is the console's preview image of the flow, null until the console draws one; the app opens the flow with the deeplink ply/flows/<vendor_id>.\n\n**Required scope:** `experiences.flows:view`",
         "operationId": "get_management_v1_applications_application_id_flows_id",
         "parameters": [
           {
@@ -12211,7 +12319,7 @@
         "x-required-scope": "experiences.flows:view"
       },
       "patch": {
-        "description": "Update an in-app flow (partial: omitted fields are left untouched). Sending content publishes it; draft_content only changes the draft edited in the console.\n\n**Required scope:** `experiences.flows:edit`",
+        "description": "Update an in-app flow (partial: omitted fields are left untouched). Sending content publishes it; draft_content alone only changes the draft edited in the console. The step graph is checked as on creation.\n\n**Required scope:** `experiences.flows:edit`",
         "operationId": "patch_management_v1_applications_application_id_flows_id",
         "parameters": [
           {
@@ -12258,7 +12366,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. The same value as draft_content publishes the draft.",
+                    "description": "Published content: publishes the flow. Also replaces the draft when draft_content is absent.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -12444,6 +12552,10 @@
                       }
                     },
                     "type": "object"
+                  },
+                  "default_presentation_store_id": {
+                    "description": "Alias of default_presentation_store_public_id, as reads name it.",
+                    "type": "string"
                   },
                   "default_presentation_store_public_id": {
                     "description": "Screen public id (pres_…) shown when a step cannot be resolved.",
@@ -12647,7 +12759,7 @@
                     "type": "string"
                   },
                   "web_flow": {
-                    "description": "Only false is accepted: web2app flows are not available on this API.",
+                    "description": "Only false is accepted: in-app flows only.",
                     "type": "boolean"
                   }
                 },
@@ -12938,7 +13050,7 @@
                     "type": "string"
                   },
                   "url": {
-                    "description": "URL the custom font file is hosted at.",
+                    "description": "https URL the custom font file is hosted at.",
                     "type": "string"
                   }
                 },
@@ -13135,7 +13247,7 @@
                     "type": "string"
                   },
                   "url": {
-                    "description": "URL the custom font file is hosted at.",
+                    "description": "https URL the custom font file is hosted at.",
                     "type": "string"
                   }
                 },
@@ -13727,7 +13839,7 @@
     },
     "/management/v1/applications/{application_id}/placements/{id}/audiences": {
       "put": {
-        "description": "Replace the ordered audience-targeting list for a placement. A list without every currently-targeted audience (even unchanged) is outdated and rejected with VALIDATION_FAILED. An audience or presentable of another application is rejected.\n\n**Required scope:** `targeting.placements:edit`",
+        "description": "Replace the ordered audience-targeting list for a placement. A list without every currently-targeted audience (even unchanged) is rejected with VALIDATION_FAILED: this operation adds and reorders audiences, it removes none. An audience or presentable of another application is rejected.\n\n**Required scope:** `targeting.placements:edit`",
         "operationId": "put_management_v1_applications_application_id_placements_id_audiences",
         "parameters": [
           {
@@ -13958,7 +14070,7 @@
     },
     "/management/v1/applications/{application_id}/placements/{id}/duplicate": {
       "post": {
-        "description": "Duplicate a placement's audience-targeting configuration — either into a NEW placement (name + vendor_id) or by copying it onto an EXISTING placement (target_id). Exactly one of target_id or (name and vendor_id) is required.\n\n**Required scope:** `targeting.placements:create`",
+        "description": "Duplicate a placement's audience-targeting configuration — either into a NEW placement (name + vendor_id) or by copying it onto an EXISTING placement (target_id). Exactly one of target_id or (name and vendor_id) is required. A target that already has audiences is refused. A new placement gets the description \"<source vendor_id> copy\".\n\n**Required scope:** `targeting.placements:create`",
         "operationId": "post_management_v1_applications_application_id_placements_id_duplicate",
         "parameters": [
           {
@@ -14431,7 +14543,59 @@
                   "promo_offers": {
                     "description": "Promo offers for this plan.",
                     "items": {
-                      "additionalProperties": true,
+                      "additionalProperties": false,
+                      "properties": {
+                        "appstore_offer_id": {
+                          "description": "App Store promotional offer identifier; null clears it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "commitment_billing_type": {
+                          "description": "App Store commitment billing mode of the offer; null clears it.",
+                          "enum": [
+                            "up_front",
+                            "monthly",
+                            null
+                          ],
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "name": {
+                          "description": "Display name.",
+                          "type": "string"
+                        },
+                        "playstore_offer_id": {
+                          "description": "Google Play offer id; null clears it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "stripe_coupon_id": {
+                          "description": "Stripe coupon id; null clears it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "stripe_trial_days": {
+                          "description": "Stripe trial length in days; null clears it.",
+                          "maximum": 730,
+                          "minimum": 1,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "vendor_id": {
+                          "description": "Unique identifier of the offer within the plan.",
+                          "type": "string"
+                        }
+                      },
                       "type": "object"
                     },
                     "type": "array"
@@ -14718,9 +14882,69 @@
                     "type": "string"
                   },
                   "promo_offers": {
-                    "description": "Promo offers for this plan. Each item accepts id (public_id) + _destroy to edit/remove an existing one.",
+                    "description": "Promo offers for this plan. An item without id adds an offer; an item with id (public_id) edits that offer, and with _destroy: true removes it.",
                     "items": {
-                      "additionalProperties": true,
+                      "additionalProperties": false,
+                      "properties": {
+                        "_destroy": {
+                          "description": "With id: true removes that promo offer.",
+                          "type": "boolean"
+                        },
+                        "appstore_offer_id": {
+                          "description": "App Store promotional offer identifier; null clears it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "commitment_billing_type": {
+                          "description": "App Store commitment billing mode of the offer; null clears it.",
+                          "enum": [
+                            "up_front",
+                            "monthly",
+                            null
+                          ],
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "description": "Public ID of an existing promo offer of this plan (promo_...), to edit or remove it.",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Display name.",
+                          "type": "string"
+                        },
+                        "playstore_offer_id": {
+                          "description": "Google Play offer id; null clears it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "stripe_coupon_id": {
+                          "description": "Stripe coupon id; null clears it.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "stripe_trial_days": {
+                          "description": "Stripe trial length in days; null clears it.",
+                          "maximum": 730,
+                          "minimum": 1,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "vendor_id": {
+                          "description": "Unique identifier of the offer within the plan.",
+                          "type": "string"
+                        }
+                      },
                       "type": "object"
                     },
                     "type": "array"
@@ -15069,7 +15293,7 @@
         "x-required-scope": "setup.plans:edit"
       },
       "get": {
-        "description": "Show a plan's distribution for one store (app_store/play_store/amazon/huawei/stripe). Stripe returns an array (a plan can have many stripe distributions).\n\n**Required scope:** `setup.plans:view`",
+        "description": "Show a plan's distribution for one store (app_store/play_store/amazon/huawei/stripe). Stripe returns an array (a plan can have many stripe distributions), empty when the plan has none. For another store with no distribution on the plan, the answer is NOT_FOUND.\n\n**Required scope:** `setup.plans:view`",
         "operationId": "get_management_v1_applications_application_id_plans_plan_id_distributions_store",
         "parameters": [
           {
@@ -15160,7 +15384,7 @@
         "x-required-scope": "setup.plans:view"
       },
       "patch": {
-        "description": "Update a store's distribution on a plan (its store_product_id and, for play_store, the Google Play base plan / SwG settings). For stripe, store_product_ids REPLACES the whole stripe set. store_product_id is frozen once a purchase has been made.\n\n**Required scope:** `setup.plans:edit`",
+        "description": "Update a store's distribution on a plan (its store_product_id and, for play_store, the Google Play base plan / SwG settings), or create it when the store has none. A field left out keeps its current value. An explicit empty store_product_id (or an empty store_product_ids for stripe) removes the distribution, after a confirmation (CONFIRMATION_REQUIRED). For stripe, store_product_ids REPLACES the whole stripe set. store_product_id is frozen once a purchase has been made.\n\n**Required scope:** `setup.plans:edit`",
         "operationId": "patch_management_v1_applications_application_id_plans_plan_id_distributions_store",
         "parameters": [
           {
@@ -15223,11 +15447,11 @@
                     "type": "boolean"
                   },
                   "store_product_id": {
-                    "description": "The store SKU / product identifier for app_store/play_store/amazon/huawei. Frozen once a purchase has been made against it. For a play_store subscription the Google Play SKU is \"<subscription_id>:<base_plan_id>\" (\":\" separator). This field takes either the combined value, or the subscription_id alone with the base plan id in google_base_plan_id. A base plan id in both places is duplicated.",
+                    "description": "The store SKU / product identifier for app_store/play_store/amazon/huawei. Frozen once a purchase has been made against it. For a play_store subscription the Google Play SKU is \"<subscription_id>:<base_plan_id>\" (\":\" separator). This field takes either the combined value, or the subscription_id alone with the base plan id in google_base_plan_id. A base plan id in both places is duplicated. Left out, the current value stays. An explicit empty value removes the distribution, after a confirmation (CONFIRMATION_REQUIRED).",
                     "type": "string"
                   },
                   "store_product_ids": {
-                    "description": "stripe only — the Stripe price IDs. REPLACES the plan's entire stripe distribution set: the full desired set; an existing price id absent from it is removed.",
+                    "description": "stripe only — the Stripe price IDs. REPLACES the plan's entire stripe distribution set: the full desired set; an existing price id absent from it is removed. Required for stripe; an empty array removes every stripe distribution, after a confirmation.",
                     "items": {
                       "type": "string"
                     },
@@ -15273,7 +15497,7 @@
             "$ref": "#/components/responses/Forbidden"
           },
           "422": {
-            "$ref": "#/components/responses/ValidationFailed"
+            "$ref": "#/components/responses/ConfirmationRequired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -15346,6 +15570,7 @@
                           "app_id": {},
                           "app_package_id": {},
                           "app_scheme": {},
+                          "application_id": {},
                           "client_id": {},
                           "created_at": {},
                           "credentials_configured": {},
@@ -15486,6 +15711,7 @@
                         "app_id": {},
                         "app_package_id": {},
                         "app_scheme": {},
+                        "application_id": {},
                         "client_id": {},
                         "created_at": {},
                         "credentials_configured": {},
@@ -15571,6 +15797,7 @@
                         "app_id": {},
                         "app_package_id": {},
                         "app_scheme": {},
+                        "application_id": {},
                         "client_id": {},
                         "created_at": {},
                         "credentials_configured": {},
@@ -15710,6 +15937,7 @@
                         "app_id": {},
                         "app_package_id": {},
                         "app_scheme": {},
+                        "application_id": {},
                         "client_id": {},
                         "created_at": {},
                         "credentials_configured": {},
@@ -16265,13 +16493,19 @@
             "style": "form"
           },
           {
-            "description": "Filter by purchase state.",
+            "description": "Filter by purchase state (cancelled, pending, purchased, refunded_revoked).",
             "explode": true,
             "in": "query",
             "name": "purchase_state[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "cancelled",
+                  "pending",
+                  "purchased",
+                  "refunded_revoked"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -16522,13 +16756,20 @@
             "style": "form"
           },
           {
-            "description": "Filter by platform name, case-insensitive (IOS, ANDROID, AMAZON, HUAWEI, STRIPE).",
+            "description": "Filter by platform name (IOS, ANDROID, AMAZON, HUAWEI, STRIPE).",
             "explode": true,
             "in": "query",
             "name": "platform[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "IOS",
+                  "ANDROID",
+                  "AMAZON",
+                  "HUAWEI",
+                  "STRIPE"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -16536,13 +16777,22 @@
             "style": "form"
           },
           {
-            "description": "Filter by subscription status, case-insensitive (ACTIVE, EXPIRED, BILLING_RETRY_PERIOD, BILLING_GRACE_PERIOD, PAUSED, REVOKED, UNPAID).",
+            "description": "Filter by subscription status (ACTIVE, EXPIRED, BILLING_RETRY_PERIOD, BILLING_GRACE_PERIOD, PAUSED, REVOKED, UNPAID).",
             "explode": true,
             "in": "query",
             "name": "status[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "ACTIVE",
+                  "EXPIRED",
+                  "BILLING_RETRY_PERIOD",
+                  "BILLING_GRACE_PERIOD",
+                  "PAUSED",
+                  "REVOKED",
+                  "UNPAID"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -16618,13 +16868,20 @@
             "style": "form"
           },
           {
-            "description": "Filter by offer type, case-insensitive (NONE, FREE_TRIAL, INTRO_OFFER, PROMOTIONAL_OFFER, PROMO_CODE).",
+            "description": "Filter by offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMOTIONAL_OFFER, PROMO_CODE).",
             "explode": true,
             "in": "query",
             "name": "offer_types[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "NONE",
+                  "FREE_TRIAL",
+                  "INTRO_OFFER",
+                  "PROMOTIONAL_OFFER",
+                  "PROMO_CODE"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -16763,7 +17020,7 @@
     },
     "/management/v1/applications/{application_id}/purchasely_subscriptions/{id}": {
       "get": {
-        "description": "Show a subscription, including its webhook delivery history.\n\n**Required scope:** `customers.subscriptions:view`",
+        "description": "Show a subscription, including its event history (events, newest first). Each event's status is the delivery status of the webhook sent for it: NA when the app has no webhook configured or it was deactivated.\n\n**Required scope:** `customers.subscriptions:view`",
         "operationId": "get_management_v1_applications_application_id_purchasely_subscriptions_id",
         "parameters": [
           {
@@ -16944,7 +17201,7 @@
     },
     "/management/v1/applications/{application_id}/screens": {
       "get": {
-        "description": "List screens (paywalls) for an application, metadata only — no content/draft_content.\n\n**Required scope:** `experiences.screens:view`",
+        "description": "List screens (paywalls) for an application, metadata only — no content/draft_content. status is published when the screen has no unpublished changes, draft when its draft has unpublished changes (the app still shows the published content), i18n_updated when translations changed the draft and are not published yet.\n\n**Required scope:** `experiences.screens:view`",
         "operationId": "get_management_v1_applications_application_id_screens",
         "parameters": [
           {
@@ -17151,7 +17408,7 @@
         "x-required-scope": "experiences.screens:delete"
       },
       "get": {
-        "description": "Show a screen (paywall). content/draft_content are returned only with the experiences.screens:edit scope.\n\n**Required scope:** `experiences.screens:view`",
+        "description": "Show a screen (paywall). content/draft_content are returned only with the experiences.screens:edit scope. With fields [\"*\"], draft_content is left out when it equals content (no unpublished changes); fields naming draft_content return it. status draft means unpublished changes: content is still what the app shows.\n\n**Required scope:** `experiences.screens:view`",
         "operationId": "get_management_v1_applications_application_id_screens_id",
         "parameters": [
           {
@@ -17414,7 +17671,7 @@
     },
     "/management/v1/applications/{application_id}/screens/{screen_id}/screen_versions": {
       "get": {
-        "description": "List a screen's versions (version metadata; the raw store content blob is not included).\n\n**Required scope:** `experiences.screens:view`",
+        "description": "List a screen's versions, newest first (version metadata; the raw store content blob is not included). administrator names who saved the version; it is {} when a Purchasely team member saved it, as in the console.\n\n**Required scope:** `experiences.screens:view`",
         "operationId": "get_management_v1_applications_application_id_screens_screen_id_screen_versions",
         "parameters": [
           {
@@ -18178,7 +18435,7 @@
         "x-required-scope": "setup.translations:view"
       },
       "post": {
-        "description": "Replace ALL translations for an application from a CSV upload (key,<lang1>,<lang2>,... header). Destructive — requires confirmation.\n\n**Required scope:** `setup.translations:edit`",
+        "description": "Upload an application's translations from a CSV (key,<lang1>,<lang2>,... header). The CSV values win. A stored key that the CSV omits is kept while a screen uses it, and removed otherwise. Destructive — requires confirmation.\n\n**Required scope:** `setup.translations:edit`",
         "operationId": "post_management_v1_applications_application_id_translations",
         "parameters": [
           {
@@ -18258,7 +18515,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Replace all translations from a CSV file",
+        "summary": "Upload translations from a CSV file",
         "tags": [
           "Translations"
         ],
@@ -18524,7 +18781,7 @@
     },
     "/management/v1/applications/{application_id}/users/{id}": {
       "get": {
-        "description": "Show a full end-user profile, including transaction/event history and devices.\n\n**Required scope:** `customers.users:view`",
+        "description": "Show a full end-user profile, including transaction/event history and devices. id is the user's UUID, as the user search returns it, not its vendor_id or anonymous_id. In last_events_by_plans, status, auto_renew and next_renewal_at are the values recorded with the plan's last event, not the current ones: the subscription itself (purchase_id) carries its current status.\n\n**Required scope:** `customers.users:view`",
         "operationId": "get_management_v1_applications_application_id_users_id",
         "parameters": [
           {
@@ -18703,7 +18960,7 @@
         "x-required-scope": "experiences.web2app:view"
       },
       "post": {
-        "description": "Create a web2app flow: a graph of steps, each displaying a screen, served as a funnel in the browser once activated. content equal to draft_content publishes it right away.\n\n**Required scope:** `experiences.web2app:create`",
+        "description": "Create a web2app flow: a graph of steps, each displaying a screen, served as a funnel in the browser once activated. Sending content publishes it at once. Checked: step_ids are unique lowercase UUIDs; each action opens a step of the flow, from a button (action_id) of its step's published screen.\n\n**Required scope:** `experiences.web2app:create`",
         "operationId": "post_management_v1_applications_application_id_web_flows",
         "parameters": [
           {
@@ -18741,7 +18998,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. The same value as draft_content publishes the flow on creation.",
+                    "description": "Published content: publishes the flow on creation. Also the draft when draft_content is absent.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -18927,6 +19184,10 @@
                       }
                     },
                     "type": "object"
+                  },
+                  "default_presentation_store_id": {
+                    "description": "Alias of default_presentation_store_public_id, as reads name it.",
+                    "type": "string"
                   },
                   "default_presentation_store_public_id": {
                     "description": "Screen public id (pres_…) shown when a step cannot be resolved.",
@@ -19202,7 +19463,7 @@
     },
     "/management/v1/applications/{application_id}/web_flows/{id}": {
       "delete": {
-        "description": "Delete a web2app flow. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.web2app:delete`",
+        "description": "Delete a web2app flow. A call without confirm_token deletes nothing: it answers CONFIRMATION_REQUIRED with a confirm_token, and says when the funnel is active, as its public URL then goes offline. The same arguments with that confirm_token delete it. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.web2app:delete`",
         "operationId": "delete_management_v1_applications_application_id_web_flows_id",
         "parameters": [
           {
@@ -19281,7 +19542,7 @@
             "$ref": "#/components/responses/Forbidden"
           },
           "422": {
-            "$ref": "#/components/responses/ValidationFailed"
+            "$ref": "#/components/responses/ConfirmationRequired"
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -19294,7 +19555,7 @@
         "x-required-scope": "experiences.web2app:delete"
       },
       "get": {
-        "description": "Show a web2app flow with its published and draft content.\n\n**Required scope:** `experiences.web2app:view`",
+        "description": "Show a web2app flow with its published and draft content. public_url is where an active funnel (web_enabled) is served.\n\n**Required scope:** `experiences.web2app:view`",
         "operationId": "get_management_v1_applications_application_id_web_flows_id",
         "parameters": [
           {
@@ -19386,7 +19647,7 @@
         "x-required-scope": "experiences.web2app:view"
       },
       "patch": {
-        "description": "Update a web2app flow (partial: omitted fields are left untouched). Sending content publishes it; draft_content only changes the draft edited in the console.\n\n**Required scope:** `experiences.web2app:edit`",
+        "description": "Update a web2app flow (partial: omitted fields are left untouched). Sending content publishes it; draft_content alone only changes the draft edited in the console. The step graph is checked as on creation. web_enabled: false takes an active funnel offline.\n\n**Required scope:** `experiences.web2app:edit`",
         "operationId": "patch_management_v1_applications_application_id_web_flows_id",
         "parameters": [
           {
@@ -19433,7 +19694,7 @@
                   },
                   "content": {
                     "additionalProperties": true,
-                    "description": "Published content. The same value as draft_content publishes the draft.",
+                    "description": "Published content: publishes the flow. Also replaces the draft when draft_content is absent.",
                     "properties": {
                       "default_transition": {
                         "additionalProperties": true,
@@ -19619,6 +19880,10 @@
                       }
                     },
                     "type": "object"
+                  },
+                  "default_presentation_store_id": {
+                    "description": "Alias of default_presentation_store_public_id, as reads name it.",
+                    "type": "string"
                   },
                   "default_presentation_store_public_id": {
                     "description": "Screen public id (pres_…) shown when a step cannot be resolved.",
@@ -19821,6 +20086,10 @@
                     "description": "Stable machine identifier used by the SDK deeplink ply/flows/<vendor_id>; unique within the app.",
                     "type": "string"
                   },
+                  "web_enabled": {
+                    "description": "Only false: takes the funnel offline. Its URL is kept for a later activation.",
+                    "type": "boolean"
+                  },
                   "web_flow": {
                     "description": "Fixed to true; any other value is refused.",
                     "type": "boolean"
@@ -19965,7 +20234,7 @@
     },
     "/management/v1/applications/{application_id}/webhook_deliveries/{id}": {
       "get": {
-        "description": "Show the webhook delivery history/log for a single event.\n\n**Required scope:** `integrations.webhook_deliveries:view`",
+        "description": "Show the webhook delivery history/log for a single event, found by its UUID.\n\n**Required scope:** `integrations.webhook_deliveries:view`",
         "operationId": "get_management_v1_applications_application_id_webhook_deliveries_id",
         "parameters": [
           {
@@ -20203,7 +20472,7 @@
     },
     "/management/v1/audiences": {
       "get": {
-        "description": "List audiences for an application.\n\n**Required scope:** `targeting.audiences:view`",
+        "description": "List audiences for an application. Each audience carries its rule as top-level `operator` and `criterias`; the audience writes take the same two keys inside `definition`.\n\n**Required scope:** `targeting.audiences:view`",
         "operationId": "get_management_v1_audiences",
         "parameters": [
           {
@@ -20296,11 +20565,16 @@
         "operationId": "get_management_v1_campaigns",
         "parameters": [
           {
-            "description": "Filter by status: draft, running, or deactivated.",
+            "description": "Filter by status.",
             "in": "query",
             "name": "status",
             "required": false,
             "schema": {
+              "enum": [
+                "draft",
+                "running",
+                "deactivated"
+              ],
               "type": "string"
             }
           },
@@ -21728,7 +22002,7 @@
     },
     "/management/v1/dashboard/mrr_evolution_live": {
       "get": {
-        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is empty: `by_month` carries the snapshots to compare.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, not a flow: a sum or an average of points has no meaning; each point is the value on one date. A month-end figure is `selected_date` with a `date_range` ending on the last day of the month, or the last point with `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not covered here: cash revenue by day, the paying base, entries into and exits from the paid base.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
+        "description": "MRR: monthly recurring revenue as a snapshot on each date, in the app's dashboard currency.\n\n- Returns, under the `mrr_evolution_live` key on MCP, `{data: {mrr: {values: {by_day: [...], by_month: [...]}, variations: []}}}`. `by_day`: one `{period, value}` per period boundary of `date_range` (the first day of each month in MONTH periodicity, each Monday in WEEK). `by_month`: four snapshots tagged in `date_kinds`: `selected_date` (the range end date, capped at today) and `one_month_before`, `three_months_before`, `six_months_before`, taken from the calendar boundary of the last period, not from the end date. `variations` is empty: `by_month` carries the snapshots to compare.\n- Definition: on a date, the sum over every paid subscription transaction whose service period covers that date of its amount divided by the days of that period, times 30, converted at that date's rate, rounded. A weekly plan at 7 counts 30; a yearly plan at 100 counts about 8.2; a free trial counts 0; a paid intro offer counts its real price over its real period. Based on transaction amounts and service dates, not on entitlement: a pause or a billing retry changes nothing until the paid period ends.\n- Refunds: the refund is spread over the service period it refunds, so MRR is restated back to that period's start; it does not drop on the refund date.\n- Unit: amount in the app's dashboard currency. A stock, not a flow: a sum or an average of points has no meaning; each point is the value on one date. A month-end figure is `selected_date` with a `date_range` ending on the last day of the month, or the last point with `periodicity=DAY`.\n- Filters applied: platform_names, countries (store country), plans, period_types, screens, placements, audiences, ab_test_variants, offer_types. There is no campaign filter: an MRR per campaign has no meaning here. Omitting `application_id` blends every app the caller can access, converted in one dashboard currency.\n- Not covered here: cash revenue by day, the paying base, entries into and exits from the paid base.\n- How it is computed and the edge cases: https://docs.purchasely.com/docs/mrr\n- Recommended periodicity: MONTH for trends, DAY for a precise date.\n\n**Required scope:** `analytics.dashboards:view`",
         "operationId": "get_management_v1_dashboard_mrr_evolution_live",
         "parameters": [
           {
@@ -23749,13 +24023,19 @@
             "style": "form"
           },
           {
-            "description": "Filter by purchase state.",
+            "description": "Filter by purchase state (cancelled, pending, purchased, refunded_revoked).",
             "explode": true,
             "in": "query",
             "name": "purchase_state[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "cancelled",
+                  "pending",
+                  "purchased",
+                  "refunded_revoked"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -23906,13 +24186,20 @@
             "style": "form"
           },
           {
-            "description": "Filter by platform name, case-insensitive (IOS, ANDROID, AMAZON, HUAWEI, STRIPE).",
+            "description": "Filter by platform name (IOS, ANDROID, AMAZON, HUAWEI, STRIPE).",
             "explode": true,
             "in": "query",
             "name": "platform[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "IOS",
+                  "ANDROID",
+                  "AMAZON",
+                  "HUAWEI",
+                  "STRIPE"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -23920,13 +24207,22 @@
             "style": "form"
           },
           {
-            "description": "Filter by subscription status, case-insensitive (ACTIVE, EXPIRED, BILLING_RETRY_PERIOD, BILLING_GRACE_PERIOD, PAUSED, REVOKED, UNPAID).",
+            "description": "Filter by subscription status (ACTIVE, EXPIRED, BILLING_RETRY_PERIOD, BILLING_GRACE_PERIOD, PAUSED, REVOKED, UNPAID).",
             "explode": true,
             "in": "query",
             "name": "status[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "ACTIVE",
+                  "EXPIRED",
+                  "BILLING_RETRY_PERIOD",
+                  "BILLING_GRACE_PERIOD",
+                  "PAUSED",
+                  "REVOKED",
+                  "UNPAID"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -24002,13 +24298,20 @@
             "style": "form"
           },
           {
-            "description": "Filter by offer type, case-insensitive (NONE, FREE_TRIAL, INTRO_OFFER, PROMOTIONAL_OFFER, PROMO_CODE).",
+            "description": "Filter by offer type (NONE, FREE_TRIAL, INTRO_OFFER, PROMOTIONAL_OFFER, PROMO_CODE).",
             "explode": true,
             "in": "query",
             "name": "offer_types[]",
             "required": false,
             "schema": {
               "items": {
+                "enum": [
+                  "NONE",
+                  "FREE_TRIAL",
+                  "INTRO_OFFER",
+                  "PROMOTIONAL_OFFER",
+                  "PROMO_CODE"
+                ],
                 "type": "string"
               },
               "type": "array"
@@ -24147,7 +24450,7 @@
     },
     "/management/v1/screens": {
       "get": {
-        "description": "List screens (paywalls) for an application, metadata only — no content/draft_content.\n\n**Required scope:** `experiences.screens:view`",
+        "description": "List screens (paywalls) for an application, metadata only — no content/draft_content. status is published when the screen has no unpublished changes, draft when its draft has unpublished changes (the app still shows the published content), i18n_updated when translations changed the draft and are not published yet.\n\n**Required scope:** `experiences.screens:view`",
         "operationId": "get_management_v1_screens",
         "parameters": [
           {
