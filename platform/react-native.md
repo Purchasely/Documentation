@@ -2,7 +2,7 @@
 
 This guide covers the Purchasely React Native SDK **v6** (`6.3.0`) for JavaScript / TypeScript apps. The bridge wraps the Purchasely 6.3.0 native SDKs (iOS `Purchasely 6.3.0`, Android `io.purchasely:core 6.3.0`) and displays **Presentations** (Screens / paywalls) configured in the Console through placements, direct `screen` lookups, campaigns, deeplinks and Flows.
 
-> 🤖 Install the [Purchasely AI Plugin](https://docs.purchasely.com/docs/purchasely-ai-plugin) for integration, review, debug and migration. It gives your AI coding assistant the `purchasely-integrate`, `purchasely-review`, `purchasely-debug` and `purchasely-migrate` skills.
+> 🤖 Install the [Purchasely CLI](https://docs.purchasely.com/docs/cli), then run `purchasely ai install`, for integration, review, debug and migration. It gives your AI coding assistant the `purchasely-integrate`, `purchasely-review`, `purchasely-debug` and `purchasely-migrate` skills.
 
 > 📘 SDK v6 — what changed
 >

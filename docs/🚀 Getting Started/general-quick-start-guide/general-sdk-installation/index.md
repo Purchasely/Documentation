@@ -28,7 +28,7 @@ next:
 <Callout icon="🤖" theme="okay">
   ### Let your AI assistant install the SDK
 
-  The [Purchasely AI Plugin](purchasely-ai-plugin) detects your platform and adds the Purchasely SDK dependency to your project. Run the `purchasely-integrate` skill (`/purchasely:integrate` in Claude Code).
+  Install the [Purchasely CLI](cli) and its Purchasely skills. Your AI coding assistant then detects your platform and adds the Purchasely SDK dependency to your project. Run the `purchasely-integrate` skill (`/purchasely:integrate` in Claude Code).
 </Callout>
 
 # Supported Platforms

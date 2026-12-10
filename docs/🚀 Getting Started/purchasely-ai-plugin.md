@@ -10,6 +10,12 @@ metadata:
   description: ''
   robots: index
 ---
+<Callout icon="📘" theme="info">
+  ### Recommended: install the skills with the Purchasely CLI
+
+  The [Purchasely CLI](cli) installs the same skills with one command, `purchasely ai install`, keeps them up to date, and gives your assistant the real placements, products and plans of your account. The [CLI](cli) page also gives a prompt that does all the setup for you. Use this page to install the plugin by hand.
+</Callout>
+
 <Callout icon="🚀" theme="okay">
   ### The fastest way to integrate Purchasely
 

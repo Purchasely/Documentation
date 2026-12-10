@@ -291,37 +291,19 @@ This replaces the ambiguous `processAction(true/false)` pattern and makes observ
 
 ***
 
-## Let the AI plugin help with the migration
+## Let your AI coding assistant help with the migration
 
-The [Purchasely AI Plugin](https://github.com/Purchasely/Purchasely-AI-Plugin) ships a dedicated migration skill, `purchasely-migrate`. It can scan an existing Purchasely integration, identify v5 calls, rewrite the migration hotspots to the v6 builder APIs, and flag anything that still needs a product or billing decision.
+The Purchasely skills include a migration skill, `purchasely-migrate`. It scans an existing Purchasely integration, finds the v5 calls, rewrites the migration hotspots to the v6 builder APIs, and shows anything that still needs a product or billing decision.
 
-Use it for the repetitive parts first: SDK start, presentation display / preload, action interception, deeplink renames and default running mode checks. Then run the platform guide manually for the final review.
+Install the [Purchasely CLI](https://docs.purchasely.com/docs/cli), then add the Purchasely skills to your AI coding assistant:
 
-<Tabs>
-  <Tab title="Claude">
-    ```text
-      /plugin marketplace add Purchasely/Purchasely-AI-Plugin
-      /plugin install purchasely@Purchasely-AI-Plugin
-      /purchasely:migrate
-    ```
-  </Tab>
+```shell
+purchasely ai install
+```
 
-  <Tab title="Codex">
-    ```shell
-      codex plugin marketplace add Purchasely/Purchasely-AI-Plugin
-    ```
+Open a new session of your assistant, then ask it to run the `purchasely-migrate` skill (`/purchasely:migrate` in Claude Code) on the files that start Purchasely, display paywalls or intercept paywall actions.
 
-    Then open `/plugins`, search for `purchasely`, install the plugin, and ask Codex to use the `purchasely-migrate` skill on your app.
-  </Tab>
-
-  <Tab title="Other">
-    ```shell
-      npx skills add Purchasely/Purchasely-AI-Plugin
-    ```
-
-    This installs the portable skills only. Ask your AI assistant to run `purchasely-migrate` on the files that initialize Purchasely, display paywalls or intercept paywall actions.
-  </Tab>
-</Tabs>
+Use it for the repetitive parts first: SDK start, presentation display and preload, action interception, deeplink renames and default running mode checks. Then read the platform guide for the final review.
 
 ***
 

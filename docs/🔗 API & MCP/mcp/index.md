@@ -64,8 +64,8 @@ Purchasely gives AI assistants three tools. They work together.
 | Tool | What it gives your assistant | Use it to |
 | :-- | :-- | :-- |
 | MCP server (this page) | Access to your Purchasely account | Read and change your configuration and read your analytics, from a chat or an agent |
-| [Purchasely AI Plugin](/docs/purchasely-ai-plugin) | Purchasely SDK skills, and the MCP server in Claude Code, Codex and GitHub Copilot CLI | Integrate, review, debug and migrate the SDK in your app code |
-| [CLI](/docs/cli) | The Management API in a terminal, with an API key | Script your account from a terminal or a CI job |
+| [CLI](/docs/cli) | The Purchasely SDK skills (`purchasely ai install`), and the Management API in a terminal, with an API key | Integrate, review, debug and migrate the SDK in your app code, and script your account from a terminal or a CI job |
+| [Purchasely AI Plugin](/docs/purchasely-ai-plugin) | The same SDK skills, installed by hand, and the MCP server in Claude Code, Codex and GitHub Copilot CLI | Install the skills without the CLI |
 
 # Get started
 

@@ -1,8 +1,8 @@
 ---
 title: CLI
 excerpt: >-
-  Use the purchasely command line tool to operate your Purchasely account from
-  your terminal, your CI and your AI coding agent
+  Integrate Purchasely in your app with your AI coding agent, and operate your
+  Purchasely account from your terminal and your CI
 deprecated: false
 hidden: false
 metadata:
@@ -22,11 +22,78 @@ The Purchasely CLI is the `purchasely` command line tool. It gives you the [Mana
 
 The CLI has its own website, with the installation, the full command reference and examples: [cli.purchasely.com](https://cli.purchasely.com/).
 
+# Integrate Purchasely in your app with your AI coding agent
+
+Your AI coding agent can integrate the Purchasely SDK in your iOS, Android, React Native, Flutter or Cordova app. The CLI gives it two things:
+
+* **The Purchasely skills.** They give the agent the Purchasely integration playbooks: install the SDK, start it, display paywalls, process purchases, then review, debug and migrate the integration.
+* **The data of your account.** The agent reads your real placements, products, plans and custom events, and writes the code with your real identifiers.
+
+## Give this prompt to your agent
+
+Copy this prompt into Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, Cursor or OpenCode, in the folder of your app. The agent installs the CLI and the skills, then starts the integration. You can also do the steps yourself: see the sections below the prompt.
+
+```text
+Set up the Purchasely tools, then integrate the Purchasely SDK in this app.
+
+1. Install the Purchasely CLI, if the `purchasely` command is not available. Ask me before you run the installer.
+   - macOS or Linux: curl -fsSL https://cli.purchasely.com/install.sh | sh
+   - Windows (PowerShell): irm https://cli.purchasely.com/install.ps1 | iex
+   Then run `purchasely --version` to check the installation.
+2. Run `purchasely ai install --agent <agent>` to install the Purchasely skills in this agent. The agent names are claude, codex, copilot, gemini, cursor and opencode.
+3. If the purchasely-integrate skill is not available in this session yet, tell me to open a new session and to give you this prompt again. The steps that are done are skipped.
+4. Ask me to run `purchasely auth login` in my own terminal. It asks for my Management API key. Never ask me to write the key in this chat. If I do not have a key, continue without it, and ask me for each identifier that you need.
+5. Use the purchasely-integrate skill: detect the platform of this app, install the Purchasely SDK, start it, display a first paywall and set up the purchase processing.
+6. Read the real identifiers with the CLI, for example `purchasely applications list` and `purchasely placements list --app <app_id> --fields id,vendor_id`. Do not invent identifiers.
+7. Ask me for the SDK API key of the app. I copy it from the Purchasely Console (App settings). The CLI does not return it.
+8. Do not change my Purchasely account. If a change is necessary, show it with `--dry-run` and wait for my approval.
+9. At the end, run the purchasely-review skill, and list what I must still configure in the Purchasely Console.
+```
+
+## Install the CLI and the skills
+
+Install the CLI (see [Install and log in](#install-and-log-in) for Homebrew), then install the skills:
+
+```shell
+purchasely ai install
+```
+
+This command finds the coding agents on your computer and installs the Purchasely skills in each of them: `purchasely-integrate`, `purchasely-review`, `purchasely-debug`, `purchasely-migrate`, `purchasely-sdk-expert` and `purchasely-cli`. It finds Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, Cursor and OpenCode. This step does not need an API key.
+
+* `--agent <name>` installs the skills in one agent only. `--dry-run` shows the plan and changes nothing.
+* Open a new session of your agent after the installation.
+* The CLI updates the skills once a day. `purchasely ai status` shows the agents and the version of the skills. `purchasely ai uninstall` removes them.
+
+The skills come from the [Purchasely AI Plugin](purchasely-ai-plugin). That page tells how to install the plugin by hand, without the CLI.
+
+## Log in to give your real data to the agent
+
+Run this command in your own terminal, not in the chat of the agent:
+
+```shell
+purchasely auth login
+```
+
+The command asks for a Management API key (see [Prerequisites](#prerequisites)). The agent can then read the placements, products, plans and custom events of your account. Without a key, the skills still work: the agent asks you for the identifiers.
+
+The CLI does not return the SDK API key of an app. Copy the SDK API key from the Purchasely Console (App settings) into the configuration of your app.
+
+## Ask your agent
+
+After the setup, ask your agent in plain words, for example:
+
+| You want to | Ask your agent |
+| --- | --- |
+| Integrate the SDK | "Integrate Purchasely in this app with the purchasely-integrate skill." |
+| Check an integration before you test it | "Review the Purchasely integration with the purchasely-review skill." |
+| Find the cause of an issue | "The paywall is blank. Find the cause with the purchasely-debug skill." |
+| Migrate to SDK v6 | "Migrate this app to Purchasely SDK v6 with the purchasely-migrate skill." |
+
 # Prerequisites
 
-* **Access to the Management API.** The CLI sends its requests to the [Management API](https://docs.purchasely.com/docs/management-api), and this API is not enabled by default. Ask your Purchasely Customer Success Manager or the Purchasely support team to enable it on your account.
+* **Access to the Management API**, for the data of your account. The skills do not need it. The CLI sends its requests to the [Management API](https://docs.purchasely.com/docs/management-api), and this API is not enabled by default. Ask your Purchasely Customer Success Manager or the Purchasely support team to enable it on your account.
 * **A Management API key.** Create the key in the Purchasely Console, as the [Management API](https://docs.purchasely.com/docs/management-api#create-an-api-key) page explains. The scopes and the applications of the key set what the CLI can read and change.
-* **macOS or Linux**, on Apple silicon, Intel, x64 or ARM. The CLI is a native program: you do not need Node.js.
+* **macOS, Linux or 64-bit Windows**, on Apple silicon, Intel, x64 or ARM. The CLI is a native program: you do not need Node.js.
 
 # Install and log in
 
@@ -37,6 +104,12 @@ curl -fsSL https://cli.purchasely.com/install.sh | sh
 ```
 
 The installer does not use `sudo`. Open a new terminal if the shell does not find the `purchasely` command.
+
+On 64-bit Windows, in PowerShell:
+
+```powershell
+irm https://cli.purchasely.com/install.ps1 | iex
+```
 
 You can also install the CLI with Homebrew:
 
@@ -107,13 +180,7 @@ This command shows the MRR, the active subscriptions, the paywall viewers and th
 
 ## Give real data to your AI coding agent
 
-```shell
-purchasely ai install
-```
-
-This command installs the [Purchasely AI Plugin](https://docs.purchasely.com/docs/purchasely-ai-plugin) in the coding agents on your computer. It finds these agents: Claude Code, Codex, Copilot CLI, Gemini CLI, Cursor and OpenCode. The agent then uses the CLI to read the real placements, products, plans and custom events of your account. It writes your SDK integration with your real identifiers, not with example values.
-
-The CLI does not return the SDK API key of an app. Copy the SDK API key from the Purchasely Console (App settings) into the configuration of your app.
+`purchasely ai install` installs the Purchasely skills in your coding agents. The agent then uses the CLI to read your real placements, products, plans and custom events. See [Integrate Purchasely in your app with your AI coding agent](#integrate-purchasely-in-your-app-with-your-ai-coding-agent).
 
 ## Write safely
 

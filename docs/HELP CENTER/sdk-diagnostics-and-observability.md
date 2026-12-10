@@ -56,7 +56,7 @@ A client cannot turn the feature on. Purchasely can turn the feature off remotel
 ## Before you contact Support
 
 <Callout icon="🤖" theme="okay">
-  Run the `purchasely-debug` skill of the [Purchasely AI Plugin](purchasely-ai-plugin) in your codebase. It finds the cause of many common issues, for example a blank paywall, a screen that closes, a failed purchase or a deeplink that does not open. If the issue continues, send its findings with your report.
+  Run the `purchasely-debug` skill in your AI coding assistant, in your codebase. The [Purchasely CLI](cli) installs this skill. It finds the cause of many common issues, for example a blank paywall, a screen that closes, a failed purchase or a deeplink that does not open. If the issue continues, send its findings with your report.
 </Callout>
 
 ## Privacy

@@ -33,9 +33,9 @@ next:
       type: basic
 ---
 <Callout icon="🤖" theme="okay">
-  ### Integrate faster with the Purchasely AI Plugin
+  ### Integrate faster with the Purchasely CLI and your AI assistant
 
-  Use the [Purchasely AI Plugin](purchasely-ai-plugin) with Claude Code, Codex or another AI coding assistant. The `purchasely-integrate` skill reads your app and follows the steps of this guide for your platform. It helps you install the SDK, start it and display your first Purchasely experience. Refer to [Install it](purchasely-ai-plugin#install-it) for the install command of your tool.
+  Install the [Purchasely CLI](cli), then run `purchasely ai install` to add the Purchasely skills to Claude Code, Codex, Cursor or another AI coding assistant. The `purchasely-integrate` skill reads your app and follows the steps of this guide for your platform. It helps you install the SDK, start it and display your first Purchasely experience. With your Management API key, the CLI also gives the real placements, products and plans of your account to the assistant. The [CLI](cli) page gives a prompt that does all the setup for you.
 </Callout>
 
 # Technologies available for the SDK

@@ -13,7 +13,7 @@ next:
 <Callout icon="🤖" theme="default">
   ### AI
 
-  Use the [Purchasely AI Plugin](https://docs.purchasely.com/docs/purchasely-ai-plugin) to install the SDK from your AI coding assistant. Run the `purchasely-integrate` skill (`/purchasely:integrate` in Claude Code).
+  Let your AI coding assistant install the SDK. Install the [Purchasely CLI](https://docs.purchasely.com/docs/cli) and its Purchasely skills, then run the `purchasely-integrate` skill (`/purchasely:integrate` in Claude Code).
 </Callout>
 
 We rely on [Pub.dev](https://pub.dev/packages/purchasely_flutter/install) to distribute our Flutter SDK

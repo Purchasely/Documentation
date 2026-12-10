@@ -19,9 +19,9 @@ next:
 Here is a checklist for your Purchasely Integration
 
 <Callout icon="💡" theme="default">
-  ### AI Plugin
+  ### AI review
 
-  You can also use the [Purchasely AI Plugin](purchasely-ai-plugin) to review your implementation. The `purchasely-review` skill scans your codebase for missing setup, deprecated APIs, risky patterns and common integration mistakes before you run the manual checks below.
+  You can also let your AI coding assistant review your implementation. Install the [Purchasely CLI](cli) and its Purchasely skills first. The `purchasely-review` skill scans your codebase for missing setup, deprecated APIs, risky patterns and common integration mistakes before you run the manual checks below.
 </Callout>
 
 ## 0. The App is properly set up

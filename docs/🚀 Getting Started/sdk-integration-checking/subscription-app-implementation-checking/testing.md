@@ -33,7 +33,7 @@ next:
 <Callout icon="🤖" theme="okay">
   ### Review your integration before you test
 
-  Before you test purchases in sandbox, run the `purchasely-review` skill of the [Purchasely AI Plugin](purchasely-ai-plugin). It finds missing setup and common integration mistakes in your codebase. If a sandbox purchase fails, run the `purchasely-debug` skill to find the cause.
+  Before you test purchases in sandbox, run the `purchasely-review` skill in your AI coding assistant. The [Purchasely CLI](cli) installs this skill. It finds missing setup and common integration mistakes in your codebase. If a sandbox purchase fails, run the `purchasely-debug` skill to find the cause.
 </Callout>
 
 # Sandbox Purchases

@@ -2,7 +2,7 @@
 
 This guide covers the Purchasely Android SDK **v6** API for Kotlin apps. Purchasely displays **Screens** and **Presentations** configured in the Console through placements, direct `screenId` lookups, campaigns, and Flows.
 
-> 🤖 Install the [Purchasely AI Plugin](https://docs.purchasely.com/docs/purchasely-ai-plugin) for integration, review, debug and migration. It gives your AI coding assistant the `purchasely-integrate`, `purchasely-review`, `purchasely-debug` and `purchasely-migrate` skills.
+> 🤖 Install the [Purchasely CLI](https://docs.purchasely.com/docs/cli), then run `purchasely ai install`, for integration, review, debug and migration. It gives your AI coding assistant the `purchasely-integrate`, `purchasely-review`, `purchasely-debug` and `purchasely-migrate` skills.
 
 > 📘 SDK v6 — what changed
 >

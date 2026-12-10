@@ -66,6 +66,6 @@ Feature requests coming from several customers with a quantified impact are the 
 
 # Do you have an AI-assisted way to work with Purchasely?
 
-Yes — the Purchasely AI plugin gives coding assistants direct access to the SDK documentation and integration workflows.
+Yes. Install the Purchasely CLI, then run `purchasely ai install`. Your AI coding assistant gets the Purchasely skills to integrate, review, debug and migrate the SDK. With a Management API key, it also reads the real placements, products and plans of your account through the CLI.
 
-📚 [Purchasely AI plugin](purchasely-ai-plugin)
+📚 [Purchasely CLI](cli)
