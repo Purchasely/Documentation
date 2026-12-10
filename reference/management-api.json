@@ -9975,7 +9975,7 @@
             "$ref": "#/components/responses/QueryTimeout"
           }
         },
-        "summary": "Paid subscription retention",
+        "summary": "Subscription retention",
         "tags": [
           "Dashboard V2"
         ],
