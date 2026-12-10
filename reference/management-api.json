@@ -2215,6 +2215,7 @@
                 },
                 "required": [
                   "name",
+                  "vendor_id",
                   "definition"
                 ],
                 "type": "object"
