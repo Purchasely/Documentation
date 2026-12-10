@@ -144,7 +144,7 @@ To enable a feature, contact your Purchasely Customer Success Manager or the Pur
 | Tool | Title | Access | Description | Note |
 | :-- | :-- | :-- | :-- | :-- |
 | `create_audience` | Create an audience | Write | Create a targeting audience on an application. |  |
-| `create_campaign` | Create a version 2 campaign | Write | Create a version 2 campaign (Campaigns v2) on an application. - A version 2 campaign targets placements (`placement_ids`) or trigger events (`config.when`), not both. - Only an event campaign takes caps. | C |
+| `create_campaign` | Create a version 2 campaign | Write | Create a version 2 campaign (Campaigns v2) on an application. - A version 2 campaign targets placements (`placement_ids`) or trigger events (`config.when`), not both. - A `pricing` campaign has no placement, trigger or caps: it launches... | C |
 | `create_placement` | Create a placement | Write | Create a placement on an application. |  |
 | `delete_audience` | Delete an audience | Write, changes existing data | Delete an audience. |  |
 | `delete_placement` | Delete a placement | Write, changes existing data | Delete a placement. |  |
