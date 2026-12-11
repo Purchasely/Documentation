@@ -18468,7 +18468,7 @@
               "schema": {
                 "properties": {
                   "confirm_token": {
-                    "description": "Confirmation token from a prior confirmation_required response; required to actually replace translations.",
+                    "description": "Confirmation token from a prior confirmation_required response; required to apply the upload, which merges the CSV into the stored translations.",
                     "type": "string"
                   },
                   "csv": {
