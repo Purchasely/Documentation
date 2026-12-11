@@ -149,7 +149,7 @@ There are **two separate** localization layers, and they are edited in different
 
 Consequences:
 
-- A string that stays in English while the rest of the Screen is translated is usually an **SDK system string** in a language the SDK does not ship. The SDK ships **17 languages** and falls back to English; Screen content supports far more.
+- A string that stays in English while the rest of the Screen is translated is usually an **SDK system string** in a language the SDK does not ship. The SDK ships **26 languages and regional variants** and falls back to English; Screen content supports far more.
 - A missing translation on a Screen means that **language tab was not filled in** for that component. There is no automatic fallback to the default language per component.
 - Prices, durations and renewal terms are formatted **by the store**, not by us — `{{PRICE}}`, `{{AMOUNT}}`, `{{DURATION}}` and the other [tags](tags) resolve at display time from the store's own localized data.
 - The app's **default language is chosen at app creation and cannot be changed afterwards**.

@@ -10,30 +10,40 @@ metadata:
 next:
   description: ''
 ---
-The SDK displays some text directly to the user (error messages, restore or login button text…). These texts are translated in **17 languages**:
+The SDK displays some text directly to the user (error messages, restore or login button text…). These texts are translated in **26 languages and regional variants**:
 
+* Arabic
+* Bengali
+* Chinese (Simplified)
+* Chinese (Traditional)
+* Czech
+* Dutch
 * English
 * French
 * German
-* Spanish
-* Portuguese
-* Italian
-* Czech
-* Polish
 * Greek
-* Chinese (Simplifed and traditional)
-* Japanese
-* Russian
-* Turkish
-* Swedish
-* Korean
+* Hebrew
 * Indonesian
+* Italian
+* Japanese
+* Korean
+* Malay
+* Persian
+* Polish
+* Portuguese (Brazil)
+* Portuguese (Portugal)
+* Russian
+* Spanish
+* Spanish (Argentina)
+* Swedish
+* Turkish
+* Ukrainian
 
-That means that every error message and UI element will automatically translated in the user device language (if matching). If the device or app language does not belong to this list, English will be used (fallback language).
+That means that every error message and UI element will automatically be translated in the user device language (if matching). If the device or app language does not belong to this list, English will be used (fallback language).
 
 > 👍 Help us translate the SDK messages into new languages!
 >
-> As of today, the SDK supports natively these 17 languages. You can help us to support new languages in the SDK (for the future versions) by enriching this file
+> As of today, the SDK supports natively these 26 languages and regional variants. You can help us to support new languages in the SDK (for the future versions) by enriching this file
 >
 > [Purchasely i18n](https://docs.google.com/spreadsheets/d/1uLKp7QgLI9kXVPndeYhOwEUgQZHUrEIMK3mRKetXwp4/edit?gid=0#gid=0)
 >
