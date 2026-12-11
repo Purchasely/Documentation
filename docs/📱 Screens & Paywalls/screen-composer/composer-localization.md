@@ -44,7 +44,9 @@ This feature consists of leveraging a CSV file containing a set of keys used in 
 
 | Code ISO | Language (English)       | Language (Local name)    |
 | :------- | :----------------------- | :----------------------- |
+| am       | Amharic                  | አማርኛ (Amarəñña)          |
 | ar       | Arabic                   | العربية (Al-ʿarabiyyah)  |
+| az       | Azerbaijani              | Azərbaycan dili          |
 | bg       | Bulgarian                | български (bǎlgarski)    |
 | bn       | Bengali                  | বাংলা (Bangla)           |
 | bs       | Bosnian                  | bosanski                 |
@@ -58,40 +60,59 @@ This feature consists of leveraging a CSV file containing a set of keys used in 
 | es       | Spanish                  | Español                  |
 | es-ar    | Spanish (Argentina)      | Español (Argentina)      |
 | et       | Estonian                 | Eesti                    |
+| eu       | Basque                   | Euskara                  |
 | fa       | Persian                  | فارسی (Fârsi)            |
 | fi       | Finnish                  | Suomi                    |
 | fr       | French                   | Français                 |
-| hi       | Hindi                    | हिन्दी (Hindī)           |
+| gl       | Galician                 | Galego                   |
 | he       | Hebrew                   | עברית (Ivrit)            |
+| hi       | Hindi                    | हिन्दी (Hindī)           |
 | hr       | Croatian                 | Hrvatski                 |
 | hu       | Hungarian                | Magyar                   |
+| hy       | Armenian                 | Հայերեն (Hayeren)        |
 | id       | Indonesian               | Bahasa Indonesia         |
 | it       | Italian                  | Italiano                 |
-| lv       | Latvian                  | Latviešu                 |
-| ms       | Malay                    | Bahasa Melayu            |
-| no       | Norwegian                | Norsk                    |
 | ja       | Japanese                 | 日本語 (Nihongo)            |
+| ka       | Georgian                 | ქართული (Kartuli)        |
+| kk       | Kazakh                   | Қазақ тілі (Qazaq tili)  |
+| km       | Khmer                    | ខ្មែរ (Khmêr)              |
 | ko       | Korean                   | 한국어 (Hangugeo)           |
+| ky       | Kyrgyz                   | Кыргызча (Kyrgyzcha)     |
+| lo       | Lao                      | ລາວ (Lao)                |
+| lt       | Lithuanian               | Lietuvių                 |
+| lv       | Latvian                  | Latviešu                 |
+| mk       | Macedonian               | Македонски (Makedonski)  |
+| mn       | Mongolian                | Монгол (Mongol)          |
+| ms       | Malay                    | Bahasa Melayu            |
+| my       | Burmese                  | မြန်မာ (Myanma)            |
+| nb       | Norwegian (Bokmål)       | Norsk bokmål             |
+| ne       | Nepali                   | नेपाली (Nepālī)            |
 | nl       | Dutch                    | Nederlands               |
+| no       | Norwegian                | Norsk                    |
 | pl       | Polish                   | Polski                   |
 | pt       | Portuguese               | Português                |
 | pt-br    | Portuguese (Brazil)      | Português (Brasil)       |
 | ro       | Romanian                 | Română                   |
 | ru       | Russian                  | Русский (Russkiy)        |
+| si       | Sinhala                  | සිංහල (Siṁhala)          |
 | sk       | Slovak                   | Slovenčina               |
+| sl       | Slovenian                | Slovenščina              |
 | sq       | Albanian                 | Shqip                    |
 | sr       | Serbian                  | Српски (Srpski)          |
 | sv       | Swedish                  | Svenska                  |
 | sw       | Swahili                  | Kiswahili                |
+| tg       | Tajik                    | Тоҷикӣ (Tojikī)          |
 | th       | Thai                     | ไทย (Thai)               |
-| tr       | Turkish                  | Türkçe                   |
 | tl       | Tagalog                  | Tagalog                  |
+| tr       | Turkish                  | Türkçe                   |
 | uk       | Ukrainian                | Українська (Ukraïns'ka)  |
 | ur       | Urdu                     | اُردُو (Urdu)            |
+| uz       | Uzbek                    | Oʻzbekcha                |
 | vi       | Vietnamese               | Tiếng Việt               |
 | zh       | Chinese                  | 中文 (Zhōngwén)            |
-| zh-tw    | Chinese (Taiwan)         | 繁體中文 (Fántǐ Zhōngwén)    |
 | zh-cn    | Chinese (Mainland China) | 简体中文 (Jiǎntǐ Zhōngwén)   |
+| zh-hk    | Chinese (Hong Kong)      | 繁體中文 (香港)              |
+| zh-tw    | Chinese (Taiwan)         | 繁體中文 (Fántǐ Zhōngwén)    |
 
 <br />
 
