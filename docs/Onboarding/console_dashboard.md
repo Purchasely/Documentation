@@ -23,7 +23,7 @@ It can be either:
 
 The SDK will then automatically use this language to display the SDK messages (eg: confirmation messages, error messages etc). 
 
-The SDK messages are available in more than 20 languages but every message can be overridden at the app level.
+The SDK messages are available in 26 languages and regional variants, and you can override every message at the app level. See [Localizing your app](localizing-your-app).
 
 If the language used by the app is not available in the Purchasely SDK, the English (EN) will be used by default.
 

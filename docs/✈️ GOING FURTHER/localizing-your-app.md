@@ -1,6 +1,6 @@
 ---
 title: Localizing your app
-excerpt: This section describes how to localize your app
+excerpt: The SDK system texts (error messages, Restore button) are translated in 26 languages and regional variants. Screen content is translated in the Console, in any language.
 deprecated: false
 hidden: false
 metadata:

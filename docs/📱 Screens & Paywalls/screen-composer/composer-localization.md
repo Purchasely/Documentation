@@ -1,6 +1,6 @@
 ---
 title: Localization
-excerpt: This page describes details on localization options provided by Purchasely
+excerpt: Translate your screens and paywalls in the Console. The Screen Composer offers 69 languages and regional variants.
 deprecated: false
 hidden: false
 metadata:
@@ -10,7 +10,11 @@ metadata:
 next:
   description: ''
 ---
-The Purchasely Console lets you personalize your application and screens in every language you want.
+The Purchasely Console lets you personalize your application and screens in every language you want. The Screen Composer offers **69 languages and regional variants**: see [Available languages](#available-languages).
+
+> 📘 Screen languages and SDK texts
+>
+> This list applies to the content of your screens. The SDK also shows some system texts (error messages, Restore button). These texts use a separate list of 26 languages and regional variants: see [Localizing your app](localizing-your-app).
 
 In this article, we will explore different localization settings available in Purchasely. 
 
