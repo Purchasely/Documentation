@@ -12135,7 +12135,7 @@
     },
     "/management/v1/applications/{application_id}/flows/{id}": {
       "delete": {
-        "description": "Delete an in-app flow. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.flows:delete`",
+        "description": "Delete an in-app flow. Refused while a draft or running A/B test or campaign uses it.\n\n**Required scope:** `experiences.flows:delete`",
         "operationId": "delete_management_v1_applications_application_id_flows_id",
         "parameters": [
           {
@@ -17307,7 +17307,7 @@
     },
     "/management/v1/applications/{application_id}/screens/{id}": {
       "delete": {
-        "description": "Delete a screen. Requires confirm_token on retry if the screen is still associated with placements/audiences. Blocked outright (non-overridable) if the screen has draft/running A/B tests, is the app's default screen, or is referenced by other screens/flows.\n\n**Required scope:** `experiences.screens:delete`",
+        "description": "Delete a screen. Requires confirm_token on retry if the screen is still associated with placements/audiences. Blocked outright (non-overridable) if the screen has draft/running A/B tests or campaigns, is the app's default screen, or is referenced by other screens/flows.\n\n**Required scope:** `experiences.screens:delete`",
         "operationId": "delete_management_v1_applications_application_id_screens_id",
         "parameters": [
           {
@@ -19463,7 +19463,7 @@
     },
     "/management/v1/applications/{application_id}/web_flows/{id}": {
       "delete": {
-        "description": "Delete a web2app flow. A call without confirm_token deletes nothing: it answers CONFIRMATION_REQUIRED with a confirm_token, and says when the funnel is active, as its public URL then goes offline. The same arguments with that confirm_token delete it. Refused while a draft or running A/B test uses it.\n\n**Required scope:** `experiences.web2app:delete`",
+        "description": "Delete a web2app flow. It is refused while a draft or running A/B test or campaign uses it: the answer is VALIDATION_FAILED and no confirm_token is issued. Otherwise a call without confirm_token deletes nothing: it answers CONFIRMATION_REQUIRED with a confirm_token, and says when the funnel is active, as its public URL then goes offline. The same arguments with that confirm_token delete it.\n\n**Required scope:** `experiences.web2app:delete`",
         "operationId": "delete_management_v1_applications_application_id_web_flows_id",
         "parameters": [
           {
