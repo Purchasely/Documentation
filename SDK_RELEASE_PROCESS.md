@@ -10,9 +10,11 @@ Use this procedure for each new `X.Y.0` version. A patch version (`X.Y.Z`) usual
 
 | Branch | Content | Published on |
 | :-- | :-- | :-- |
-| `vX.Y` | The documentation of version X.Y (`docs/`, `custom_blocks/`, `platform/`, …) | ReadMe version X.Y, `https://docs.purchasely.com/docs/<slug>` |
+| `vX.Y` | The documentation of version X.Y (`docs/`, `custom_blocks/`, `platform/`, …) | ReadMe version X.Y, `https://docs.purchasely.com/vX.Y/docs/<slug>` |
 | `main` | The changelogs only (`changelogs/`) | `https://docs.purchasely.com/changelog` |
 
+- The URL without a version, `https://docs.purchasely.com/docs/<slug>`, serves the default version of ReadMe only. `./scripts/stable-branch.sh` prints its branch.
+- A human makes `vX.Y` the default version in ReadMe. The same human then sets `vX.Y` as the default branch of the GitHub repository. New pull requests then target the public version.
 - ReadMe syncs each branch in both directions. A change in the ReadMe editor comes back as a commit `Updated "<page>" in docs`. Always `git pull` before you edit, and rebase before you push.
 - Push the documentation directly to `vX.Y`. A pull request is not necessary.
 - Only a human pushes to `main`. An agent pushes a branch (for example `changelog/X.Y`) and gives the push command to the human:
@@ -178,5 +180,6 @@ Post a summary in the Slack thread of the release:
 - [ ] Default version `X.Y.0` on every platform, history unchanged
 - [ ] `./compilation/compile_sdk_docs.sh check` passes
 - [ ] Published pages, anchors, images and changelog checked
+- [ ] `./scripts/stable-branch.sh` prints `vX.Y`, and `vX.Y` is the default branch on GitHub
 - [ ] Summary posted in Slack
 - [ ] Test data deleted or kept, as the human decided

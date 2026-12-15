@@ -10,9 +10,11 @@ This repository contains the markdown documentation for **Purchasely** (https://
 
 | Branch | Content | Published on |
 | :-- | :-- | :-- |
-| `vX.Y` (for example `v6.2`) | The documentation of SDK version X.Y | ReadMe version X.Y, `https://docs.purchasely.com/docs/<slug>` |
+| `vX.Y` (for example `v6.2`) | The documentation of SDK version X.Y | ReadMe version X.Y, `https://docs.purchasely.com/vX.Y/docs/<slug>` |
 | `main` | The changelogs only (`changelogs/`) | `https://docs.purchasely.com/changelog` |
 
+- The URL without a version, `https://docs.purchasely.com/docs/<slug>`, serves one version only: the default version of ReadMe. A change on another branch does not show there.
+- Before you edit, run `./scripts/stable-branch.sh`. It asks the public site and prints the branch of the default version. Do not trust the default branch of GitHub or of your clone: both can be late.
 - ReadMe syncs each branch in both directions. A change in the ReadMe editor comes back as a commit `Updated "<page>" in docs`. Pull before you edit, and rebase before you push.
 - Push documentation changes directly to the `vX.Y` branch. A pull request is not necessary.
 - Only a human pushes to `main`. Push a branch and give the push command to the human.
