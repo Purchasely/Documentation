@@ -77,6 +77,18 @@ Pick the installation path that matches your AI coding tool.
     Then open `/plugins`, search for `purchasely`, and install the plugin.
 
   </Tab>
+  <Tab title="Antigravity">
+
+    ```shell
+    git clone https://github.com/Purchasely/Purchasely-AI-Plugin
+    agy plugin install ./Purchasely-AI-Plugin/antigravity
+    ```
+
+    Antigravity gets the skills, an always-on rule and the Purchasely MCP server. Sign in with your Purchasely account to use the MCP server.
+
+    Coming soon: a listing in the Antigravity Marketplace, to install the plugin without a clone.
+
+  </Tab>
   <Tab title="Other">
 
     ```shell
