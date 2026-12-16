@@ -206,7 +206,7 @@ Each parameter of the table below has the same meaning as the attribute with the
 
 Use `TRANSACTION_PROCESSED` for revenue: first purchases, trial conversions, renewals and refunds. A free trial creates no `TRANSACTION_PROCESSED`.
 
-With each `TRANSACTION_PROCESSED`, the same request carries a second event with the GA4 name `purchase`. You cannot switch it off alone. A custom name does not rename it.
+With each `TRANSACTION_PROCESSED`, the same request carries a second event with the GA4 name `purchase`. The Console has a switch for this event: **Send the GA4 purchase event**, in the Account parameters of the integration. The switch is on by default. When the switch is off, Purchasely sends the `TRANSACTION_PROCESSED` event only. The `TRANSACTION_PROCESSED` event does not change. A custom name does not rename it.
 
 The `purchase` event has these parameters:
 
@@ -283,7 +283,7 @@ This request is for a renewal. It has a `TRANSACTION_PROCESSED` event with `sour
 
 - Purchasely creates one charge at most and one refund at most for each subscription period.
 - Google Analytics [deduplicates `purchase` events](https://support.google.com/analytics/answer/12313109) that have the same transaction ID.
-- The Firebase SDK also [collects purchase events by itself](https://support.google.com/analytics/answer/9234069): `in_app_purchase`, `app_store_subscription_convert` and `app_store_subscription_renew`. To avoid counting revenue twice, use one source only. The recommended source for subscription revenue is `TRANSACTION_PROCESSED` with `amount_in_{currency}`.
+- The Firebase SDK also [collects purchase events by itself](https://support.google.com/analytics/answer/9234069): `in_app_purchase`, `app_store_subscription_convert` and `app_store_subscription_renew`. To avoid counting revenue twice, use one source only. When the Firebase SDK of your app already reports purchases to Google Analytics, turn the switch off. Google Analytics then counts the revenue of a purchase one time only in its revenue metrics. The recommended source for subscription revenue is `TRANSACTION_PROCESSED` with `amount_in_{currency}`.
 
 <br />
 
