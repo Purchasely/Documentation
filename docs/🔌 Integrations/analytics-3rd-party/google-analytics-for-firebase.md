@@ -65,6 +65,14 @@ FirebasePlugin.getId(function(appInstanceId) {
 
 > 📘 You can always give your custom User ID to Analytics if you need more detailed metrics, as detailed in[ Set a User ID documentation](https://firebase.google.com/docs/analytics/userid). But make sure it matches the `vendor_id` you give to Purchasely to avoid discrepancies.
 
+## How Purchasely uses the App Instance ID
+
+- The SDK keeps the Firebase App Instance ID in memory only. Call `setAttribute` at each app start, before a purchase.
+- Purchasely stores the ID on the Purchasely user when the SDK sends a purchase, a restore or a user transfer. A new value replaces the previous value.
+- Later server events of this user, renewals included, use the last stored value.
+- Without a stored ID, Purchasely sends no event to GA4 for that user.
+- When an anonymous user logs in on the same device, the stored ID stays. The `user_id` of the requests changes to the user ID of your app.
+
 <br />
 
 # Configure the integration in the Purchasely Console
@@ -140,3 +148,167 @@ If you want to, you can rename events sent to Google Analytics:
 <Image align="center" className="border" border={true} src="https://files.readme.io/1353368-firebase3.png" />
 
 > 📘 Event names must be 40 characters or fewer, may only contain alphanumeric characters and underscores, and must start with an alphabetic character. See Google Analytics documentation on [Limitations](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=firebase#limitations) for more info.
+
+<br />
+
+# GA4 request
+
+Purchasely sends one request of the GA4 Measurement Protocol for each server event. The request uses the API secret and the Firebase App ID of the platform of the purchase (iOS or Android).
+
+```text
+POST https://www.google-analytics.com/mp/collect
+```
+
+The body has these fields:
+
+| Field | Value |
+| :-- | :-- |
+| `app_instance_id` | The Firebase App Instance ID that your app gave to the SDK. |
+| `user_id` | The user ID that your app gave to the SDK. For an anonymous user, it is `anonymous-` followed by the Purchasely anonymous user ID. |
+| `events` | The list of events of the request. |
+
+Each event has these fields:
+
+| Field | Value |
+| :-- | :-- |
+| `name` | The name of the Purchasely server event, for example `SUBSCRIPTION_RENEWED`, or the custom name set in the Console. |
+| `timestamp_micros` | The time when Purchasely created the event. The time of the store purchase is in `purchased_at`. |
+| `params` | The parameters of the event. |
+
+Purchasely sends no user property. Each server event has its own switch in the integration settings of the Console.
+
+<br />
+
+# GA4 event parameters
+
+The parameters have the same names and meanings as the attributes of [Server events attributes](server-events-attributes). Purchasely sends only the parameters that have a value. The parameters are in this order of priority:
+
+| Priority | Group | Parameters |
+| :-- | :-- | :-- |
+| 1 | Revenue | `amount_in_{currency}` (only on `TRANSACTION_PROCESSED`), `cumulated_revenues_in_{currency}`, `source_event_name` |
+| 2 | Catalog and store | `environment`, `store`, `store_country`, `plan`, `previous_plan`, `product`, `store_product_id`, `purchase_type` |
+| 3 | Identifiers | `store_transaction_id`, `store_original_transaction_id`, `purchasely_subscription_id`, `purchasely_one_time_purchase_id` |
+| 4 | Status and dates | `subscription_status`, `offer_type`, `purchased_at`, `original_purchased_at`, `next_renewal_at`, `grace_period_expires_at`, `auto_resume_at`, `defer_end_at` |
+| 5 | User | `user_id`, `anonymous_user_id` |
+| 6 | Attribution | `placement`, `presentation`, `audience`, `ab_test`, `ab_test_variant`, `flow`, `content_id` |
+| 7 | Offer details | `offer_identifier`, `promotional_offer_id`, `offer_code_ref_name`, `previous_offer_type` |
+| 8 | Other | `effective_next_renewal_at`, `is_family_shared`, `device_type` |
+
+- `{currency}` is the default integration currency of the app, in lower case. For example: `amount_in_eur`.
+- `environment` is `SANDBOX` or `PRODUCTION`.
+- GA4 accepts 25 parameters for each event. When an event has more than 25 parameters with a value, Purchasely sends the first 25 in the order above. An event with 25 parameters or less is sent complete.
+- The integration does not send the transfer IDs (`transferred_from_user_id`, `transferred_from_anonymous_user_id`, `transferred_to_user_id`, `transferred_to_anonymous_user_id`) and the `commitment_*` attributes.
+- These values are not available in GA4: a renewal count, a net amount (without tax or store commission) and the store commission.
+
+<br />
+
+# Revenue and the purchase event
+
+Use `TRANSACTION_PROCESSED` for revenue: first purchases, trial conversions, renewals and refunds. A free trial creates no `TRANSACTION_PROCESSED`.
+
+With each `TRANSACTION_PROCESSED`, the same request carries a second event with the GA4 name `purchase`. You cannot switch it off alone. A custom name does not rename it.
+
+The `purchase` event has these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `currency` | The currency of the customer. |
+| `value` | The amount in that currency, taxes included. |
+| `transaction_id` | The unique ID of the Purchasely event. It is not the store transaction ID. |
+| `affiliation` | The store. |
+| `coupon` | The offer identifier, when there is one. |
+| `items` | One item. `item_id` is the plan ID. |
+
+It also has `environment`, `source_event_name`, `plan`, `product`, `store_product_id`, `store_transaction_id`, `store_original_transaction_id`, `purchasely_subscription_id` and `purchasely_one_time_purchase_id`.
+
+## Example request
+
+This request is for a renewal. It has a `TRANSACTION_PROCESSED` event with `source_event_name` set to `SUBSCRIPTION_RENEWED`, and its `purchase` event.
+
+```json
+{
+  "app_instance_id": "{FIREBASE_APP_INSTANCE_ID}",
+  "user_id": "{USER_ID}",
+  "events": [
+    {
+      "name": "TRANSACTION_PROCESSED",
+      "timestamp_micros": 1760000000000000,
+      "params": {
+        "amount_in_eur": 9.99,
+        "cumulated_revenues_in_eur": 29.97,
+        "source_event_name": "SUBSCRIPTION_RENEWED",
+        "environment": "PRODUCTION",
+        "store": "{STORE}",
+        "plan": "{PLAN_ID}",
+        "product": "{PRODUCT_ID}",
+        "store_product_id": "{STORE_PRODUCT_ID}",
+        "store_transaction_id": "{STORE_TRANSACTION_ID}",
+        "store_original_transaction_id": "{STORE_ORIGINAL_TRANSACTION_ID}",
+        "purchasely_subscription_id": "{PURCHASELY_SUBSCRIPTION_ID}",
+        "purchased_at": "{PURCHASED_AT}",
+        "user_id": "{USER_ID}"
+      }
+    },
+    {
+      "name": "purchase",
+      "timestamp_micros": 1760000000000000,
+      "params": {
+        "currency": "EUR",
+        "value": 9.99,
+        "transaction_id": "{PURCHASELY_EVENT_ID}",
+        "affiliation": "{STORE}",
+        "items": [
+          { "item_id": "{PLAN_ID}" }
+        ],
+        "environment": "PRODUCTION",
+        "source_event_name": "SUBSCRIPTION_RENEWED",
+        "plan": "{PLAN_ID}",
+        "product": "{PRODUCT_ID}",
+        "store_product_id": "{STORE_PRODUCT_ID}",
+        "store_transaction_id": "{STORE_TRANSACTION_ID}",
+        "store_original_transaction_id": "{STORE_ORIGINAL_TRANSACTION_ID}",
+        "purchasely_subscription_id": "{PURCHASELY_SUBSCRIPTION_ID}"
+      }
+    }
+  ]
+}
+```
+
+## Amounts and refunds
+
+- For the App Store and Google Play, the amount is the price of the period that Purchasely records from the store data, taxes included. It is not a payout amount.
+- For a refund, Purchasely sends a new `TRANSACTION_PROCESSED` with a negative amount, and a `purchase` event with a negative `value`. Purchasely does not send the GA4 `refund` event.
+
+## Duplicates
+
+- Purchasely creates one charge at most and one refund at most for each subscription period.
+- Google Analytics [deduplicates `purchase` events](https://support.google.com/analytics/answer/12313109) that have the same transaction ID.
+- The Firebase SDK also [collects purchase events by itself](https://support.google.com/analytics/answer/9234069): `in_app_purchase`, `app_store_subscription_convert` and `app_store_subscription_renew`. To avoid counting revenue twice, use one source only. The recommended source for subscription revenue is `TRANSACTION_PROCESSED` with `amount_in_{currency}`.
+
+<br />
+
+# Sandbox events
+
+Sandbox events of iOS and Android go to the same Firebase app as production events. Filter them with the `environment` parameter.
+
+<br />
+
+# Delivery of events
+
+- Purchasely sends the event to GA4 some seconds after it creates the event. Renewal and refund events come from the store server notifications, so the app does not need to be open.
+- When GA4 does not answer with a success, Purchasely sends the request again.
+- Purchasely does not send an event that is more than 24 hours old. Purchasely cannot send an event again on request.
+- The integration sends only the events created after you enable it. Past subscriptions are not synchronized.
+- The Console shows the deliveries of each event on the page of the event: time, request and answer.
+
+<br />
+
+# Firebase A/B Testing and audiences
+
+Purchasely sends no Firebase experiment data. Google decides how it joins server events to a user, a session or an audience.
+
+Google documents [these limits for server events](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=firebase):
+
+- 24 hours after the start of a session to join that session.
+- 48 hours for key event attribution.
+- 42 days after the last activity of the app instance for audiences.
