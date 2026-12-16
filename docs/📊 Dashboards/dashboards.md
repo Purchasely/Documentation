@@ -74,5 +74,6 @@ This page lists the documentation of all the dashboards in the Purchasely Consol
 | Page | What you will find |
 | :-- | :-- |
 | [Identifying your A/B test winner](ab-test-results) | How to read the results of an A/B test in its campaign. |
+| [Web2App analytics](web2app-analytics) | How to read the sessions, purchases, revenue and redemptions of your web funnels. |
 | [FAQ: Analytics & data](faq-analytics-and-data) | Answers to frequent questions about events, exports and differences between numbers. |
 | [Importing your active subscribers base](subscribers-base-import) | How to import your existing subscribers, so that the subscription dashboards are complete. |

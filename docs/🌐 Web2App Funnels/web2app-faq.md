@@ -111,6 +111,5 @@ Yes, from the A/B tests section: UI variants as well as price variants through d
 | Apex domains and multi-level subdomains                                     | Not supported; first-level subdomain only                               |
 | Several Stripe accounts on one app, or changing the account after purchases | Not supported; contact your Customer Success manager                    |
 | Sign-in or sign-up step inside the funnel                                   | Not supported by design; see [SDK integration](web2app-sdk-integration) |
-| Web analytics tab in the Console                                            | In development                                                          |
 
 Something missing? Reach out to your Customer Success manager.
