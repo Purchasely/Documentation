@@ -118,10 +118,6 @@ You need to be an admin of the Meta business portfolio.
 
 <br />
 
-
-<Image src="TODO-NICO-UPLOAD/ads/ads-meta-12-additional-events.png" alt="Meta Events Manager: additional events" align="center" border={true} />
-
-
 5. On the _Using the Conversions API_ page, go to **Generate an access token**, choose **Set up without Dataset Quality API**, click **Generate Access Token** and copy the token.
 
 

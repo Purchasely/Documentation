@@ -64,10 +64,6 @@ Create at least the **Purchase** action. Repeat for _Begin checkout_ if you want
 
 1. On the conversion action, open the tag setup and choose **Use Google Tag Manager**. Google displays the **Conversion ID** (`AW-123456789`) and the **Conversion label** (a short string such as `AbC-dEfGhIjK1LmNoPqR`).
 
-
-<Image src="TODO-NICO-UPLOAD/ads/ads-google-07-tag-setup-conversion-id-label.png" alt="Google Ads: tag setup showing the Conversion ID and Conversion label" align="center" border={true} />
-
-
 2. Copy the Conversion ID once, and the label of each action you created. You do not need Google Tag Manager: Purchasely loads the tag for you.
 
 ## 4. Enter the Conversion ID and labels in the Console
@@ -76,10 +72,6 @@ Create at least the **Purchase** action. Repeat for _Begin checkout_ if you want
 2. Enable the integration and paste the **Conversion ID**.
 3. In the **Front events** tab, enable **Purchase** and paste its **Conversion Label**. Do the same for _Purchase Tapped_ if you created a _Begin checkout_ action. Leave the label empty for events you do not want to send.
 4. Save.
-
-
-<Image src="TODO-NICO-UPLOAD/setup-ads-05-google-ads-form.png" alt="Purchasely Console: Google Ads integration with Conversion ID and per-event conversion labels" align="center" border={true} />
-
 
 ## 5. Check that conversions arrive
 

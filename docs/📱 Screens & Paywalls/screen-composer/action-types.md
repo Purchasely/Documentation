@@ -251,11 +251,6 @@ Open placement Action lets your text or button to Open a Placement from your cur
 1. **Action**: Emit event
 2. **Custom event**: choose a Custom Event that is declared in the Console.
 
-
-> ❗️ TODO Nico
->
-> Image to replace: this capture still shows the former name **Track event**. New capture needed once the Console shows **Emit event**.
-
 <Image src="https://files.readme.io/3326eb19ae01f4d5cfac0cb5a5abe0cb0d411a7c2259de0641d70092e8120a6a-11-track-event-action.png" alt="A Learn More button that sends ARTICLE_READ and then closes the Screen" align="center" border={true} />
 
 
