@@ -153,7 +153,7 @@ If you want to, you can rename events sent to Google Analytics:
 
 # GA4 request
 
-Purchasely sends one request of the GA4 Measurement Protocol for each server event. The request uses the API secret and the Firebase App ID of the platform of the purchase (iOS or Android).
+Purchasely sends one request of the GA4 Measurement Protocol for each server event that is enabled in the Console, when the user has a [stored Firebase App Instance ID](#how-purchasely-uses-the-app-instance-id). The request uses the API secret and the Firebase App ID of the platform of the purchase (iOS or Android).
 
 ```text
 POST https://www.google-analytics.com/mp/collect
@@ -181,7 +181,7 @@ Purchasely sends no user property. Each server event has its own switch in the i
 
 # GA4 event parameters
 
-The parameters have the same names and meanings as the attributes of [Server events attributes](server-events-attributes). Purchasely sends only the parameters that have a value. The parameters are in this order of priority:
+Each parameter of the table below has the same meaning as the attribute with the same name in [Server events attributes](server-events-attributes). GA4 receives only the parameters of this table. Purchasely sends only the parameters that have a value. The parameters are in this order of priority:
 
 | Priority | Group | Parameters |
 | :-- | :-- | :-- |
@@ -219,7 +219,7 @@ The `purchase` event has these parameters:
 | `coupon` | The offer identifier, when there is one. |
 | `items` | One item. `item_id` is the plan ID. |
 
-It also has `environment`, `source_event_name`, `plan`, `product`, `store_product_id`, `store_transaction_id`, `store_original_transaction_id`, `purchasely_subscription_id` and `purchasely_one_time_purchase_id`.
+It also has the parameters `environment`, `source_event_name`, `plan`, `product`, `store_product_id`, `store_transaction_id`, `store_original_transaction_id`, `purchasely_subscription_id` and `purchasely_one_time_purchase_id`. The event has each of these parameters only when it has a value.
 
 ## Example request
 
@@ -307,8 +307,10 @@ Sandbox events of iOS and Android go to the same Firebase app as production even
 
 Purchasely sends no Firebase experiment data. Google decides how it joins server events to a user, a session or an audience.
 
-Google documents [these limits for server events](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=firebase):
+Purchasely sends no `session_id`. GA4 thus does not join these events to a session of the app.
 
-- 24 hours after the start of a session to join that session.
-- 48 hours for key event attribution.
-- 42 days after the last activity of the app instance for audiences.
+Google documents these limits for server events:
+
+- [24 hours](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=firebase) after the start of a session to join that session. This applies only to requests that carry the `session_id` of the session.
+- [48 hours](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=firebase) for key event attribution.
+- [42 days](https://developers.google.com/analytics/devguides/collection/protocol/ga4/use-cases) after the last activity of the app instance for audiences.
