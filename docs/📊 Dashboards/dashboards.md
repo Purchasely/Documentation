@@ -33,6 +33,7 @@ This page lists the documentation of all the dashboards in the Purchasely Consol
 | [Subscription Base Evolution](subscription-base-evolution) | The number of active subscriptions at the end of each period. |
 | [Paid Subscription Movements](paid-subscription-movements) | The paid subscriptions that you gain and lose in each period, and the balance. |
 | [Subscription Activations](subscription-activations) | The subscriptions that start for the first time: free trials, paid offers or full price. |
+| [Subscription Intro Offers](subscription-intro-offers) | The free trials and paid introductory offers that converted, ended or still run, by start date. |
 | [Subscription Retention](subscription-retention) | The share of subscriptions that stay active over time, by cohort. |
 | [Subscription Status](subscription-status) | The active subscriptions by renewal status: renewing, canceled but still active, or in grace period. |
 | [Subscription Reactivations](subscription-reactivations) | The subscriptions that become active again after they ended or after a failed payment. |
