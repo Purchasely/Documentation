@@ -13851,7 +13851,7 @@
     },
     "/management/v1/applications/{application_id}/placements/{id}/audiences": {
       "put": {
-        "description": "Replace the ordered audience-targeting list for a placement. A list without every currently-targeted audience (even unchanged) is rejected with VALIDATION_FAILED: this operation adds and reorders audiences, it removes none. An audience or presentable of another application is rejected.\n\n**Required scope:** `targeting.placements:edit`",
+        "description": "Set the ordered audience-targeting list of a placement. It adds audiences, changes their order (priority) and the presentable each one shows (presentable_id); an audience sent without presentable_id has none. Every audience the placement already targets stays in the list, even unchanged: a list that leaves one out is rejected with VALIDATION_FAILED and changes nothing. This tool removes no audience: removal is a separate tool. An audience or presentable of another application is rejected.\n\n**Required scope:** `targeting.placements:edit`",
         "operationId": "put_management_v1_applications_application_id_placements_id_audiences",
         "parameters": [
           {
@@ -13975,7 +13975,7 @@
             "$ref": "#/components/responses/RateLimited"
           }
         },
-        "summary": "Replace a placement's audiences",
+        "summary": "Set a placement's audiences",
         "tags": [
           "Placements"
         ],
