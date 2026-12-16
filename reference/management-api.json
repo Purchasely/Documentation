@@ -4754,7 +4754,7 @@
     },
     "/management/v1/applications/{application_id}/client_errors": {
       "get": {
-        "description": "List active, actionable client integration errors for an application (or across every application you can access, where no application is required).\n\n**Required scope:** `setup.client_errors:view`",
+        "description": "List the active client integration errors that need an action. Each item gives its category, message, platform, status and number of occurrences. application_id limits the list to one application.\n\n**Required scope:** `setup.client_errors:view`",
         "operationId": "get_management_v1_applications_application_id_client_errors",
         "parameters": [
           {
@@ -16464,7 +16464,7 @@
     },
     "/management/v1/applications/{application_id}/purchasely_one_time_purchases": {
       "get": {
-        "description": "List one-time purchases for an application (or across every application you can access, where no application is required).\n\n**Required scope:** `customers.one_time_purchases:view`",
+        "description": "List one-time purchases (non-subscription purchases). Each item gives its purchase state, plan, platform, store country and user. application_id limits the list to one application. Filters narrow the list by store country, plan, purchase state and transaction id.\n\n**Required scope:** `customers.one_time_purchases:view`",
         "operationId": "get_management_v1_applications_application_id_purchasely_one_time_purchases",
         "parameters": [
           {
@@ -16713,7 +16713,7 @@
     },
     "/management/v1/applications/{application_id}/purchasely_subscriptions": {
       "get": {
-        "description": "List subscriptions for an application (or across every application you can access, where no application is required).\n\n**Required scope:** `customers.subscriptions:view`",
+        "description": "List subscriptions. Each item gives its status, plan, platform, store country, offer type and user. application_id limits the list to one application. Filters narrow the list, such as status, plan, platform, store country, audience, A/B test variant and dates.\n\n**Required scope:** `customers.subscriptions:view`",
         "operationId": "get_management_v1_applications_application_id_purchasely_subscriptions",
         "parameters": [
           {
@@ -18362,7 +18362,7 @@
     },
     "/management/v1/applications/{application_id}/translations": {
       "get": {
-        "description": "List translation state (languages, key count, timestamps) for an application, or across every application you can reach, where no application is required.\n\n**Required scope:** `setup.translations:view`",
+        "description": "List the translation state of each application: its languages, its number of translation keys and its creation and update times. application_id limits the list to one application.\n\n**Required scope:** `setup.translations:view`",
         "operationId": "get_management_v1_applications_application_id_translations",
         "parameters": [
           {
@@ -18536,7 +18536,7 @@
     },
     "/management/v1/applications/{application_id}/translations/download": {
       "get": {
-        "description": "Download translation content (structured key/value map + raw CSV) for an application, or across every application you can reach, where no application is required.\n\n**Required scope:** `setup.translations:view`",
+        "description": "Return the translation content of each application as a structured key/value map and as raw CSV. application_id limits the result to one application.\n\n**Required scope:** `setup.translations:view`",
         "operationId": "get_management_v1_applications_application_id_translations_download",
         "parameters": [
           {
@@ -20817,7 +20817,7 @@
     },
     "/management/v1/client_errors": {
       "get": {
-        "description": "List active, actionable client integration errors for an application (or across every application you can access, where no application is required).\n\n**Required scope:** `setup.client_errors:view`",
+        "description": "List the active client integration errors that need an action. Each item gives its category, message, platform, status and number of occurrences. application_id limits the list to one application.\n\n**Required scope:** `setup.client_errors:view`",
         "operationId": "get_management_v1_client_errors",
         "parameters": [
           {
@@ -24003,7 +24003,7 @@
     },
     "/management/v1/purchasely_one_time_purchases": {
       "get": {
-        "description": "List one-time purchases for an application (or across every application you can access, where no application is required).\n\n**Required scope:** `customers.one_time_purchases:view`",
+        "description": "List one-time purchases (non-subscription purchases). Each item gives its purchase state, plan, platform, store country and user. application_id limits the list to one application. Filters narrow the list by store country, plan, purchase state and transaction id.\n\n**Required scope:** `customers.one_time_purchases:view`",
         "operationId": "get_management_v1_purchasely_one_time_purchases",
         "parameters": [
           {
@@ -24152,7 +24152,7 @@
     },
     "/management/v1/purchasely_subscriptions": {
       "get": {
-        "description": "List subscriptions for an application (or across every application you can access, where no application is required).\n\n**Required scope:** `customers.subscriptions:view`",
+        "description": "List subscriptions. Each item gives its status, plan, platform, store country, offer type and user. application_id limits the list to one application. Filters narrow the list, such as status, plan, platform, store country, audience, A/B test variant and dates.\n\n**Required scope:** `customers.subscriptions:view`",
         "operationId": "get_management_v1_purchasely_subscriptions",
         "parameters": [
           {
@@ -24661,7 +24661,7 @@
     },
     "/management/v1/translations": {
       "get": {
-        "description": "List translation state (languages, key count, timestamps) for an application, or across every application you can reach, where no application is required.\n\n**Required scope:** `setup.translations:view`",
+        "description": "List the translation state of each application: its languages, its number of translation keys and its creation and update times. application_id limits the list to one application.\n\n**Required scope:** `setup.translations:view`",
         "operationId": "get_management_v1_translations",
         "parameters": [
           {
@@ -24739,7 +24739,7 @@
     },
     "/management/v1/translations/download": {
       "get": {
-        "description": "Download translation content (structured key/value map + raw CSV) for an application, or across every application you can reach, where no application is required.\n\n**Required scope:** `setup.translations:view`",
+        "description": "Return the translation content of each application as a structured key/value map and as raw CSV. application_id limits the result to one application.\n\n**Required scope:** `setup.translations:view`",
         "operationId": "get_management_v1_translations_download",
         "parameters": [
           {
