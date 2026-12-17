@@ -16464,7 +16464,7 @@
     },
     "/management/v1/applications/{application_id}/purchasely_one_time_purchases": {
       "get": {
-        "description": "List one-time purchases (non-subscription purchases). Each item gives its purchase state, plan, platform, store country and user. application_id limits the list to one application. Filters narrow the list by store country, plan, purchase state and transaction id.\n\n**Required scope:** `customers.one_time_purchases:view`",
+        "description": "List one-time purchases (non-subscription purchases). Each item gives its purchase state, plan, platform, store country and user. application_id limits the list to one application. Filters narrow the list by store country, plan, purchase state, transaction id and creation date (created_after, created_before), so one period reads without paging through the whole history.\n\n**Required scope:** `customers.one_time_purchases:view`",
         "operationId": "get_management_v1_applications_application_id_purchasely_one_time_purchases",
         "parameters": [
           {
@@ -16528,6 +16528,24 @@
             "description": "Filter by exact original_purchase_id (transaction id).",
             "in": "query",
             "name": "transaction_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only one-time purchases created in Purchasely at or after this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches one period without paging through the whole history. The creation date is when Purchasely started to track the purchase, not when the user bought in the store.",
+            "in": "query",
+            "name": "created_after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only one-time purchases created in Purchasely before this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches one period without paging through the whole history. The creation date is when Purchasely started to track the purchase, not when the user bought in the store.",
+            "in": "query",
+            "name": "created_before",
             "required": false,
             "schema": {
               "type": "string"
@@ -24003,7 +24021,7 @@
     },
     "/management/v1/purchasely_one_time_purchases": {
       "get": {
-        "description": "List one-time purchases (non-subscription purchases). Each item gives its purchase state, plan, platform, store country and user. application_id limits the list to one application. Filters narrow the list by store country, plan, purchase state and transaction id.\n\n**Required scope:** `customers.one_time_purchases:view`",
+        "description": "List one-time purchases (non-subscription purchases). Each item gives its purchase state, plan, platform, store country and user. application_id limits the list to one application. Filters narrow the list by store country, plan, purchase state, transaction id and creation date (created_after, created_before), so one period reads without paging through the whole history.\n\n**Required scope:** `customers.one_time_purchases:view`",
         "operationId": "get_management_v1_purchasely_one_time_purchases",
         "parameters": [
           {
@@ -24058,6 +24076,24 @@
             "description": "Filter by exact original_purchase_id (transaction id).",
             "in": "query",
             "name": "transaction_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only one-time purchases created in Purchasely at or after this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches one period without paging through the whole history. The creation date is when Purchasely started to track the purchase, not when the user bought in the store.",
+            "in": "query",
+            "name": "created_after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only one-time purchases created in Purchasely before this time, ISO 8601 (2026-10-17 or 2026-10-17T00:00:00Z, UTC when no offset). A date bound reaches one period without paging through the whole history. The creation date is when Purchasely started to track the purchase, not when the user bought in the store.",
+            "in": "query",
+            "name": "created_before",
             "required": false,
             "schema": {
               "type": "string"
