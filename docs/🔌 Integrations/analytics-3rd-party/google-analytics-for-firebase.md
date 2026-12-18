@@ -206,7 +206,7 @@ Each parameter of the table below has the same meaning as the attribute with the
 
 Use `TRANSACTION_PROCESSED` for revenue: first purchases, trial conversions, renewals and refunds. A free trial creates no `TRANSACTION_PROCESSED`.
 
-With each `TRANSACTION_PROCESSED`, the same request carries a second event with the GA4 name `purchase`. The Console has a switch for this event: **Send the GA4 purchase event**, in the Account parameters of the integration. The switch is on by default. When the switch is off, Purchasely sends the `TRANSACTION_PROCESSED` event only. The `TRANSACTION_PROCESSED` event does not change. A custom name does not rename it.
+With each `TRANSACTION_PROCESSED`, the same request carries a second event with the GA4 name `purchase`. The Console has a switch for this event: **Send the GA4 purchase event**, in the Account parameters of the integration. The switch is on by default. When the switch is off, Purchasely sends the `TRANSACTION_PROCESSED` event only. The switch also controls the `refund` event of a refund (see [Amounts and refunds](#amounts-and-refunds)). The `TRANSACTION_PROCESSED` event does not change. A custom name does not rename it.
 
 The `purchase` event has these parameters:
 
@@ -277,13 +277,19 @@ This request is for a renewal. It has a `TRANSACTION_PROCESSED` event with `sour
 ## Amounts and refunds
 
 - For the App Store and Google Play, the amount is the price of the period that Purchasely records from the store data, taxes included. It is not a payout amount.
-- For a refund, Purchasely sends a new `TRANSACTION_PROCESSED` with a negative amount, and a `purchase` event with a negative `value`. Purchasely does not send the GA4 `refund` event.
+- For a refund, Purchasely sends a new `TRANSACTION_PROCESSED` with a negative amount. In the same request, it sends the GA4 `refund` event in place of the `purchase` event.
+- The `refund` event has the `transaction_id` of the `purchase` event of the same charge, and a positive `value` in the currency of the customer. Its other parameters are the same as the parameters of the `purchase` event.
+- When Purchasely cannot find the `purchase` event of the charge, the `refund` event has its own `transaction_id`.
+- When Purchasely does not know the amount of a refund, it sends a `purchase` event with no `value` in place of the `refund` event.
 
 ## Duplicates
 
 - Purchasely creates one charge at most and one refund at most for each subscription period.
 - Google Analytics [deduplicates `purchase` events](https://support.google.com/analytics/answer/12313109) that have the same transaction ID.
-- The Firebase SDK also [collects purchase events by itself](https://support.google.com/analytics/answer/9234069): `in_app_purchase`, `app_store_subscription_convert` and `app_store_subscription_renew`. To avoid counting revenue twice, use one source only. When the Firebase SDK of your app already reports purchases to Google Analytics, turn the switch off. Google Analytics then counts the revenue of a purchase one time only in its revenue metrics. The recommended source for subscription revenue is `TRANSACTION_PROCESSED` with `amount_in_{currency}`.
+- The Firebase SDK also [collects purchase events by itself](https://support.google.com/analytics/answer/9234069): `in_app_purchase`, `app_store_subscription_convert` and `app_store_subscription_renew`. Google Analytics adds these events and the `purchase` events in its revenue metrics. To avoid counting revenue twice, use one source only.
+- The switch turns off only the GA4 `purchase` and `refund` events. It does not change `TRANSACTION_PROCESSED`. Before you turn it off, check your other tracking. It must report the same purchases, renewals and refunds in each report that you use.
+- Google Analytics does not export `app_store_subscription_convert`, `app_store_subscription_renew` and `app_store_refund` to BigQuery. It collects `app_store_refund` on Android only.
+- The recommended source for subscription revenue is `TRANSACTION_PROCESSED` with `amount_in_{currency}`.
 
 <br />
 
