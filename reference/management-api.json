@@ -23558,9 +23558,18 @@
     },
     "/management/v1/purchasely_subscriptions": {
       "get": {
-        "description": "List subscriptions. Each item gives its status, plan, platform, store country, offer type and user. application_id limits the list to one application. Filters narrow the list, such as status, plan, platform, store country, audience, A/B test variant and dates.\n\n**Required scope:** `customers.subscriptions:view`",
+        "description": "List subscriptions. Each item gives its status, plan, platform, store country, offer type and user. application_id limits the list to one application. Filters narrow the list, such as status, plan, platform, store country, audience, A/B test variant and dates.\n\nSupply `application_id` as a query parameter when your API key reaches several applications. Find application IDs with `GET /management/v1/applications`.\n\n**Required scope:** `customers.subscriptions:view`",
         "operationId": "get_management_v1_purchasely_subscriptions",
         "parameters": [
+          {
+            "description": "Public ID of the application to list.",
+            "in": "query",
+            "name": "application_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "description": "Filter by store country ISO codes.",
             "explode": true,
@@ -23850,7 +23859,14 @@
             "$ref": "#/components/responses/Forbidden"
           },
           "422": {
-            "$ref": "#/components/responses/ValidationFailed"
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "VALIDATION_FAILED — one or more parameters were missing or invalid. application_id is required because this API key reaches several applications. Use GET /management/v1/applications/{application_id}/purchasely_subscriptions. Find application IDs with GET /management/v1/applications."
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
@@ -23859,7 +23875,7 @@
             "$ref": "#/components/responses/QueryTimeout"
           }
         },
-        "summary": "List subscriptions (all apps)",
+        "summary": "List subscriptions (without app ID)",
         "tags": [
           "Subscriptions"
         ],
