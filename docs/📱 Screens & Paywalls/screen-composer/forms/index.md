@@ -34,11 +34,13 @@ With forms, you can:
 * **Ask for a consent**: a switch that the user must turn on before they continue.
 * **Ask a question with a free answer**: a quiz answer "Other" with a text field, see [Add a free-text answer to a quiz](quiz-free-text-answer).
 
-![](https://files.readme.io/7a1ca40b992eb7e1c0c69f3d22c8fb5fa23d0f4ac0c48900c02483041a3ec606-image.png)
+<Image src="https://files.readme.io/7a1ca40b992eb7e1c0c69f3d22c8fb5fa23d0f4ac0c48900c02483041a3ec606-image.png" border={true} />
 
 <br />
 
 You build the form in the Screen Composer. Your app does not need a release to change a field, its order or its style.
+
+Your app gets the values directly from the SDK. If a field does not save a user attribute, the SDK does not keep a copy of its value and does not send it to Purchasely. You can collect personal data, such as an email address, and keep it only in your app.
 
 # How a form works
 
@@ -52,13 +54,12 @@ flowchart LR
 ```
 
 1. **The fields.** A form contains [text fields](text-fields), [switches](switches) and [radio buttons](radio-buttons). From SDK 6.4.0, each quiz is also a form (see [Quiz](quiz)).
-2. **The form.** Each field has a **Form id**. The fields with the same form id are checked and sent together. Each field also has a name: your app reads the value of the field with this name.
+2. **The form.** Each field has a **Form id**. The fields with the same form id are checked and sent together. Each field also has a name: your app reads the value of the field with this name. You can edit the Form Id directly in the composer.
 3. **The button.** A button with the action **Submit form** sends the form. It stays disabled until all the required fields are valid.
 4. **What happens when the user taps the button**:
    * The SDK checks each field. A required field that is empty, or a text that has a wrong format, blocks the form and shows its error message.
-   * The SDK saves the [user attributes](saving-to-user-attributes) of the fields.
+   * The SDK saves the [user attributes](saving-to-user-attributes) of the fields if you've configured it that way
    * The SDK sends all the values to [your app](receiving-form-values), with the form id.
-   * The SDK sends one `OPTIONS_VALIDATED` event for each field that has a value.
    * The button runs its next action, for example **Close** or **Open Screen**.
 
 A text field that a [conditional visibility](conditional-visibility) hides does not count in its form: it does not block the form, and your app receives no value for it.
