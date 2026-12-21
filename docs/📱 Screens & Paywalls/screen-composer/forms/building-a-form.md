@@ -30,7 +30,13 @@ This page uses one example from start to end: an onboarding Screen that asks the
 
 1. Select a field of the Screen: a [text field](text-fields), a [switch](switches) or a picker used as a [radio button](radio-buttons).
 2. In its **Form** section, open the **Form id** list.
+   <Image src="https://files.readme.io/95801e0072edb7974f7e035fa663e0338f93d6c42979d999e4fa52472ee62545-image.png" width="300px" border={true} />
+
 3. Click **Create new Form id** and write a name that your developers will recognize, for example `onboarding_profile`.
+   <Image src="https://files.readme.io/92c311fdd8910089ae662f81d7ea129181ee823a2d2a1913353d786900375cca-image.png" width="300px" />
+
+
+<br />
 
 Your app receives this id with the values, so it knows which form the user sent.
 
@@ -38,9 +44,11 @@ Your app receives this id with the values, so it knows which form the user sent.
 * To rename a form, select it in the **Form id** list and rename it. All the fields and buttons of the form follow the new name. If the Screen is already published, your app must also handle the new id.
 * To take a field out of the form, choose **None**.
 
-<!-- TODO NICO: upload 7-form-id-list.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The Form id list of a field, with the forms of the Screen, the forms of its quizzes and Create new Form id" />
--->
+<br />
+
+The Form Id is useful to your app upon the form submission to determine which form the data is associated with.
+
+_E.g.: upon the reception of the form&#x20;_`account_creation`_, the app knows it must call the account creation API._
 
 # 2. Add the fields
 
@@ -53,6 +61,8 @@ The **Form** section of a field shows:
 * **Required**: see the next step.
 
 In the example, the form `onboarding_profile` has three fields: `first_name` (text field), `email` (text field with the input type **Email**) and `newsletter` (switch).
+
+<Image src="https://files.readme.io/cdd4d3d4374a1e474a0319e4aa217e41aa957d265a050cdfe4371d548c694921-image.png" border={true} />
 
 # 3. Make fields required
 
@@ -75,9 +85,7 @@ A text field that a [conditional visibility](conditional-visibility) hides is ne
 
 The button stays disabled until all the required fields are valid. Use the **Disabled** style of the button to show it.
 
-<!-- TODO NICO: upload 8-submit-form-action.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A button with the action Submit form: form id, the fields of the form and the action after submission" />
--->
+<Image src="https://files.readme.io/f9515f0d52b8e2b8c147027cc4c82988e7ae2909ecd7292f1533cd6b5dfd1f36-image.png" border={true} />
 
 # 5. Check the warnings
 
