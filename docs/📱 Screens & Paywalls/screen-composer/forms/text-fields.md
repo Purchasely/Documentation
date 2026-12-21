@@ -31,8 +31,8 @@ A text field lets the user type a text in a Screen. You can send the text to you
 3. In the settings of the component, give the field a **Field name**, for example `first_name`. Your app reads the value with this name. The name contains letters, numbers and underscores only, and it is unique in the Screen.
 4. Choose a form in the **Form** section, or a user attribute in the **User attribute** section (see [Build a form](building-a-form)).
 
-<!-- TODO(screenshot): upload the settings panel of a Text input component, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Settings panel of a text field: field name, input type, form and user attribute" />
+<!-- TODO NICO: upload 1-text-field-settings.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Settings and Form sections of a text field: input type, multiline, max length, auto focus, form id, field name and Required" />
 -->
 
 # Settings
@@ -42,9 +42,9 @@ A text field lets the user type a text in a Screen. You can send the text to you
 | **Input type** | Sets the keyboard, the autofill and the format check. See the table below. |
 | **Multiline** | Lets the user type several lines. The Return key types a new line. **Max lines** sets the height of the field, in lines (3 by default). A longer text scrolls in the field. |
 | **Max length** | The user cannot type more characters than this. Leave it empty for no limit. |
-| **Placeholder** | The text that shows in the empty field, for example `Your email`. Its color is **Placeholder color**. |
-| **Error message** | The text that shows under the field when its value is not valid, for example `Enter a valid email address`. **Error message spacing** sets the space between the field and the message. |
-| **Alignment** | The alignment of the text in the field: left, center or right. |
+| **Placeholder** (section **Text**) | The text that shows in the empty field, for example `Your email`. Its color is **Placeholder color**. |
+| **Error message** (section **Text**) | The text that shows under the field when its value is not valid, for example `Enter a valid email address`. **Error message spacing** sets the space between the field and the message. |
+| **Alignment** (section **Layout**) | The alignment of the field. |
 | **Auto focus** | When a tap shows this field, the field is selected and the keyboard opens. See [Auto focus](#auto-focus). |
 | **Required** | The submit button of the form stays disabled until the field is filled in correctly. This setting is in the **Form** section. |
 
@@ -65,16 +65,18 @@ When the field saves a user attribute, the value must also fit the type of the a
 
 # Styles
 
-A text field has three states. Each state has its own **Typography**, **Background** and **Border**:
+A text field has three states:
 
 * **Default**: the field when the user does not type in it.
-* **Focused**: the field when the user types in it (**Background focused**, **Border focused**).
-* **Error**: the field when its value is not valid. The error message uses the error typography.
+* **Focused**: the field when the user types in it.
+* **Error**: the field when its value is not valid.
+
+In the **Text** section, the **Typography** has a **Default** tab and an **Error** tab. The **Error** tab sets the style of the error message. The **Background** and **Border** sections have a tab for each of the three states.
 
 A state uses the styles of the **Default** state for each setting that it does not change.
 
-<!-- TODO(screenshot): upload a text field in its three states (default, focused, error), then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A text field in its default, focused and error states" />
+<!-- TODO NICO: upload 2-text-field-styles.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Text and Background sections of a text field: placeholder, error message, typography and background per state" />
 -->
 
 # The keyboard

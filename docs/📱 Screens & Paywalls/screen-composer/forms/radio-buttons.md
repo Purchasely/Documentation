@@ -28,8 +28,8 @@ In the Screen Composer, radio buttons are **pickers with the action Select optio
 
 This page uses one example from start to end: a question "What is your age range?" with three answers, sent to the app with the name `age_range`.
 
-<!-- TODO(screenshot): upload a Screen with three pickers used as radio buttons, one of them selected, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Three pickers used as radio buttons for the question What is your age range" />
+<!-- TODO NICO: upload 5-radio-buttons-screen.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A Screen with a text field, two switches and three pickers used as radio buttons: 18-24, 25-34 and 35 and above" />
 -->
 
 # 1. Add one picker for each answer
@@ -65,6 +65,10 @@ In **Value**, write the value that your app receives when the user selects this 
 * The Console refuses an empty value, or a value that another picker of the group already has.
 * The values `true` and `false` arrive in your app as Booleans. All the other values arrive as texts.
 
+<!-- TODO NICO: upload 6-select-option-settings.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="On tap and Form sections of a picker with the action Select option: group name age_range, value, the pickers of the group, form id and Required" />
+-->
+
 # 5. Choose a default answer (optional)
 
 Turn on **Selected by default** on one picker. This picker is selected when the Screen opens. Only one picker of the group can be selected by default.
@@ -77,9 +81,6 @@ Each picker has a **Selected** state. Use it to show which answer the user selec
 
 Style the **Default** state first. The **Selected** state changes only the settings that you set in it.
 
-<!-- TODO(screenshot): upload the Default and Selected states of a picker used as a radio button, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The default and selected styles of a picker used as a radio button" />
--->
 
 # 7. Set the form, Required and the user attribute
 

@@ -34,7 +34,7 @@ Saving a user attribute is independent from the [form](building-a-form): a field
 
 1. Create the custom user attribute in the Console, if it does not exist yet (see [Custom user attributes](custom-user-attributes)).
 2. Select the field in the Screen Composer.
-3. In its **User attribute** section, choose the attribute.
+3. In its **User attribute** section, turn on **Save as user attribute**, then choose the attribute.
 
 The list shows only the attributes that the field can save:
 
@@ -46,8 +46,8 @@ The list shows only the attributes that the field can save:
 
 For radio buttons, the attribute belongs to the group: you set it once, on any picker of the group.
 
-<!-- TODO(screenshot): upload the User attribute section of a text field, with Prefill with the saved value, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The User attribute section of a text field, with the attribute list and Prefill with the saved value" />
+<!-- TODO NICO: upload 9-user-attribute-section.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The User attribute section of a text field: Save as user attribute, the attribute, Prefill with the saved value and When to save" />
 -->
 
 # Prefill with the saved value
