@@ -36,6 +36,8 @@ This feature is available starting from the following versions:
 
 When the user submit their answer(s) to the Survey, if a user attribute has been associated to the survey, this listener / delegate will automatically be called by the SDK to handover to the app. 
 
+From SDK 6.4.0, the [text fields](text-fields), [switches](switches) and [radio buttons](radio-buttons) of a Screen also save user attributes (see [Save answers to user attributes](saving-to-user-attributes)). The listener / delegate is called for each attribute that they save or delete. To receive all the answers of a Screen in one call, use the [form listener](receiving-form-values) instead.
+
 After the app has been notified, it can: 
 
 * fetch the data `{attribute ID, type, value(s)}` 

@@ -45,8 +45,8 @@ next:
 | `DEEPLINK_OPENED` | The user opened a deeplink | `.deeplinkOpened` / `DeepLinkOpened` |
 | `LINK_OPENED` | The user tapped a link (Terms and conditions, …) | `.linkOpened` / `LinkOpened` |
 | `CAROUSEL_SLIDE_SWIPED` | The user swiped to a different carousel tile | `.carouselSlideSwiped` / `CarouselSlideSwiped` |
-| `OPTIONS_SELECTED` | The user picks up an option in a survey or selects an option or a plan in a Picker<br>*(>= SDK v5.0)* | `.optionsSelected` / `OptionsSelected` |
-| `OPTIONS_VALIDATED` | The user answers a survey<br>*(>= SDK v5.0)* | `.optionsValidated` / `OptionsValidated` |
+| `OPTIONS_SELECTED` | The user picks up an option in a survey or selects an option or a plan in a Picker<br>*(>= SDK v5.0)*<br><br>From SDK 6.4.0, a field of a [form](forms) also sends it each time it saves its user attribute. Typing in a text field sends no event. | `.optionsSelected` / `OptionsSelected` |
+| `OPTIONS_VALIDATED` | The user answers a survey<br>*(>= SDK v5.0)*<br><br>From SDK 6.4.0, when the user sends a [form](forms), the SDK sends one event for each field that has a value, and none for an empty form. The property `component_name` gives the name of the field. | `.optionsValidated` / `OptionsValidated` |
 | `WEB_CHECKOUT_OPENED_IN_WEB_BROWSER` | The web checkout page opened in the browser | `webCheckoutOpenedInWebBrowser` |
 | `WEB_CHECKOUT_TAPPED` | The user tapped on the web checkout button | `webCheckoutTapped` |
 

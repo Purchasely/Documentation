@@ -53,6 +53,8 @@ The different types of Actions that can be mapped with these elements are:
 9. [Close all](https://docs.purchasely.com/docs/action-types#close-all)
 10. [Open placement](https://docs.purchasely.com/docs/action-types#open-placement)
 11. [Emit event](#emit-event)
+12. [Submit form](#submit-form)
+13. [Select option](#select-option)
 
 <br />
 
@@ -258,3 +260,24 @@ The event carries the context of the Screen: presentation, placement, audience, 
 
 * Your app cannot intercept this action.
 * This action never blocks the actions next to it. A button that tracks an event and then purchases still closes the paywall after the purchase.
+
+## Submit form
+
+**Submit form** Action sends a [form](forms) to your app. This action requires SDK 6.4.0 or later on iOS and Android.
+
+1. **Action**: Submit form
+2. **Form id**: choose the form that the button sends.
+3. **After submission (optional)**: the action that runs when the form is valid, after your app received the values. For example **Close** or **Open Screen**. With **None**, the Screen stays open.
+
+When the user taps the button, the SDK checks each field of the form, saves their user attributes, then sends all the values to your app in one call. The button stays disabled until all the required fields are valid. See [Build a form](building-a-form).
+
+## Select option
+
+**Select option** Action makes a picker one answer of a question with one answer, like a radio button. The pickers with the same **Group name** share one answer: when the user selects one, the others are deselected. To send the answer in a form, the app needs SDK 6.4.0 or later on iOS and Android.
+
+1. **Action**: Select option
+2. **Group name**: the name that your app reads, for example `age_range`.
+3. **Value**: the value of this picker, for example `25_34`.
+4. **Selected by default**: the picker is selected when the Screen opens.
+
+See [Radio buttons](radio-buttons).

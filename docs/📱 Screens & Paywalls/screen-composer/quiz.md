@@ -119,3 +119,16 @@ This CTA for Quiz offers the same display and layout options as a standard butto
 You can also associate the CTA with a `second action (optional)` that will you Open a Screen, a Placement, a Deeplink or Simply close the current Screen after the answer has been submitted by the user.
 
 <Image align="center" className="border" border={true} src="https://files.readme.io/9aba25951b07140e3270b78022f5d8ffd0b57d745789f01f2f7450c41a5d571b-image.png" />
+
+<br />
+
+# Receiving the answers in your app
+
+From SDK 6.4.0, each Quiz is also a [form](forms). Its form id is the id of the Quiz followed by `_form`, for example `source_form`. When the user validates the Quiz, your app receives the answer in the [form listener](receiving-form-values), with the id of the Quiz as key:
+
+* a Quiz with one answer gives the value of the answer, for example `{ "source": "web" }`;
+* a Quiz with several answers gives an array of values, in the order of the selection, for example `{ "goals": ["sleep", "focus"] }`.
+
+An app that does not set a form listener sees no change.
+
+To let the user type their own answer, add a text field that shows for the answer "Other": see [Add a free-text answer to a quiz](quiz-free-text-answer).
