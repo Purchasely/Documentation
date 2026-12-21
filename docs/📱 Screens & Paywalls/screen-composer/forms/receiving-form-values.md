@@ -43,27 +43,7 @@ final class FormHandler: NSObject, PLYFormDelegate {
 let formHandler = FormHandler()
 Purchasely.setFormDelegate(formHandler)
 ```
-
-```objectivec Objective-C
-@interface FormHandler : NSObject <PLYFormDelegate>
-@end
-
-@implementation FormHandler
-- (void)onFormSubmittedWithFormId:(NSString *)formId
-                           values:(NSDictionary<NSString *, id> *)values
-                     presentation:(PLYPresentation *)presentation {
-    if (![formId isEqualToString:@"onboarding_profile"]) { return; }
-    NSString *firstName = values[@"first_name"];
-    BOOL newsletter = [values[@"newsletter"] boolValue];
-    // Save the profile in your backend
-}
-@end
-
-// Keep a strong reference to formHandler
-[Purchasely setFormDelegate:formHandler];
-```
-
-```kotlin Kotlin
+```kotlin
 Purchasely.formListener = object : FormListener {
     override fun onFormSubmitted(formId: String, values: Map<String, Any>, presentation: PLYPresentation?) {
         if (formId != "onboarding_profile") return
@@ -73,8 +53,7 @@ Purchasely.formListener = object : FormListener {
     }
 }
 ```
-
-```java Java
+```java
 Purchasely.setFormListener(new FormListener() {
     @Override
     public void onFormSubmitted(@NonNull String formId, @NonNull Map<String, ?> values, @Nullable PLYPresentation presentation) {
@@ -85,7 +64,15 @@ Purchasely.setFormListener(new FormListener() {
     }
 });
 ```
-
+```javascript React Native
+TO BE COMPLETED
+```
+```javascript Flutter
+TO BE COMPLETED
+```
+```javascript Cordova
+TO BE COMPLETED
+```
 
 On iOS, the SDK keeps a strong reference to the delegate until you call `Purchasely.setFormDelegate(nil)`.
 
@@ -112,7 +99,7 @@ Example, for the form `onboarding_profile`:
   "first_name": "Alex",
   "email": "alex@example.com",
   "newsletter": true,
-  "age_range": "25_34"
+  "gender": "male"
 }
 ```
 
