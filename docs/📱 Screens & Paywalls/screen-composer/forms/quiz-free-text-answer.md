@@ -43,9 +43,13 @@ You need no special answer type and no code.
 
 Add an answer to the quiz, for example with the value `other` and the text "Other". See [Leveraging Quizzes to fetch User Insights](user-insights).
 
+![](https://files.readme.io/80d31e098a2e4d9736f657e3f9764a833d35fda404195de2a5296c7c58c37f90-image.png)
+
 # 2. Add the text field
 
-1. Drag a **Text input** component into the Screen, for example under the quiz.
+1. On the picker associated with the value "other", click on the "Add text field" button or drag a **Text input** component into the Screen, for example under the quiz.
+   <Image src="https://files.readme.io/d4310e1499c1f76fbdf45a2ffd14bfd795bc85aefe917c52e9bafa32c025136b-image.png" border={true} />
+
 2. Give it a **Field name**, for example `source_other`.
 3. Write a **Placeholder**, for example "Tell us more".
 
