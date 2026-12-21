@@ -28,9 +28,7 @@ In the Screen Composer, radio buttons are **pickers with the action Select optio
 
 This page uses one example from start to end: a question "What is your age range?" with three answers, sent to the app with the name `age_range`.
 
-<!-- TODO NICO: upload 5-radio-buttons-screen.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A Screen with a text field, two switches and three pickers used as radio buttons: 18-24, 25-34 and 35 and above" />
--->
+<br />
 
 # 1. Add one picker for each answer
 
@@ -49,7 +47,7 @@ The settings of the action show the group of the picker, its value and the secti
 
 # 3. Name the group
 
-In **Group name**, write the name that your app reads, for example `age_range`.
+In **Group name**, write the name that your app reads, for example `gender`.
 
 * Pickers with the same group name share one answer.
 * The name contains letters, numbers and underscores only, and it is unique in the Screen.
@@ -59,15 +57,13 @@ When a group has only one picker, the Console shows a warning: select the other 
 
 # 4. Give each picker a value
 
-In **Value**, write the value that your app receives when the user selects this picker, for example `18_24`, `25_34` and `35_plus`.
+In **Value**, write the value that your app receives when the user selects this picker, for example `male` and `female`.
 
 * Each value is unique in the group.
 * The Console refuses an empty value, or a value that another picker of the group already has.
 * The values `true` and `false` arrive in your app as Booleans. All the other values arrive as texts.
 
-<!-- TODO NICO: upload 6-select-option-settings.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="On tap and Form sections of a picker with the action Select option: group name age_range, value, the pickers of the group, form id and Required" />
--->
+![](https://files.readme.io/ab6fc947d3ce7086029f79343ee1bea7fc5df48e76a472f5f2db74b65d2a8ee2-image.png)
 
 # 5. Choose a default answer (optional)
 
@@ -114,7 +110,7 @@ When the user sends the form, your app receives the value of the selected picker
 
 ```json
 {
-  "age_range": "25_34"
+  "gender": "female"
 }
 ```
 
