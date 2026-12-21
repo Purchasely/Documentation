@@ -26,9 +26,7 @@ A quiz gives a list of answers. Sometimes the user wants to give another answer.
 
 This page uses one example from start to end: the quiz `source`, "How did you hear about us?", with the answers `web`, `friend` and `other`. When the user selects `other`, a text field `source_other` asks "Tell us more".
 
-<!-- TODO NICO: screenshot not taken yet. Take 10-quiz-other-text-field.png on a device or a simulator (a real quiz Screen, answer Other selected, its text field open with the keyboard), upload it to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A quiz How did you hear about us, with the answer Other selected and its text field" />
--->
+<Image src="https://files.readme.io/58b00092ae60dbfc345ff00bd0f060403b9142c6517fea083a150e6fad4cc52d-image.png" border={true} />
 
 # How it works
 
@@ -43,7 +41,7 @@ You need no special answer type and no code.
 
 Add an answer to the quiz, for example with the value `other` and the text "Other". See [Leveraging Quizzes to fetch User Insights](user-insights).
 
-![](https://files.readme.io/80d31e098a2e4d9736f657e3f9764a833d35fda404195de2a5296c7c58c37f90-image.png)
+<Image src="https://files.readme.io/80d31e098a2e4d9736f657e3f9764a833d35fda404195de2a5296c7c58c37f90-image.png" align="center" border={true} />
 
 # 2. Add the text field
 
