@@ -1,8 +1,8 @@
 ---
 title: Text fields
 excerpt: >-
-  Let the user type a text in a Screen: an email address, a first name, a
-  number or a free answer.
+  Let the user type a text in a Screen: an email address, a first name, a number
+  or a free answer.
 deprecated: false
 hidden: false
 metadata:
@@ -31,9 +31,7 @@ A text field lets the user type a text in a Screen. You can send the text to you
 3. In the settings of the component, give the field a **Field name**, for example `first_name`. Your app reads the value with this name. The name contains letters, numbers and underscores only, and it is unique in the Screen.
 4. Choose a form in the **Form** section, or a user attribute in the **User attribute** section (see [Build a form](building-a-form)).
 
-<!-- TODO NICO: upload 1-text-field-settings.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Settings and Form sections of a text field: input type, multiline, max length, auto focus, form id, field name and Required" />
--->
+<Image src="https://files.readme.io/39014c840dd78276012b96603638a819d15ef066cca766d099af9cf5fdaf8161-1-text-field-settings.png" border={true} />
 
 # Settings
 
@@ -75,9 +73,7 @@ In the **Text** section, the **Typography** has a **Default** tab and an **Error
 
 A state uses the styles of the **Default** state for each setting that it does not change.
 
-<!-- TODO NICO: upload 2-text-field-styles.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Text and Background sections of a text field: placeholder, error message, typography and background per state" />
--->
+<Image src="https://files.readme.io/3f9d335e8b993636b3532e6b1aa8d28678a07cbd39cbf49ac95be412cdf8b8f9-image.png" border={true} />
 
 # The keyboard
 
