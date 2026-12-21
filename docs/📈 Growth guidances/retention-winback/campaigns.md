@@ -13,6 +13,16 @@ metadata:
 next:
   description: ''
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#campaigns"
+  title="How Purchasely selects a campaign"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 The **Campaigns** feature lets you create powerful no-code automations that display a Purchasely [Screen](screens) to a particular [Audience](audiences) — either at a specific moment in the user journey (event trigger) or at one or more [Placements](displaying-screens-placements) inside your app.
 
 **⚠️ The minimum SDK version required to use this feature is 5.1.0**
