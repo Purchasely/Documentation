@@ -38,8 +38,8 @@ Your app receives this id with the values, so it knows which form the user sent.
 * To rename a form, select it in the **Form id** list and rename it. All the fields and buttons of the form follow the new name. If the Screen is already published, your app must also handle the new id.
 * To take a field out of the form, choose **None**.
 
-<!-- TODO(screenshot): upload the Form section of a text field, with the Form id list open, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The Form section of a field, with the Form id list and Create new Form id" />
+<!-- TODO NICO: upload 7-form-id-list.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The Form id list of a field, with the forms of the Screen, the forms of its quizzes and Create new Form id" />
 -->
 
 # 2. Add the fields
@@ -70,13 +70,13 @@ A text field that a [conditional visibility](conditional-visibility) hides is ne
 
 1. Select the button that sends the form, for example **Continue**.
 2. Set its **On tap** action to **Submit form**.
-3. Choose the form in the list.
+3. Choose the form in the list. The panel lists the fields of the form, and shows which ones are required.
 4. Choose the action **After submission (optional)**: it runs only when the form is valid, after your app received the values. For example **Close**, or **Open Screen** for the next step of your onboarding. With **None**, the Screen stays open.
 
 The button stays disabled until all the required fields are valid. Use the **Disabled** style of the button to show it.
 
-<!-- TODO(screenshot): upload the On tap settings of a button with the action Submit form, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A button with the action Submit form, its form and its action after submission" />
+<!-- TODO NICO: upload 8-submit-form-action.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A button with the action Submit form: form id, the fields of the form and the action after submission" />
 -->
 
 # 5. Check the warnings

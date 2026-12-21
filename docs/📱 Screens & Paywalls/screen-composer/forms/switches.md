@@ -33,8 +33,8 @@ A switch lets the user turn an option on or off, for example "Send me the weekly
 
 Each switch has its own state. Two switches never share a state, also when you copy and paste a switch.
 
-<!-- TODO(screenshot): upload the settings panel of a Switch, with the Form and User attribute sections, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Settings panel of a switch: switch name, default state, form and user attribute" />
+<!-- TODO NICO: upload 3-switch-settings.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Settings, Form and User attribute sections of a switch: default state, form id, switch name, attribute, states and values, when to save" />
 -->
 
 # States and values
@@ -73,9 +73,9 @@ In the [conditional visibility](conditional-visibility#switch-state) of a compon
 | :-- | :-- |
 | **Layout** | **Toggle alignment** and **Space toggle and text**, when the switch has a text. |
 | **Size** | The width of the whole switch: **Fill**, **Fixed** or **Relative**. |
-| **Toggle** | The track of the switch: **Background on**, **Background off**, border, width, height and **Inner padding**. |
-| **Thumb** | The round part that moves: **Thumb color**, **Thumb border**, **Thumb width** and **Thumb height**. |
+| **Toggle** | The track of the switch: its background in the **Activated** tab (switch on) and in the **Deactivated** tab (switch off), its border, width, height and **Inner padding**. |
+| **Thumb** | The round part that moves: its color, border, width and height. |
 
-<!-- TODO(screenshot): upload a switch in its two states next to its Toggle and Thumb settings, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A switch on and off, with its Toggle and Thumb settings" />
+<!-- TODO NICO: upload 4-switch-styles.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
+<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Layout, Size, Toggle and Thumb sections of a switch" />
 -->

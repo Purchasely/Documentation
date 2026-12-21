@@ -26,7 +26,7 @@ A quiz gives a list of answers. Sometimes the user wants to give another answer.
 
 This page uses one example from start to end: the quiz `source`, "How did you hear about us?", with the answers `web`, `friend` and `other`. When the user selects `other`, a text field `source_other` asks "Tell us more".
 
-<!-- TODO(screenshot): upload a quiz with the answer Other selected and its text field open with the keyboard, then replace this comment with:
+<!-- TODO NICO: screenshot not taken yet. Take 10-quiz-other-text-field.png on a device or a simulator (a real quiz Screen, answer Other selected, its text field open with the keyboard), upload it to ReadMe, then replace this comment with:
 <Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="A quiz How did you hear about us, with the answer Other selected and its text field" />
 -->
 
