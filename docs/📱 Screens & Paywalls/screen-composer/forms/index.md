@@ -1,8 +1,8 @@
 ---
 title: Forms
 excerpt: >-
-  Collect answers in a Screen with text fields, switches and radio buttons,
-  then send them to your app in one call when the user taps a button.
+  Collect answers in a Screen with text fields, switches and radio buttons, then
+  send them to your app in one call when the user taps a button.
 deprecated: false
 hidden: false
 metadata:
@@ -33,6 +33,10 @@ With forms, you can:
 * **Collect an email address** before a trial or a newsletter.
 * **Ask for a consent**: a switch that the user must turn on before they continue.
 * **Ask a question with a free answer**: a quiz answer "Other" with a text field, see [Add a free-text answer to a quiz](quiz-free-text-answer).
+
+![](https://files.readme.io/7a1ca40b992eb7e1c0c69f3d22c8fb5fa23d0f4ac0c48900c02483041a3ec606-image.png)
+
+<br />
 
 You build the form in the Screen Composer. Your app does not need a release to change a field, its order or its style.
 
