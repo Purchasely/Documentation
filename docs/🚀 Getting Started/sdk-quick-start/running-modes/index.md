@@ -19,6 +19,16 @@ next:
       slug: full-mode
       title: How the full mode works?
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#sdk"
+  title="Inside the Purchasely SDK"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 <UnderstandingRunningModesFullModePaywallObserverModeQuickOverviewAndBenefits />
 
 <br />

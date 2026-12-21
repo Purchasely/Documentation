@@ -14,6 +14,16 @@ next:
       slug: ui-sdk-events-list
       title: List of UI/SDK events
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#events"
+  title="SDK events and custom events"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # What are UI / SDK Events?
 
 <UISDKEventsDefinition />

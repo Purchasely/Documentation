@@ -13,6 +13,16 @@ metadata:
 next:
   description: ''
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#campaigns"
+  title="How Purchasely selects a campaign"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 This page walks you through every parameter available when creating or editing a [Campaign](campaigns).
 
 <Image src="https://files.readme.io/cd59ade7c9bf013f219999eeec009fe64d6f933b1141c1b075ea1c660b19762c-image.png" border={true} />

@@ -15,6 +15,16 @@ metadata:
 next:
   description: ''
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#sandbox"
+  title="From sandbox testing to production"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 Most "bugs" reported from a sandbox or TestFlight build turn out to be normal store behavior in a test environment. This page separates the two.
 
 <br />

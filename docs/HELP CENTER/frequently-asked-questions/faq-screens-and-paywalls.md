@@ -15,6 +15,16 @@ metadata:
 next:
   description: ''
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#troubleshooting"
+  title="Why a screen does not appear"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # What paywall models do you provide?
 
 Everything goes through the [Screen Composer](screen-composer) — no-code, drag & drop, and updated without an app release.

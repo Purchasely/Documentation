@@ -16,6 +16,16 @@ next:
       slug: ab-test-configuration
       title: Configuring an A/B test
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#experiments"
+  title="How an A/B test works"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # What is an A/B test?
 
 A/B tests are a powerful tool to help you run growth experiments on your Screens and Paywalls.

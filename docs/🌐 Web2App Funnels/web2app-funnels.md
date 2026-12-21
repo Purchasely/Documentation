@@ -18,6 +18,16 @@ next:
       title: What you can and cannot build
       type: basic
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#web-to-app"
+  title="From a web purchase to in-app access"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 **Web2App Funnels** let you acquire subscribers on the web and hand them over to your app. A visitor clicks an ad, lands on a web funnel you built in the Purchasely Console, answers a few questions, sees a paywall, pays with Stripe, and opens your app with an active subscription. No app release, no App Store fees, and the whole context of the visit follows the user into the app.
 
 This page explains why this model has become the default for paid acquisition, and what Purchasely brings to it. If you already know why, jump straight to [What you can and cannot build](web2app-capabilities-and-limitations).

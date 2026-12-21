@@ -30,6 +30,16 @@ next:
       slug: google-in-app-purchases
       title: Google In-App Purchases
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#sandbox"
+  title="From sandbox testing to production"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 <Callout icon="🤖" theme="okay">
   ### Review your integration before you test
 

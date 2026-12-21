@@ -12,6 +12,16 @@ metadata:
 next:
   description: ''
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#lifecycle"
+  title="Subscription lifecycle and webhooks"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 Lifecycle Events focus on the various stages and actions within the subscription lifecycle.
 
 These events include purchases, renewals, payment issues, and other key milestones that define the journey of a subscription or an In-App Purchase.

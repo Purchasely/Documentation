@@ -26,6 +26,16 @@ next:
       slug: server-events-attributes
       title: Server Events Attributes
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#lifecycle"
+  title="Subscription lifecycle and webhooks"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # What are Server Events?
 
 <ServerEventsWhatFor />

@@ -17,6 +17,16 @@ next:
       slug: web2app-sdk-integration
       title: SDK integration
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#web-to-app"
+  title="From a web purchase to in-app access"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 The payment is only half of a Web2App Funnel. The other half is the **handover**: the subscriber must open your app and find their subscription active, without typing anything. Purchasely does this with a **redemption link**, delivered on the success screen and by email, that the SDK consumes when it opens the app. This page describes the journey and its edge cases; the [SDK integration](web2app-sdk-integration) page covers the code.
 
 ## The journey

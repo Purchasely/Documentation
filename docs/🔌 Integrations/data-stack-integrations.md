@@ -17,6 +17,16 @@ metadata:
 next:
   description: ''
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#integrations"
+  title="How events reach your integrations"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # Overview
 
 Purchasely exchanges data with your analytics, CDP, CRM and attribution tools in two directions:

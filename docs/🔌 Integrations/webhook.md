@@ -14,6 +14,16 @@ next:
       slug: webhook-messages-authentication
       title: Webhook messages authentication
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#lifecycle"
+  title="Subscription lifecycle and webhooks"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 Purchasely can send real-time **Server Events** to your backend via a webhook. These events cover every stage of the subscription lifecycle — from activation to renewal, plan changes, billing issues, and churn.
 
 This page explains how to configure and implement the webhook to receive **Lifecycle Events**, **Offer Events** and **Transactional Events**.

@@ -1,6 +1,16 @@
 ---
 title: MRR
 ---
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#revenue"
+  title="From a transaction to revenue and MRR"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # About this chart
 
 The MRR chart tracks your Monthly Recurring Revenue over time. It normalizes all subscription revenue to a 30-day equivalent, regardless of actual billing period, so you can compare the recurring value of weekly, monthly, and yearly plans on a common scale. Use it to monitor revenue momentum, detect growth or contraction trends, and measure the impact of pricing or acquisition changes.
