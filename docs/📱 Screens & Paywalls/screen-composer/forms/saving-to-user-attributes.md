@@ -46,9 +46,7 @@ The list shows only the attributes that the field can save:
 
 For radio buttons, the attribute belongs to the group: you set it once, on any picker of the group.
 
-<!-- TODO NICO: upload 9-user-attribute-section.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="The User attribute section of a text field: Save as user attribute, the attribute, Prefill with the saved value and When to save" />
--->
+<Image src="https://files.readme.io/f54cb2da35607516ac97ab6fb3796a2f18a8a6cc7c41046283acc94626708168-image.png" border={true} />
 
 # Prefill with the saved value
 
