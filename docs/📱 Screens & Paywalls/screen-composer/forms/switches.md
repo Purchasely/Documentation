@@ -27,15 +27,13 @@ A switch lets the user turn an option on or off, for example "Send me the weekly
 # Add a switch
 
 1. In the Screen Composer, drag the **Switch** component into your Screen.
-2. Give it a **Switch name**, for example `newsletter`. Your app reads the state with this name. The name contains letters, numbers and underscores only, and it is unique in the Screen. A new switch gets `switch_1`, `switch_2` and so on.
+2. Give it a **Switch name**, for example `newsletter`. Your app reads the state with this name. The name contains letters, numbers and underscores only, and it is unique in the Screen.&#x20;
 3. Choose its **Default switch state**: the state when the Screen opens.
 4. Choose a form in the **Form** section, a user attribute in the **User attribute** section, or both.
 
 Each switch has its own state. Two switches never share a state, also when you copy and paste a switch.
 
-<!-- TODO NICO: upload 3-switch-settings.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Settings, Form and User attribute sections of a switch: default state, form id, switch name, attribute, states and values, when to save" />
--->
+<Image src="https://files.readme.io/6f4c916f1a4074969dd659c39d4d63efad77ecf0d02f7d5f6c6f92194cc88835-image.png" border={true} />
 
 # States and values
 
@@ -76,6 +74,4 @@ In the [conditional visibility](conditional-visibility#switch-state) of a compon
 | **Toggle** | The track of the switch: its background in the **Activated** tab (switch on) and in the **Deactivated** tab (switch off), its border, width, height and **Inner padding**. |
 | **Thumb** | The round part that moves: its color, border, width and height. |
 
-<!-- TODO NICO: upload 4-switch-styles.png (in ~/Purchasely/tmp/forms/) to ReadMe, then replace this comment with:
-<Image align="center" className="border" border={true} src="REPLACE_WITH_FILES_README_IO_URL" alt="Layout, Size, Toggle and Thumb sections of a switch" />
--->
+<Image src="https://files.readme.io/858b54cdba37fea56bdce0941b2f37b01520e019d152ccfb2dcb0f62cdd1e8a4-image.png" border={true} />
