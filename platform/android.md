@@ -23,10 +23,11 @@ This guide covers the Purchasely Android SDK **v6** API for Kotlin apps. Purchas
 9. [User Identification](#user-identification)
 10. [Subscription Status & Entitlements](#subscription-status--entitlements)
 11. [Custom User Attributes](#custom-user-attributes)
-12. [Event Listeners](#event-listeners)
-13. [Deeplinks & Campaigns](#deeplinks--campaigns)
-14. [Alternative Stores](#alternative-stores)
-15. [Troubleshooting](#troubleshooting)
+12. [Forms](#forms)
+13. [Event Listeners](#event-listeners)
+14. [Deeplinks & Campaigns](#deeplinks--campaigns)
+15. [Alternative Stores](#alternative-stores)
+16. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -751,6 +752,30 @@ Affected mutation methods returning `Deferred<Boolean>`: `setUserAttribute(s)`, 
 ### Custom User Attribute listener
 
 When a user answers a Survey configured in the Screen Composer, the SDK can set a Custom User Attribute and hand it to your app through the event listener. The `source` parameter (`PLYUserAttributeSource.PURCHASELY` vs `CLIENT`) tells you whether the change came from Purchasely or from your own app — you can usually ignore `CLIENT` updates since your app already has that data.
+
+---
+
+## Forms
+
+From SDK 6.4.0, a Screen can contain a [form](https://docs.purchasely.com/docs/forms): text fields, switches and radio buttons that the user sends with a **Submit form** button. Set a form listener to receive all the values of the form in one call.
+
+```kotlin
+Purchasely.formListener = object : FormListener {
+    override fun onFormSubmitted(formId: String, values: Map<String, Any>, presentation: PLYPresentation?) {
+        if (formId != "onboarding_profile") return
+        val email = values["email"] as? String
+        val newsletter = values["newsletter"] as? Boolean ?: false
+        // Save the profile in your backend
+    }
+}
+```
+
+- The SDK calls the listener on the main thread, after it saved the user attributes of the form and before the next action of the button. An exception in the listener stops the next actions of the button.
+- The key of each value is the name of the field. A text field gives a `String`, a switch a `Boolean`, radio buttons a `String`, a quiz with several answers a `List<String>`. An empty or hidden text field gives no key.
+- Each quiz is also a form, with the form id `<quiz id>_form`.
+- Do not close the Screen in the listener: use the action after submission of the button.
+
+See [Receive form values in your app](https://docs.purchasely.com/docs/receiving-form-values).
 
 ---
 

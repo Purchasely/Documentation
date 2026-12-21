@@ -266,6 +266,8 @@ Purchasely.revokeDataProcessingConsent([])
 > * Custom User Attributes set prior to the update of the SDK to `v5.4` are classified as `optional` too.
 > * User Attributes rely on local storage trackers.
 >
+> From SDK 6.4.0, every user attribute that a Screen saves (a [text field](text-fields), a [switch](switches), [radio buttons](radio-buttons), a quiz or a survey) is `optional`. After `revokeDataProcessingConsent` for `personalization`, the SDK does not save it. Before 6.4.0, the answers of a quiz or a survey were saved as `essential`: the attributes saved before stay `essential`.
+>
 > 📚 More details on [Custom User Attributes' privacy settings](https://docs.purchasely.com/docs/custom-user-attributes#about-privacy-settings)
 
 ## Processing #4 - Spontaneous Campaign/Offers

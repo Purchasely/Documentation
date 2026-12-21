@@ -17,12 +17,13 @@ This document provides comprehensive documentation for integrating and using the
 7. [User Identification](#user-identification)
 8. [Subscription Status & Entitlements](#subscription-status--entitlements)
 9. [Custom User Attributes](#custom-user-attributes)
-10. [Event Listeners](#event-listeners)
-11. [Pre-fetching Screens](#pre-fetching-screens)
-12. [Deeplinks Management](#deeplinks-management)
-13. [StoreKit Configuration](#storekit-configuration)
-14. [Troubleshooting](#troubleshooting)
-15. [Additional Resources](#additional-resources)
+10. [Forms](#forms)
+11. [Event Listeners](#event-listeners)
+12. [Pre-fetching Screens](#pre-fetching-screens)
+13. [Deeplinks Management](#deeplinks-management)
+14. [StoreKit Configuration](#storekit-configuration)
+15. [Troubleshooting](#troubleshooting)
+16. [Additional Resources](#additional-resources)
 
 ---
 
@@ -723,6 +724,33 @@ Purchasely.decrementUserAttribute(withKey: "remaining_credits")
 // Decrement by a custom value
 Purchasely.decrementUserAttribute(withKey: "lives", value: 3)
 ```
+
+---
+
+## Forms
+
+From SDK 6.4.0, a Screen can contain a [form](https://docs.purchasely.com/docs/forms): text fields, switches and radio buttons that the user sends with a **Submit form** button. Set a form delegate to receive all the values of the form in one call.
+
+```swift
+final class FormHandler: NSObject, PLYFormDelegate {
+    func onFormSubmitted(formId: String, values: [String: Any], presentation: PLYPresentation?) {
+        guard formId == "onboarding_profile" else { return }
+        let email = values["email"] as? String
+        let newsletter = values["newsletter"] as? Bool ?? false
+        // Save the profile in your backend
+    }
+}
+
+let formHandler = FormHandler()
+Purchasely.setFormDelegate(formHandler)
+```
+
+- The SDK calls the delegate on the main thread, after it saved the user attributes of the form and before the next action of the button.
+- The key of each value is the name of the field. A text field gives a `String`, a switch a `Bool`, radio buttons a `String`, a quiz with several answers a `[String]`. An empty or hidden text field gives no key.
+- Each quiz is also a form, with the form id `<quiz id>_form`.
+- The SDK keeps a strong reference to the delegate until `Purchasely.setFormDelegate(nil)`.
+
+See [Receive form values in your app](https://docs.purchasely.com/docs/receiving-form-values).
 
 ---
 

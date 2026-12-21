@@ -38,6 +38,16 @@ The SDK provides:
 >
 > After the submission of the Quiz, the parameter `source` has the value `purchasely` to indicate to the app that the User Attribute has been set by the SDK and not by the app.
 
+### With the form listener (SDK 6.4.0 and later)
+
+From SDK 6.4.0, each Quiz is also a [form](forms). When the user validates the Quiz, the [form listener](receiving-form-values) of your app receives the answers, also when "Save answer(s) as an Insight Attribute" is off:
+
+* the form id is the `Quiz ID` followed by `_form`, for example `goals_form`;
+* the key of the answer is the `Quiz ID`;
+* the value is a `String` for a single answer Quiz, and an array of `String` for a multiple answers Quiz.
+
+The form also gives the text of an answer "Other", see [Add a free-text answer to a quiz](quiz-free-text-answer).
+
 ## How to send the insights to my backend?
 
 Once the app has been notified through the event listener / delegate, you can execute your own code and associate the Insight Attribute returned and its value as a user property and/or send this to your backend. 

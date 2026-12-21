@@ -32,7 +32,7 @@ Everything goes through the [Screen Composer](screen-composer) — no-code, drag
 | Area                | What is available                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Layouts**         | Fill height, scroll, sticky button, tabs, carousel.                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| **Components**      | [Vertical](plan-pickers-vertical), [horizontal](plan-pickers-horizontal) and [expandable](expandable-pickers) plan pickers, multi-action [CTAs](buttons), [comparison tables](table-comparison), [timelines](timeline-vertical), [countdowns](countdown), [progress bars](progress-bars), [reviews](reviews), dynamic [tags](tags), [images](images), [videos](videos-1), [Lottie animations](lottie-animations), [quizzes](quiz), [FAQ blocks](faq), [bulleted lists](bulleted-lists). |
+| **Components**      | [Vertical](plan-pickers-vertical), [horizontal](plan-pickers-horizontal) and [expandable](expandable-pickers) plan pickers, multi-action [CTAs](buttons), [comparison tables](table-comparison), [timelines](timeline-vertical), [countdowns](countdown), [progress bars](progress-bars), [reviews](reviews), dynamic [tags](tags), [images](images), [videos](videos-1), [Lottie animations](lottie-animations), [quizzes](quiz), [FAQ blocks](faq), [bulleted lists](bulleted-lists), [forms](forms) with [text fields](text-fields), [switches](switches) and [radio buttons](radio-buttons). |
 | **Personalization** | [Color palette](color-palette), [custom fonts](composer-custom-fonts), native [dark mode](composer-dark-mode), [safe area](safe-area) handling, automatic [adaptation to screen sizes and orientations](composer-adapting-screens-to-devices), and [conditional visibility](conditional-visibility) driven by user data or by what the user does inside the Screen — so you personalize without duplicating Screens.                                                                    |
 | **Localization**    | Per Screen, language by language, plus localization of the SDK's own system strings. See [Screen localization](composer-localization) and [Localizing your app](localizing-your-app).                                                                                                                                                                                                                                                                                                   |
 | **A/B tests**       | Up to 26 variants per test, deterministic assignment by hash of the user ID (a given user always sees the same variant), Bayesian statistical significance. Stripe web transactions are included in the results. See [A/B tests](ab-tests).                                                                                                                                                                                                                                             |
@@ -196,6 +196,25 @@ To see what actually resolved for a device, use [Debug Mode](debug-mode) — the
 📚 [Audiences](audiences) · [Leveraging Audiences](leveraging-audiences) · [Placements](displaying-screens-placements)
 
 <br />
+
+# The submit button of my form does nothing, or stays disabled
+
+The button stays disabled until all the required fields of its [form](forms) are valid. Check that:
+
+* each required text field is filled, and its text has the correct format for its **Input type** (for example a valid email address);
+* each required switch is on;
+* the user selected an answer for each required group of [radio buttons](radio-buttons);
+* the app uses SDK 6.4.0 or later. On an older SDK, the Screen does not show the text fields, and the button goes directly to its next action.
+
+See [Build a form](building-a-form).
+
+# My app does not receive the value of a form field
+
+* Check that your app sets the [form listener](receiving-form-values) before the Screen opens.
+* Check that the field and the submit button use the same **Form id**.
+* A text field that the user left empty gives no value.
+* A text field that a [conditional visibility](conditional-visibility) hides gives no value.
+* Your app reads the value with the **Field name**, the **Switch name** or the **Group name** of the field, not with the text that the user sees.
 
 # Can I embed a paywall inside one of my own screens?
 

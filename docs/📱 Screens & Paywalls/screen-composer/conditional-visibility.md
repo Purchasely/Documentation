@@ -84,6 +84,10 @@ This interaction lets you show a component only when a particular answer is sele
 
 <br />
 
+You can also use it to show a [text field](text-fields) when the user selects an answer "Other". See [Add a free-text answer to a quiz](quiz-free-text-answer).
+
+<br />
+
 ### Switch state
 
 This interaction lets you show a component depending on whether a Switch is ON or OFF. This can be useful activate an optional free trial and adjust the copy / components accordingly.
@@ -91,6 +95,21 @@ This interaction lets you show a component depending on whether a Switch is ON o
 **Example:**
 
 <Image align="center" border={true} src="https://files.readme.io/97a382a7d072a18744d58ded423af828326cc7d1cd41710fdf9308bc2f0ad6d0-switch.gif" className="border" />
+
+<br />
+
+From SDK 6.4.0, the states of a switch are `true` (on) and `false` (off). See [Switches](switches).
+
+<br />
+
+### Hidden text fields of a form
+
+From SDK 6.4.0, a [text field](text-fields) of a [form](forms) that a conditional visibility hides does not count in the form:
+
+* it does not block the submit button, also when it is required;
+* your app receives no value for it, and the SDK saves no user attribute and sends no event for it.
+
+When the field shows again, it counts again.
 
 <br />
 
