@@ -31,9 +31,10 @@ A text field lets the user type a text in a Screen. You can send the text to you
 3. In the settings of the component, give the field a **Field name**, for example `first_name`. Your app reads the value with this name. The name contains letters, numbers and underscores only, and it is unique in the Screen.
 4. Choose a form in the **Form** section, or a user attribute in the **User attribute** section (see [Build a form](building-a-form)).
 
-TODO NICO: replace the image below with 05-text-field-form.png (the current one shows a setting that no longer exists)
+<Image src="https://files.readme.io/afb884f0081c0335dc648ed8d8a143c50e125b7d25560afdb55ec6a5d3bc5039-image.png" border={true} />
 
-<Image src="https://files.readme.io/39014c840dd78276012b96603638a819d15ef066cca766d099af9cf5fdaf8161-1-text-field-settings.png" border={true} />
+
+<br />
 
 # Settings
 
