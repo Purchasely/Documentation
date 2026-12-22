@@ -69,7 +69,6 @@ flowchart LR
   B --> C["Button<br/>action Submit form"]
   C --> D["Your app<br/>form listener"]
   C --> E["User attributes<br/>optional"]
-  C --> F["Events<br/>OPTIONS_VALIDATED"]
 ```
 
 1. **The fields.** A form contains [text fields](text-fields), [switches](switches) and [radio buttons](radio-buttons). From SDK 6.4.0, each quiz is also a form (see [Quiz](quiz)).

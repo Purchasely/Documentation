@@ -73,7 +73,7 @@ See [When to save](building-a-form#when-to-save). By default, a field in a form 
 * The SDK saves a value only when it is valid. A text with a wrong format saves nothing.
 * When the user empties a text field, the SDK deletes the attribute.
 * When the value does not change, the SDK does not save it again.
-* Each save sends one `OPTIONS_SELECTED` event.
+* When the field is not in a form, each save sends one `OPTIONS_SELECTED` event. A field of a form sends no event.
 
 # User consent
 

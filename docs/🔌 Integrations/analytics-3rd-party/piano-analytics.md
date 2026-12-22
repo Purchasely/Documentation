@@ -42,22 +42,22 @@ The activation requires 6 steps
 Initialize the Piano Analytics SDK in your app first. Then give the Piano visitor ID to Purchasely. Purchasely sends it as `idclient` with each event, so Piano attaches the server events to the same visitor as your app events.
 
 <Callout icon="📘" theme="info">
-  ### Historical name
+  ### Availability
 
-  The Purchasely attribute keeps its historical name (`atInternetIdClient` / `AT_INTERNET_ID_CLIENT`). It contains the Piano Analytics visitor ID.
+  Use `pianoVisitorId` from SDK **6.4.0** on iOS, and `PIANO_VISITOR_ID` from SDK **6.3.0** on Android. On an older SDK, and on React Native, Flutter and Cordova, use the previous name `atInternetIdClient` / `AT_INTERNET_ID_CLIENT`. The previous name is deprecated on iOS and Android, and still works.
 </Callout>
 
 ```swift Swift
 import PianoAnalytics
 
 pa.getVisitorId { visitorId in
-    Purchasely.setAttribute(.atInternetIdClient, value: visitorId)
+    Purchasely.setAttribute(.pianoVisitorId, value: visitorId)
 }
 ```
 ```kotlin Kotlin
 // Call after PianoAnalytics.init(...)
 PianoAnalytics.getInstance().visitorId?.let { visitorId ->
-    Purchasely.setAttribute(Attribute.AT_INTERNET_ID_CLIENT, visitorId)
+    Purchasely.setAttribute(Attribute.PIANO_VISITOR_ID, visitorId)
 }
 ```
 ```typescript React Native

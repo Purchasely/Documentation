@@ -81,9 +81,30 @@ The SDK sends two events to your [event listener](ui-sdk-events-list):
 | Event | When the SDK sends it |
 | :-- | :-- |
 | `EXPERIMENT_ASSIGNED` | A campaign answer assigns the user to a new experiment. One event for each new experiment. |
-| `EXPERIMENT_EXPOSED` | The user reaches the arm: the SDK shows its Screen, or `display()` gets a `DEACTIVATED` presentation. |
+| `EXPERIMENT_EXPOSED` | The user reaches the arm: the SDK shows its Screen, or `display()` gets a `DEACTIVATED` presentation. In a [flow](flows), from SDK 6.4.0 on iOS and Android, one event for each step, with the variant that the user saw. |
 
 The two events carry `experiment_id` and `experiment_variant_id`, with the `placement_id` or the triggering event of the campaign.
+
+## The `ply_campaigns` attribute
+
+> 📘 Availability
+>
+> SDK 6.4.0 and later, on iOS and Android.
+
+The built-in attribute `ply_campaigns` holds the campaigns that served the user in one list, with or without an A/B test. Each entry has these fields:
+
+| Field | Description |
+| :-- | :-- |
+| `campaign_id` | The id of the campaign. |
+| `experiment_variant_id` | The variant of the user, when the campaign runs an A/B test. |
+| `assigned_at` | The date when the campaign was assigned to the user. |
+| `first_exposed_at`, `last_exposed_at` | The dates of the first and the last exposure. Absent before the first exposure. |
+| `exposure_count` | The number of times that the campaign was displayed. Absent before the first exposure. |
+| `last_exposure_session_number` | The number of the app session of the last display. Absent before the first exposure. |
+| `is_active` | `true` when the campaign is active. |
+| `in_attribution_window` | `true` when the user is in the attribution window of the campaign. |
+
+The SDK erases this list when the user logs out.
 
 ## Inline view of a deactivated presentation
 
