@@ -66,7 +66,7 @@ class PLYLottieBridge: NSObject {
 		let result = PLYLottieBridge()
 		result.animationView = LottieAnimationView(url: animationURL, closure: { _ in
 			result.animationView?.play()
-		}, animationCache: nil)
+		})
 		result.animationView?.loopMode = .loop
 		return result
 	}
@@ -98,6 +98,11 @@ class PLYLottieBridge: NSObject {
 }
 
 ```
+
+From SDK 6.4.0, the SDK downloads each animation once, then gives your bridge a `file://` URL. If you wrote your own bridge:
+
+* it must accept `file://` URLs. A bridge that uses `LottieAnimationView(url:)` works as is;
+* remove `animationCache: nil` if your bridge has it.
 
 **🎉 You are all set!**
 

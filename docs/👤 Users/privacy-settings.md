@@ -304,6 +304,10 @@ Purchasely.revokeDataProcessingConsent([])
 
 * **Effect**: Automatically triggered Campaigns are fully disabled.
 
+> 📘 Campaigns and the `analytics` purpose on iOS
+>
+> From SDK 6.4.0 on iOS, the campaigns that an SDK event triggers do not depend on the `analytics` purpose. To stop them, revoke `campaigns`.
+
 <br />
 
 ## Processing #5 - Technical Support / Incident Investigation

@@ -31,6 +31,10 @@ If you use a public URL, make sure the infrastructure in charge of delivering th
 
 To optimize loading time (which can impact significantly the Screen conversion), avoid using images which weight more than 1.5Mb to 2Mb
 
+> 📘 Animated images on iOS
+>
+> From SDK 6.4.0, the iOS SDK also plays animated WebP images (iOS 14 and later) and APNG images, as it does for GIFs.
+
 <br />
 
 ### Image height

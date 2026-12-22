@@ -65,13 +65,13 @@ Purchasely.setFormListener(new FormListener() {
 });
 ```
 ```javascript React Native
-TO BE COMPLETED
+// Coming soon
 ```
 ```javascript Flutter
-TO BE COMPLETED
+// Coming soon
 ```
 ```javascript Cordova
-TO BE COMPLETED
+// Coming soon
 ```
 
 On iOS, the SDK keeps a strong reference to the delegate until you call `Purchasely.setFormDelegate(nil)`.
@@ -128,4 +128,6 @@ See [Add a free-text answer to a quiz](quiz-free-text-answer).
 
 # Events
 
-When the form is sent, the SDK also sends one `OPTIONS_VALIDATED` event for each field that has a value. The property `component_name` of the event gives the name of the field. See [UI SDK events](ui-sdk-events-list).
+A field of a form sends no `OPTIONS_SELECTED` and no `OPTIONS_VALIDATED` event: its value goes only to your form listener, and to its user attribute when it saves one.
+
+A quiz keeps its two events, also when it is in a form. See [UI SDK events](ui-sdk-events-list).

@@ -32,7 +32,7 @@ next:
 | :--- | :--- | :--- |
 | `PRESENTATION_LOADED` | The Screen was loaded and is ready to be displayed | `.presentationLoaded` / `PresentationLoaded` |
 | `PRESENTATION_VIEWED` | The Screen was opened | `.presentationViewed` / `PresentationViewed` |
-| `PRESENTATION_CLOSED` | The Screen was closed | `.presentationClosed` / `PresentationClosed` |
+| `PRESENTATION_CLOSED` | The Screen was closed<br><br>On iOS, from SDK 6.4.0, closing a [flow](flows) sends one event for the whole flow. Before, it sent one event for each step | `.presentationClosed` / `PresentationClosed` |
 | `PRESENTATION_SELECTED` | The user selected a different tab / tile in the Screen | `.presentationSelected` / `PresentationSelected` |
 | `PRESENTATION_OPENED` | The user tapped a button with the **Open Screen** action. On iOS, the **Open Placement** action also sends this event | `.presentationOpened` / `PresentationOpened` |
 | `PLACEMENT_OPENED` | Android only: the user tapped a button with the **Open Placement** action. It carries `placement_id` *(>= SDK v6.3)* | - / `PlacementOpened` |
@@ -45,8 +45,8 @@ next:
 | `DEEPLINK_OPENED` | The user opened a deeplink | `.deeplinkOpened` / `DeepLinkOpened` |
 | `LINK_OPENED` | The user tapped a link (Terms and conditions, …) | `.linkOpened` / `LinkOpened` |
 | `CAROUSEL_SLIDE_SWIPED` | The user swiped to a different carousel tile | `.carouselSlideSwiped` / `CarouselSlideSwiped` |
-| `OPTIONS_SELECTED` | The user picks up an option in a survey or selects an option or a plan in a Picker<br>*(>= SDK v5.0)*<br><br>From SDK 6.4.0, a field of a [form](forms) also sends it each time it saves its user attribute. Typing in a text field sends no event. | `.optionsSelected` / `OptionsSelected` |
-| `OPTIONS_VALIDATED` | The user answers a survey<br>*(>= SDK v5.0)*<br><br>From SDK 6.4.0, when the user sends a [form](forms), the SDK sends one event for each field that has a value, and none for an empty form. The property `component_name` gives the name of the field. | `.optionsValidated` / `OptionsValidated` |
+| `OPTIONS_SELECTED` | The user picks up an option in a survey or selects an option or a plan in a Picker<br>*(>= SDK v5.0)*<br><br>From SDK 6.4.0, a [text field](text-fields) that is not in a form also sends it each time it saves its user attribute. Typing in a text field sends no event. A field of a [form](forms) never sends it: your app reads its value in the [form listener](receiving-form-values). | `.optionsSelected` / `OptionsSelected` |
+| `OPTIONS_VALIDATED` | The user answers a survey<br>*(>= SDK v5.0)*<br><br>From SDK 6.4.0, the fields of a [form](forms) do not send it: your app reads their values in the [form listener](receiving-form-values). A quiz still sends it, also when it is in a form. | `.optionsValidated` / `OptionsValidated` |
 | `WEB_CHECKOUT_OPENED_IN_WEB_BROWSER` | The web checkout page opened in the browser | `webCheckoutOpenedInWebBrowser` |
 | `WEB_CHECKOUT_TAPPED` | The user tapped on the web checkout button | `webCheckoutTapped` |
 
