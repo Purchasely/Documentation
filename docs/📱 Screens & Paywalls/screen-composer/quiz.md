@@ -131,4 +131,4 @@ From SDK 6.4.0, each Quiz is also a [form](forms). Its form id is the id of the 
 
 An app that does not set a form listener sees no change.
 
-To let the user type their own answer, add a text field that shows for the answer "Other": see [Add a free-text answer to a quiz](quiz-free-text-answer).
+To let the user type their own answer, turn on **Free text answer** on the answer "Other": see [Add a free-text answer to a quiz](quiz-free-text-answer).

@@ -24,55 +24,63 @@ next:
 
 A quiz gives a list of answers. Sometimes the user wants to give another answer. With a free-text answer, the quiz shows a text field when the user selects the answer "Other", and your app receives the text.
 
-This page uses one example from start to end: the quiz `source`, "How did you hear about us?", with the answers `web`, `friend` and `other`. When the user selects `other`, a text field `source_other` asks "Tell us more".
+This page uses one example from start to end: the quiz `source`, "How did you hear about us?", with the answers `web`, `friend` and `other`. When the user selects `other`, a text field `source_other` asks "Please specify".
 
-<Image src="https://files.readme.io/58b00092ae60dbfc345ff00bd0f060403b9142c6517fea083a150e6fad4cc52d-image.png" border={true} />
+TODO NICO: insert 01-quiz-other-overview.png
 
 # How it works
 
-From SDK 6.4.0, each quiz is a form. Its form id is the id of the quiz followed by `_form`, for example `source_form`. The answer "Other" is a normal answer of the quiz. The text field is a normal [text field](text-fields) in the form of the quiz:
+From SDK 6.4.0, each quiz is a form. Its form id is the id of the quiz followed by `_form`, for example `source_form`. The answer "Other" is a normal answer of the quiz. In the Screen Composer, you turn on **Free text answer** on this answer: the Console adds a [text field](text-fields) and puts it in the form of the quiz.
 
-* it shows only when the user selects the answer "Other";
-* when it is hidden, it does not block the quiz and it sends nothing.
-
-You need no special answer type and no code.
+* The text field shows only while the user selects this answer.
+* When it is hidden, it does not block the quiz and it sends nothing.
 
 # 1. Add the answer "Other" to the quiz
 
-Add an answer to the quiz, for example with the value `other` and the text "Other". See [Leveraging Quizzes to fetch User Insights](user-insights).
+1. Add an answer to the quiz, for example with the value `other`. See [Leveraging Quizzes to fetch User Insights](user-insights).
+2. In your Screen, add a picker for this answer, with the text "Other". Its **On tap** action is **Select quiz answer**, with your quiz and the value `other`.
 
-<Image src="https://files.readme.io/80d31e098a2e4d9736f657e3f9764a833d35fda404195de2a5296c7c58c37f90-image.png" align="center" border={true} />
+# 2. Turn on Free text answer
 
-# 2. Add the text field
+1. Select the picker of the answer "Other".
+2. In its **On tap** section, turn on **Free text answer**. The switch shows when the quiz and the value are chosen.
 
-1. On the picker associated with the value "other", click on the "Add text field" button or drag a **Text input** component into the Screen, for example under the quiz.
-   <Image src="https://files.readme.io/d4310e1499c1f76fbdf45a2ffd14bfd795bc85aefe917c52e9bafa32c025136b-image.png" border={true} />
+TODO NICO: insert 02-quiz-free-text-switch.png
 
-2. Give it a **Field name**, for example `source_other`.
-3. Write a **Placeholder**, for example "Tell us more".
+The Console adds a **Text input** component just after the answer, already configured:
 
-# 3. Show the field only for the answer "Other"
+| Setting | Value |
+| :-- | :-- |
+| **Conditional visibility** | **Quiz answer selected**: the quiz `source` and the answer `other` |
+| **Form id** | The form of the quiz. The list shows it with the question of the quiz, "How did you hear about us?". Your app receives the form id `source_form`. |
+| **Field name** | The id of the quiz and the value of the answer, for example `source_other` |
+| **Required** | On: the user must type a text after they select "Other" |
+| **Placeholder** | "Please specify" |
 
-In the [conditional visibility](conditional-visibility#quiz-answer-selected) of the text field, choose **Quiz answer selected**, the quiz `source` and the answer `other`.
+TODO NICO: insert 03-quiz-text-field-visibility.png
 
-The field is hidden while the user has not selected "Other". When the user selects another answer, the field hides again.
+TODO NICO: insert 04-quiz-text-field-form.png
 
-# 4. Put the field in the form of the quiz
+It is a normal text field. Select it to change its name, its placeholder, its [input type](text-fields#input-types) or its styles, or turn off **Required** if the text is optional.
 
-In the **Form** section of the text field, choose the form of the quiz. The list shows it after your own forms, with the name of the quiz.
+When you turn off **Free text answer**, the Console deletes the text field. Use **Undo** to get it back.
 
-When you choose the form of a quiz, the Console turns on **Auto focus**: when the user selects "Other", the field is selected and the keyboard opens.
+<Callout icon="💡" theme="default">
+  You can also add the text field yourself: drag a **Text input** component into the Screen, set its [conditional visibility](conditional-visibility#quiz-answer-selected) to the answer "Other", and choose the form of the quiz in its **Form** section. The **Free text answer** switch then shows as on.
+</Callout>
 
-Turn on **Required** if the user must type a text after they select "Other". A hidden field is never required, so the other answers still work.
-
-# 5. Add a Continue button
+# 3. Add a Continue button
 
 The user needs time to type the text. So the quiz must not move on at the first tap:
 
-1. On the quiz, turn off **Validate on selection**.
+1. On the picker of an answer, turn off **Validate on selection**. This setting applies to the whole quiz.
 2. Add a button with the action **Submit Quiz Answer** on the quiz.
 
+The button stays disabled until the user selects an answer and, for "Other", types a text when the field is required.
+
 When the quiz validates on selection, the Console shows a warning on the quiz and on the text field.
+
+If you put the quiz in one of your own [forms](building-a-form), the text field goes in this form too. In this case, use a button with the action **Submit form** on your form.
 
 # What your app receives
 
@@ -94,4 +102,4 @@ The text field can also save its text as a [user attribute](saving-to-user-attri
 
 # Limitations
 
-* The quiz results in the Console count the answer `other`. They do not show the texts that the users typed.
+* The quiz results in the Console count the answer `other`. They do not show the texts that the users typed: only your app receives them.
