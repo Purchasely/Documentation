@@ -73,6 +73,8 @@ Put text fields, switches and choices in one form with a submit button. When the
 
 The SDK calls your app on the main thread. It keeps the listener until you remove it: `Purchasely.setFormDelegate(nil)` on iOS, `Purchasely.formListener = null` on Android.
 
+New page: [Forms](doc:forms)
+
 ## ⌨️ Text Fields
 
 Ask for a name, an email, a phone number, a number, a postal address or a free text, on one or several lines. The SDK opens the correct keyboard, checks the format, and can save the answer in a custom user attribute. This needs no code in your app.
@@ -82,6 +84,8 @@ When the attribute already has a value, the field opens with it, for example to 
 You can then use the attribute in an audience, or show it in a Screen with `{{ user.first_name }}`.
 
 On tvOS and Android TV, text fields are read-only.
+
+New page: [Text fields](doc:text-fields)
 
 Reference: [Custom user attributes](doc:custom-user-attributes)
 
