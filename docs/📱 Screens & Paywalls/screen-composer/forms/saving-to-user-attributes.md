@@ -50,9 +50,21 @@ For radio buttons, the attribute belongs to the group: you set it once, on any p
 
 # Prefill with the saved value
 
-For a text field, **Prefill with the saved value** is on by default. When the Screen opens, the field shows the value already saved for this user. The user can change it.
+A text field that saves a user attribute can show the saved value the next time. The user does not type the same answer twice: they check it, and change it if they want.
 
-Turn it off to show an empty field at each display.
+1. Select the text field and turn on **Save as user attribute**, then choose the attribute.
+2. Keep **Prefill with the saved value** on. It is on by default.
+
+When the Screen opens:
+
+* if the attribute has a value for this user, the field shows it, and the user can change it;
+* if the attribute has no value, the field is empty and shows its placeholder.
+
+For example, a user types their first name during the onboarding. Later, a "Complete your profile" Screen with a text field on the same attribute opens with this first name.
+
+Turn the setting off to show an empty field at each display, for example for a new comment each time.
+
+This setting exists for text fields only.
 
 # When the SDK saves the attribute
 

@@ -91,8 +91,8 @@ A text field that a [conditional visibility](conditional-visibility) hides does 
 | [Switches](switches) | Add a switch, its two states, its values and its styles. |
 | [Radio buttons](radio-buttons) | Make a question with one answer from pickers with the action **Select option**. |
 | [Build a form](building-a-form) | Create a form, name its fields, make them required and add the button that sends it. |
-| [Save answers to user attributes](saving-to-user-attributes) | Keep an answer as a user attribute and show it again at the next display. |
-| [Add a free-text answer to a quiz](quiz-free-text-answer) | Add an answer "Other" with a text field to a quiz. |
+| [Save answers to user attributes](saving-to-user-attributes) | Keep an answer as a user attribute, and prefill a text field with it at the next display. |
+| [Add a free-text answer to a quiz](quiz-free-text-answer) | Turn on **Free text answer** on an answer "Other", so that the user types their own answer. |
 | [Receive form values in your app](receiving-form-values) | Set the form listener of the SDK and read the values. |
 
 # Limitations

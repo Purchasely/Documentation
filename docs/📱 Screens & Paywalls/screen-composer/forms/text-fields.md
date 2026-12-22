@@ -31,6 +31,8 @@ A text field lets the user type a text in a Screen. You can send the text to you
 3. In the settings of the component, give the field a **Field name**, for example `first_name`. Your app reads the value with this name. The name contains letters, numbers and underscores only, and it is unique in the Screen.
 4. Choose a form in the **Form** section, or a user attribute in the **User attribute** section (see [Build a form](building-a-form)).
 
+TODO NICO: replace the image below with 05-text-field-form.png (the current one shows a setting that no longer exists)
+
 <Image src="https://files.readme.io/39014c840dd78276012b96603638a819d15ef066cca766d099af9cf5fdaf8161-1-text-field-settings.png" border={true} />
 
 # Settings
@@ -43,8 +45,8 @@ A text field lets the user type a text in a Screen. You can send the text to you
 | **Placeholder** (section **Text**) | The text that shows in the empty field, for example `Your email`. Its color is **Placeholder color**. |
 | **Error message** (section **Text**) | The text that shows under the field when its value is not valid, for example `Enter a valid email address`. **Error message spacing** sets the space between the field and the message. |
 | **Alignment** (section **Layout**) | The alignment of the field. |
-| **Auto focus** | When a tap shows this field, the field is selected and the keyboard opens. See [Auto focus](#auto-focus). |
 | **Required** | The submit button of the form stays disabled until the field is filled in correctly. This setting is in the **Form** section. |
+| **Prefill with the saved value** (section **User attribute**) | When the Screen opens, the field shows the value already saved for this user. See [Prefill with the saved value](saving-to-user-attributes#prefill-with-the-saved-value). |
 
 ## Input types
 
@@ -80,14 +82,6 @@ A state uses the styles of the **Default** state for each setting that it does n
 * The keyboard has a bar with **Next**, which goes to the next visible field of the Screen, and **Done** on the last field.
 * The SDK moves the Screen up so that the keyboard does not cover the field.
 * A tap on a button closes the keyboard before the button runs its action.
-
-# Auto focus
-
-When **Auto focus** is on, a tap that shows the field selects it and opens the keyboard. Use it for a field that a [conditional visibility](conditional-visibility) shows, for example the text of a quiz answer "Other" (see [Add a free-text answer to a quiz](quiz-free-text-answer)).
-
-* Auto focus does nothing when the Screen opens.
-* When a tap shows two fields with Auto focus, the SDK selects the first one in the order of **Next**.
-* When you choose the form of a quiz for a text field, the Console turns Auto focus on. You can turn it off.
 
 # What the user sees and what is sent
 
