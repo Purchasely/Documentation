@@ -27,6 +27,25 @@ next:
 
 A form collects answers in a Screen. The user fills the fields, then taps a button. The SDK checks the fields, saves the answers and sends all of them to your app in one call.
 
+# Feature overview
+
+See in 90 seconds how to build a form in the Screen Composer, and how your app receives the answers.
+
+<HTMLBlock>{`
+<div style="margin: 24px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+  <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+    <iframe
+      src="https://www.loom.com/embed/b91917f8023244318d07dddc5e06e269?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true"
+      title="Forms in the Screen Composer: feature overview"
+      loading="lazy"
+      frameborder="0"
+      allowfullscreen
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+    </iframe>
+  </div>
+</div>
+`}</HTMLBlock>
+
 With forms, you can:
 
 * **Build an onboarding profile**: first name, age range, goals, notification preferences.
