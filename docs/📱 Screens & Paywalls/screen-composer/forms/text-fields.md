@@ -62,8 +62,6 @@ A text field lets the user type a text in a Screen. You can send the text to you
 
 An empty field never has a format error. When the field is not required, the user can leave it empty, but a text with a wrong format still blocks the form.
 
-When the field saves a user attribute, the value must also fit the type of the attribute. For example, `1.5` is not a valid value for an attribute of type `int`.
-
 # Styles
 
 A text field has three states:
