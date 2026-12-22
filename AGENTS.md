@@ -130,7 +130,7 @@ For React Native, Flutter, and Cordova: the main SDK does NOT include Google Pla
 
 | Platform | Language | Package |
 |----------|----------|---------|
-| iOS | Swift/Objective-C | `pod 'Purchasely', '6.3.0'` or SPM |
+| iOS | Swift/Objective-C | `https://github.com/Purchasely/Purchasely-iOS` (Swift Package Manager) |
 | Android | Kotlin/Java | `io.purchasely:core` (Maven) |
 | React Native | JavaScript/TypeScript | `react-native-purchasely` (npm) |
 | Flutter | Dart | `purchasely_flutter` (pub.dev) |

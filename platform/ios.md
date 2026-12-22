@@ -42,35 +42,7 @@ This document provides comprehensive documentation for integrating and using the
 
 ## Installation
 
-Purchasely supports three installation methods: CocoaPods, Carthage, and Swift Package Manager.
-
-### CocoaPods
-
-Add Purchasely to your `Podfile`:
-
-```ruby
-pod 'Purchasely', '6.3.0'
-```
-
-Then run:
-
-```bash
-pod install
-```
-
-### Carthage
-
-Add Purchasely to your `Cartfile`:
-
-```
-binary "https://raw.githubusercontent.com/Purchasely/Purchasely-iOS/master/Purchasely.json"
-```
-
-Then run:
-
-```bash
-carthage update
-```
+Install Purchasely with Swift Package Manager.
 
 ### Swift Package Manager
 

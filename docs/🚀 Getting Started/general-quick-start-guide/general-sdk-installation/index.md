@@ -51,9 +51,9 @@ The Purchasely SDK follows the version naming convention `x.y.z`:
 
 The latest version is **6.4.0** on iOS and Android, and **6.3.0** on React Native, Flutter and Cordova (6.4.0 is coming soon). Pin the exact version of your platform, and do not use a floating range. Here is the pin for each platform:
 
-* **iOS (Swift, CocoaPods)**
-  ```ruby Podfile
-  pod 'Purchasely', '6.3.0'
+* **iOS (Swift Package Manager)**
+  ```swift Package.swift
+  .package(url: "https://github.com/Purchasely/Purchasely-iOS.git", exact: "6.4.0")
   ```
 * **Android (Kotlin, Gradle)**  
   ```groovy Gradle

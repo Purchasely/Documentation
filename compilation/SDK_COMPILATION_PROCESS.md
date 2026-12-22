@@ -174,7 +174,7 @@ Use this standard structure for all platform documentation:
 - Initialization uses the fluent builder `Purchasely.apiKey(…)…start { error in }` (the positional `start(withAPIKey:)` is removed); also show the async/await variant
 - Presentation API: `PLYPresentationBuilder.forPlacementId/forScreenId(…).build().preload { }`; per-action `interceptAction(.x)` returning `PLYInterceptResult`; SwiftUI via `presentation.swiftUIView`, UIKit via `presentation.controller`
 - Include StoreKit version selection (StoreKit 1 vs StoreKit 2)
-- Include CocoaPods and SPM installation options
+- Include the SPM installation
 
 ### React Native
 - Include both npm/yarn installation
@@ -279,7 +279,7 @@ The documentation uses custom blocks (React components) that contain platform-sp
 | Block Name | Content |
 |------------|---------|
 | `AndroidSdkInstallation` | Android installation requirements and dependencies |
-| `iOSSdkInstallation` | iOS installation via CocoaPods/SPM |
+| `iOSSdkInstallation` | iOS installation via SPM |
 | `SDKInitializationAdvice` | General initialization advice |
 | `StoreKitDifferentVersions` | StoreKit 1 vs 2 explanation |
 | `UserType` | User identification explanation |

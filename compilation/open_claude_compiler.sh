@@ -47,7 +47,7 @@ create_instruction_file() {
 **Code Identifiers:** \`swift\`, \`Swift\`, \`objectivec\`, \`Objective-C\`
 **Key Features:**
 - StoreKit 1 vs StoreKit 2 selection
-- CocoaPods and Swift Package Manager installation options
+- Swift Package Manager installation
 - UIKit/SwiftUI considerations"
             ;;
         react-native)
