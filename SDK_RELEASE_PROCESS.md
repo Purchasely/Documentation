@@ -120,7 +120,7 @@ When a method is deprecated and replaced:
 Change the install version everywhere, but do not change the history.
 
 **Change** (install or current version):
-- `pod 'Purchasely', 'X.Y.0'`, SPM `from: "X.Y.0"`
+- SPM `from: "X.Y.0"` and `exact: "X.Y.0"` (no CocoaPods: its trunk accepts no new version since December 2, 2026)
 - `implementation 'io.purchasely:<artifact>:X.Y.0'`
 - `npm install react-native-purchasely@X.Y.0`, `package.json` entries
 - `flutter pub add purchasely_flutter:X.Y.0`, `pubspec.yaml` entries

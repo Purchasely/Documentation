@@ -254,7 +254,7 @@ Both files are referenced by the scripts and used as guides during compilation.
 
 ### iOS
 - Language: Swift (Objective-C compatible)
-- Key Features: StoreKit 1 vs 2, CocoaPods/SPM
+- Key Features: StoreKit 1 vs 2, SPM
 - Special Sections: StoreKit version selection
 
 ### React Native

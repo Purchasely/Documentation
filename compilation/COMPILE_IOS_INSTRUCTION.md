@@ -22,7 +22,7 @@ Follow the process documented in `SDK_COMPILATION_PROCESS.md` to create comprehe
 **Code Identifiers:** `swift`, `Swift`, `objectivec`, `Objective-C`
 **Key Features:**
 - StoreKit 1 vs StoreKit 2 selection
-- CocoaPods and Swift Package Manager installation options
+- Swift Package Manager installation
 - UIKit/SwiftUI considerations
 
 ## Step-by-Step Process

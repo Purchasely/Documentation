@@ -34,8 +34,8 @@ Purchasely.setDefaultPresentationDismissHandler { outcome ->
 }
 ```
 ```swift iOS
-// 1) Podfile — add the dependency
-pod 'Purchasely', '6.3.0'
+// 1) Xcode > File > Add Package Dependencies…, version 6.4.0
+// https://github.com/Purchasely/Purchasely-iOS
 
 // 2) Initialize and start the SDK (e.g. in AppDelegate)
 Purchasely
@@ -57,7 +57,7 @@ Purchasely.setDefaultPresentationDismissHandler { outcome in
 
 # Installation
 
-Add the Purchasely SDK dependency to your project. On Android, also add the store dependency (`google-play`); on iOS, install it via CocoaPods or Swift Package Manager.
+Add the Purchasely SDK dependency to your project. On Android, also add the store dependency (`google-play`); on iOS, install it with Swift Package Manager.
 
 <!-- kotlin@1-3 -->
 <!-- swift@1-2 -->

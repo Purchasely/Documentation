@@ -11,11 +11,6 @@ metadata:
 ```Text SPM
 install Purchasely
 ```
-```Text CocoaPods
-pod install Purchasely
-```
-```Text Carthage
-```
 
 # Setup
 

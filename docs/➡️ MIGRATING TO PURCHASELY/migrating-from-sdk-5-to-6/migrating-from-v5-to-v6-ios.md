@@ -60,9 +60,7 @@ No changes: v6.0.0 keeps the same minimum deployment targets and dependency requ
 
 ## 1. Install / pin the SDK
 
-v6.0.0 adds a first‑class **Swift Package Manager** channel alongside the existing CocoaPods and Carthage ones. All three are served by the [Purchasely-iOS distribution repo](https://github.com/Purchasely/Purchasely-iOS) and vendor the same binary `Purchasely.xcframework` — no source is compiled into your app.
-
-**Swift Package Manager (new in 6.0.0):**
+Install the SDK with **Swift Package Manager**, from the [Purchasely-iOS distribution repo](https://github.com/Purchasely/Purchasely-iOS). The package contains the binary `Purchasely.xcframework` — no source is compiled into your app.
 
 ```swift
 // In your Package.swift dependencies:
@@ -70,14 +68,6 @@ v6.0.0 adds a first‑class **Swift Package Manager** channel alongside the exis
 ```
 
 In Xcode: *File ▸ Add Package Dependencies…* and enter `https://github.com/Purchasely/Purchasely-iOS`.
-
-**CocoaPods:**
-
-```ruby
-pod 'Purchasely', '6.3.0'
-```
-
-**Carthage** continues to work unchanged (`binary "…/Purchasely.json"`).
 
 ***
 
@@ -657,7 +647,7 @@ Purchasely.clientPresentationDisplayed(with: presentation)
 
 ### Breaking (must fix to compile)
 
-- [ ] Update your dependency pin to `6.4.0` (SPM `from: "6.4.0"` or CocoaPods `pod 'Purchasely', '6.3.0'`)
+- [ ] Update your dependency pin to `6.4.0` (Swift Package Manager, `from: "6.4.0"`)
 - [ ] Replace `Purchasely.start(withAPIKey:…)` with the fluent chain `Purchasely.apiKey("…")…start()`
 - [ ] If using Full mode, add explicit `.runningMode(.full)` (default changed to `.observer`) ⚠️
 - [ ] Replace `setPaywallActionsInterceptor { … }` with per‑action `Purchasely.interceptAction(.x) { … }`

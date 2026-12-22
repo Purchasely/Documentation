@@ -206,7 +206,7 @@ Please (re)compile SDK documentation for all platforms following the process in 
 ### 2. iOS (ios.md)
 - Language: **Swift only** (Objective-C is no longer documented — do NOT include `objectivec` blocks)
 - Code identifiers: `swift`, `Swift`
-- v6 specifics: default running mode is **`.observer`** (set `.runningMode(.full)` for purchase handling); fluent `Purchasely.apiKey(…)…start { error }`, `PLYPresentationBuilder`, `interceptAction(.x)`, `presentation.swiftUIView`; StoreKit 1 vs 2, CocoaPods/SPM
+- v6 specifics: default running mode is **`.observer`** (set `.runningMode(.full)` for purchase handling); fluent `Purchasely.apiKey(…)…start { error }`, `PLYPresentationBuilder`, `interceptAction(.x)`, `presentation.swiftUIView`; StoreKit 1 vs 2, SPM
 
 ### 3. React Native (react-native.md)
 - Language: JavaScript/TypeScript — code identifiers: `typescript React Native`, `javascript React Native`, `ReactNative`
