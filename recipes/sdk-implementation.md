@@ -8,8 +8,8 @@ recipe:
 ---
 ```kotlin Android
 // 1) build.gradle.kts — add the dependencies
-implementation("io.purchasely:core:6.3.0")
-implementation("io.purchasely:google-play:6.3.0")
+implementation("io.purchasely:core:6.4.0")
+implementation("io.purchasely:google-play:6.4.0")
 
 // 2) Initialize and start the SDK (e.g. in Application.onCreate)
 Purchasely {

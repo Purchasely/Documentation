@@ -143,7 +143,7 @@ Format: `x.y.z`
 - **Minor (y)**: New features (backward compatible)
 - **Patch (z)**: Bug fixes
 
-Current major version: **6.x** (6.3.0 on every platform)
+Current major version: **6.x** (6.4.0 on iOS and Android, 6.3.0 on React Native, Flutter and Cordova)
 
 ### Minimum Requirements
 

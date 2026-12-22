@@ -55,8 +55,8 @@ For hybrid apps, our <Glossary>bridge sdk</Glossary>s are available for:
 
 | Platform         | SDK Version |
 | :--------------- | :---------- |
-| **iOS**          | 6.3.0       |
-| **Android**      | 6.3.0       |
+| **iOS**          | 6.4.0       |
+| **Android**      | 6.4.0       |
 | **Flutter**      | 6.3.0       |
 | **React Native** | 6.3.0       |
 | **Cordova**      | 6.3.0       |
