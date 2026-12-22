@@ -49,7 +49,7 @@ The Purchasely SDK follows the version naming convention `x.y.z`:
 * **Minor (y)**: Incremented for new features, compatible with the current major version.
 * **Patch (z)**: Incremented for backward-compatible bug fixes.
 
-The latest version is **6.3.0** on every platform. Pin that exact version, and do not use a floating range. Here is the pin for each platform:
+The latest version is **6.4.0** on iOS and Android, and **6.3.0** on React Native, Flutter and Cordova (6.4.0 is coming soon). Pin the exact version of your platform, and do not use a floating range. Here is the pin for each platform:
 
 * **iOS (Swift, CocoaPods)**
   ```ruby Podfile
@@ -57,7 +57,7 @@ The latest version is **6.3.0** on every platform. Pin that exact version, and d
   ```
 * **Android (Kotlin, Gradle)**  
   ```groovy Gradle
-  implementation 'io.purchasely:core:6.3.0'
+  implementation 'io.purchasely:core:6.4.0'
   ```
 * **React Native**  
   ```json package.json
