@@ -9,16 +9,13 @@ We rely on [NPM](https://www.npmjs.com/package/react-native-purchasely) to distr
 npm install react-native-purchasely@6.3.0 --save
 ```
 
-Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 13.4 / Android minSdk 23)
+On iOS, the Purchasely SDK comes from **Swift Package Manager**. `pod install` (CocoaPods 1.13 or later) adds it for you. Do not add `pod 'Purchasely'` or the `Purchasely-iOS` package yourself.
 
-```yaml iOS
-// Podfile
+Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 15.1 / Android minSdk 23)
 
-...
-
-platform :ios, '13.4'
-
-...
+```ruby iOS
+# ios/Podfile
+platform :ios, '15.1'
 ```
 ```groovy Android
 // Edit file android/build.gradle

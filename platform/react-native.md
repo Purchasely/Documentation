@@ -39,7 +39,7 @@ This guide covers the Purchasely React Native SDK **v6** (`6.3.0`) for JavaScrip
 
 | Requirement | iOS | Android |
 |-------------|-----|---------|
-| Minimum OS Version | 13.4 | 23 (minSdkVersion) |
+| Minimum OS Version | 15.1 | 23 (minSdkVersion) |
 | compileSdkVersion | - | 36 |
 | targetSdkVersion | - | 35 |
 
@@ -57,29 +57,24 @@ We rely on [NPM](https://www.npmjs.com/package/react-native-purchasely) to distr
 npm install react-native-purchasely@6.3.0 --save
 ```
 
-Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 13.4 / Android minSdk 23).
+Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 15.1 / Android minSdk 23).
 
 ### iOS Setup
 
 Update your Podfile to set the minimum iOS version:
 
 ```ruby
-# Podfile
-
-...
-
-platform :ios, '13.4'
-
-...
+# ios/Podfile
+platform :ios, '15.1'
 ```
 
-Then run:
+Then run, with CocoaPods 1.13 or later:
 
 ```shell
 cd ios && pod install
 ```
 
-The iOS native dependency (`Purchasely 6.3.0`) is published on the CocoaPods trunk, so it resolves from the public repositories with no extra configuration.
+`pod install` adds the iOS native dependency (`Purchasely-iOS` 6.3.0) with Swift Package Manager. Do not add `pod 'Purchasely'` or the `Purchasely-iOS` package yourself.
 
 ### Android Setup
 
@@ -1173,7 +1168,7 @@ Each call replaces the full list of refused purposes. Pass every refused purpose
 
 5. **Observer purchase does not update access**: The SDK auto-syncs when your interceptor returns the success result for a purchase or restore. Call `await Purchasely.synchronize()` manually only for purchases completed outside the interceptor.
 
-6. **iOS pod install issues**: Ensure your iOS deployment target is set to at least **13.4** in your Podfile, then run `cd ios && pod install --repo-update`.
+6. **iOS pod install issues**: Ensure your iOS deployment target is set to at least **15.1** in your Podfile, and that you use CocoaPods 1.13 or later, then run `cd ios && pod install`.
 
 7. **Deeplink does nothing**: Ensure `allowDeeplink` is `true` and, if you defer deeplinks, that you re-enable with `Purchasely.allowDeeplink(true)`.
 

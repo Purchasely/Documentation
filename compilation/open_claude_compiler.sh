@@ -55,7 +55,7 @@ create_instruction_file() {
 **Code Identifiers:** \`typescript React Native\`, \`javascript React Native\`, \`ReactNative\`
 **Key Features:**
 - npm/yarn installation
-- iOS pod install requirement
+- iOS SDK through Swift Package Manager, added by \`pod install\` (no \`pod 'Purchasely'\`)
 - Android gradle configuration
 - \`storeKit1\` parameter for iOS
 - \`androidStores\` parameter"
@@ -65,7 +65,7 @@ create_instruction_file() {
 **Code Identifiers:** \`typescript Flutter\`, \`dart\`, \`Flutter\`
 **Key Features:**
 - pub.dev installation
-- iOS pod install requirement
+- iOS SDK through Swift Package Manager (no \`pod 'Purchasely'\`)
 - Android gradle configuration
 - \`storeKit1\` parameter for iOS
 - \`androidStores\` parameter"

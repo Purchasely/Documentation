@@ -62,7 +62,7 @@ This pulls the native SDKs:
 
 | Platform | Native artifact |
 |----------|-----------------|
-| iOS | `pod 'Purchasely', '6.3.0'` (CocoaPods) |
+| iOS | `Purchasely-iOS` `6.3.0` (Swift Package Manager, with `cordova-ios` 8 or later) |
 | Android | `io.purchasely:core:6.3.0` + `io.purchasely:google-play:6.3.0` (Maven Central) |
 
 > 📘 6.0.0 is a stable release
