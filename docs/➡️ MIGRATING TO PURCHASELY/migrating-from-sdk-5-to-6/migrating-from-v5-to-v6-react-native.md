@@ -70,9 +70,9 @@ npm install @purchasely/react-native-purchasely-google@6.3.0
 npm install @purchasely/react-native-purchasely-android-player@6.3.0
 ```
 
-iOS: `cd ios && pod install`. Android: autolinking handles the native modules.
+iOS: `cd ios && pod install` (CocoaPods 1.13 or later). It adds the Purchasely SDK with Swift Package Manager. If your Podfile has `pod 'Purchasely'`, remove it. Android: autolinking handles the native modules.
 
-The bridge pulls the native pins automatically (iOS pod `Purchasely 6.3.0`, Android `io.purchasely:core:6.3.0`). Minimum OS versions: **iOS 15.1**, **Android&#x20;**`minSdkVersion 23`.
+The bridge pulls the native pins automatically (iOS `Purchasely-iOS` 6.3.0 with Swift Package Manager, Android `io.purchasely:core:6.3.0`). Minimum OS versions: **iOS 15.1**, **Android&#x20;**`minSdkVersion 23`.
 
 ### Android: the Kotlin toolchain must be 2.2.x or later
 

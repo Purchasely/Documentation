@@ -22,7 +22,7 @@ Follow the process documented in `SDK_COMPILATION_PROCESS.md` to create comprehe
 **Code Identifiers:** `typescript Flutter`, `dart`, `Flutter`
 **Key Features:**
 - pub.dev installation
-- iOS pod install requirement
+- iOS SDK through Swift Package Manager (no `pod 'Purchasely'`)
 - Android gradle configuration
 - `storeKit1` parameter for iOS
 - `androidStores` parameter

@@ -178,7 +178,7 @@ Use this standard structure for all platform documentation:
 
 ### React Native
 - Include both npm/yarn installation
-- Note iOS pod install requirement
+- Note the iOS SDK through Swift Package Manager, added by `pod install` (no `pod 'Purchasely'`)
 - Include Android gradle configuration
 - Mention `storeKit1` parameter for iOS
 - Include `androidStores` parameter
@@ -186,7 +186,7 @@ Use this standard structure for all platform documentation:
 
 ### Flutter
 - Include pub.dev installation
-- Note iOS pod install requirement
+- Note the iOS SDK through Swift Package Manager (no `pod 'Purchasely'`)
 - Include Android gradle configuration
 - Mention `storeKit1` parameter for iOS
 - Include `androidStores` parameter
@@ -234,7 +234,7 @@ For each cross-platform framework, the Installation section must include:
    - Google Play Billing subsection with installation command
    - Video Player subsection with installation command (if applicable)
    - Version matching warning with example
-3. **iOS Setup Section** (if applicable) - pod install, StoreKit version
+3. **iOS Setup Section** (if applicable) - Swift Package Manager, StoreKit version
 4. **Initialization Example** showing `androidStores: ['Google']` parameter
 
 ### Example Version Matching Warning

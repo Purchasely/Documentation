@@ -58,25 +58,13 @@ Don't forget to change the minimum OS versions to match Purchasely requirements 
 
 ### iOS Setup
 
-Update your Podfile to set the minimum iOS version:
+Set **Minimum Deployments** of the `Runner` target to iOS 13.4 in Xcode.
 
-```ruby
-# Podfile
-
-...
-
-platform :ios, '13.4'
-
-...
-```
-
-Then run:
+Flutter gets the iOS native dependency (`Purchasely-iOS` 6.3.0) with Swift Package Manager, by default from Flutter 3.44. On an older version, turn it on:
 
 ```shell
-cd ios && pod install
+flutter config --enable-swift-package-manager
 ```
-
-The iOS native dependency (`Purchasely 6.3.0`) is published on the CocoaPods trunk, so it resolves from the public repositories with no extra configuration.
 
 ### Android Setup
 
@@ -935,7 +923,7 @@ Expanded(
 
 5. **Observer purchase does not update access**: The SDK auto-syncs when your interceptor returns the success result for a purchase or restore. Call `await Purchasely.synchronize()` manually only for purchases completed outside the interceptor.
 
-6. **iOS pod install issues**: Ensure your iOS deployment target is set to at least **13.4** in your Podfile.
+6. **iOS build issues**: Ensure that **Minimum Deployments** of the `Runner` target is at least **13.4**, and that Swift Package Manager is on (`flutter config --enable-swift-package-manager`).
 
 7. **Deeplink does nothing**: Ensure `allowDeeplink` is `true` and, if you defer deeplinks, that you re-enable with `Purchasely.allowDeeplink(true)`.
 

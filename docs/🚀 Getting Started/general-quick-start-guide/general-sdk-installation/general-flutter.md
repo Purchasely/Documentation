@@ -18,16 +18,14 @@ We rely on [Pub.dev](https://pub.dev/packages/purchasely_flutter/install) to dis
 flutter pub add purchasely_flutter:6.3.0
 ```
 
+On iOS, the Purchasely SDK comes from **Swift Package Manager**. Flutter uses it by default from version 3.44.
+
 Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 13.4 / Android 23)
 
-```yaml iOS
-// Podfile
-
-...
-
-platform :ios, '13.4'
-
-...
+```shell iOS
+# In Xcode, set Minimum Deployments of the Runner target to iOS 13.4.
+# Before Flutter 3.44, also turn on Swift Package Manager:
+flutter config --enable-swift-package-manager
 ```
 ```groovy Android
 // Edit file android/build.gradle

@@ -44,7 +44,7 @@ Host build requirements:
 
 > 📘 Native dependency
 >
-> 6.0.0 targets the published Purchasely 6.0 native releases — Android `io.purchasely:core` / `google-play` / `player` `6.3.0` on **Maven Central**, iOS `Purchasely` `6.3.0` on the **CocoaPods trunk**. The project builds from the public repositories with no `mavenLocal()` and no development pod.
+> 6.0.0 targets the published Purchasely 6.0 native releases — Android `io.purchasely:core` / `google-play` / `player` `6.3.0` on **Maven Central**, iOS `Purchasely-iOS` `6.3.0` with **Swift Package Manager**. The project builds from the public repositories with no `mavenLocal()` and no development pod.
 
 ***
 
@@ -85,7 +85,7 @@ Pin the packages listed in [Requirements](#requirements), then:
 flutter pub get
 ```
 
-On Android, make sure the host app builds with `compileSdk 36` and `minSdk 23` (or higher). On iOS, raise the deployment target to **13.4** if needed (in `ios/Podfile` and the Xcode project), then run `pod install --repo-update` in `ios/`.
+On Android, make sure the host app builds with `compileSdk 36` and `minSdk 23` (or higher). On iOS, raise the deployment target to **13.4** if needed (**Minimum Deployments** of the `Runner` target in Xcode). Flutter gets the iOS SDK with Swift Package Manager, by default from Flutter 3.44. On an older version, run `flutter config --enable-swift-package-manager`.
 
 ***
 

@@ -24,16 +24,15 @@ We rely on [NPM](https://www.npmjs.com/package/@purchasely/cordova-plugin-purcha
 cordova plugin add @purchasely/cordova-plugin-purchasely@6.3.0
 ```
 
+On iOS, the Purchasely SDK comes from **Swift Package Manager**. Use `cordova-ios` 8 or later.
+
 Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 13.4 / Android 23)
 
-```yaml iOS
-// Podfile
-
-...
-
-platform :ios, '13.4'
-
-...
+```xml iOS
+<!-- config.xml -->
+<platform name="ios">
+  <preference name="deployment-target" value="13.4" />
+</platform>
 ```
 ```groovy Android
 // Edit file android/build.gradle

@@ -62,18 +62,19 @@ These plugins pull the native SDKs:
 
 | Platform | Native artifact |
 |----------|-----------------|
-| iOS | `pod 'Purchasely', '6.3.0'` (CocoaPods) |
+| iOS | `Purchasely-iOS` `6.3.0` (Swift Package Manager) |
 | Android | `io.purchasely:core:6.3.0` + `io.purchasely:google-play:6.3.0` (Maven Central) |
 
 > There is **no video player plugin on Cordova** — the `io.purchasely:player` artifact is not bridged.
 
 ### iOS Setup
 
-Set the minimum iOS version in your `Podfile`:
+Use `cordova-ios` 8 or later: it gets the Purchasely iOS SDK with Swift Package Manager. Set the minimum iOS version in your `config.xml`:
 
-```ruby
-# platforms/ios/Podfile
-platform :ios, '13.4'
+```xml
+<platform name="ios">
+  <preference name="deployment-target" value="13.4" />
+</platform>
 ```
 
 ### Android Setup
