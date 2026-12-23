@@ -178,7 +178,7 @@ In your Stripe dashboard, create **one Stripe Product per Purchasely plan**, wit
 <Callout icon="📘" theme="info">
   ### Free trials and introductory prices
 
-  Do not configure trials or discounts on the Stripe price itself. On the web they are carried by a **Promotional Offer** on the plan: a number of trial days and/or a Stripe coupon, then selected with the plan in the Screen Composer. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
+  Do not configure trials or discounts on the Stripe price itself. On the web they are carried by a **Promotional Offer** on the plan: a number of trial days for a free trial (no Stripe coupon needed), a Stripe coupon for a discount. You then select the offer with the plan in the Screen Composer. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
 </Callout>
 
 ### Prices changed in Stripe. How do I sync?

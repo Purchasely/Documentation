@@ -55,7 +55,7 @@ Screens can be personalized with the attributes collected earlier in the flow (f
 **Monetization**
 
 * Sell any Purchasely plan mapped to a **Stripe price**, with multi-currency support.
-* Offer a **free trial**, an **introductory price** or both, through a Promotional Offer backed by a Stripe coupon.
+* Offer a **free trial**, a **discount** (introductory price), or a free trial then a discount, through a Promotional Offer. Only the discount needs a Stripe coupon. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
 * Accept cards, **Apple Pay** and **Google Pay**.
 * Let Stripe act as the merchant of record with **Managed Payments** (tax collection and remittance handled by Stripe).
 * Run each flow on a **live URL** and a **sandbox URL** that uses Stripe test mode.

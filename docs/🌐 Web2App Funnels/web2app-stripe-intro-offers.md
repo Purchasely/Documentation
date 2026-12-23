@@ -1,9 +1,8 @@
 ---
 title: Free trials & intro offers with Stripe
 excerpt: >-
-  Offer a free trial, an introductory price or both on a Web Flow: create the
-  coupon in Stripe, declare the promotional offer on the plan, pick it in the
-  Screen Composer.
+  Sell a free trial, a discount, or a free trial then a discount on a Web Flow.
+  A free trial needs no Stripe coupon. A discount needs one.
 deprecated: false
 hidden: false
 metadata:
@@ -17,21 +16,60 @@ next:
       slug: web2app-setup-domains-and-wallets
       title: Setup 2 · Domains, emails & wallets
 ---
-Web Flows can sell a subscription with a **free trial**, an **introductory price**, or both, exactly as your in-app paywalls do with App Store and Play Store offers. On the web, the discount is a **Stripe coupon** and the trial is a number of days; both are carried by a **Promotional Offer** declared on the Purchasely plan, then picked in the Screen Composer next to the plan. This page walks through the three steps.
+Web Flows can sell a subscription with a **free trial**, a **discount** (an introductory price), or a **free trial, then a discount**. You configure the three offers on a **Promotional Offer** of the Purchasely plan, with two independent fields:
 
-| Step | Where | What you do |
-| --- | --- | --- |
-| 1. Create the coupon | Stripe Dashboard | Define the discount: percentage or fixed amount, for one or several billing cycles. Skip this step for a free trial without discount. |
-| 2. Declare the Promotional Offer | Purchasely Console, Products & Plans | Add an offer to the plan with the number of trial days and/or the Stripe coupon. |
-| 3. Use it on a Screen | Screen Composer | Select the plan **and** the offer on the purchase action, and display the offer tags. |
+* **Stripe trial days** gives the free trial. Enter a number of days in the Purchasely Console. You create nothing in Stripe.
+* **Stripe coupon** gives the discount. Create the coupon in Stripe, then select it in the Purchasely Console.
 
-> 📘 One Promotional Offer for all stores
+> 👍 A free trial does not need a Stripe coupon
 >
-> A Promotional Offer is the same object you use for App Store and Play Store offers. An offer can carry an App Store offer ID, a Play Store offer ID and the Stripe fields at the same time, so one offer on one plan serves the same Screen in the app and on the web.
+> A Stripe coupon is always a discount, and it cannot contain trial days. If you only want a free trial, do not create a coupon.
 
-## 1. Create the coupon in Stripe
+## Choose your offer
 
-Skip this step if you only want a free trial.
+This table shows what to configure for each offer, with a monthly price as the example:
+
+| What you want to sell | In Stripe | Stripe trial days | Stripe coupon | What the subscriber pays |
+| --- | --- | --- | --- | --- |
+| [Free trial](#free-trial) | Nothing to create | 7 | Leave empty | Nothing for 7 days, then the full price. |
+| [Discount](#discount) | Create a coupon | Leave empty | 30% off, 3 months | The discounted price for 3 months, then the full price. |
+| [Free trial, then discount](#free-trial-then-discount) | Create a coupon | 7 | 30% off, 3 months | Nothing for 7 days, then the discounted price for 3 months, then the full price. |
+
+### Free trial
+
+1. In the Purchasely Console, [add a Promotional Offer to the plan](#declare-the-promotional-offer-on-the-plan).
+2. Enter the length of the trial in **Stripe trial days**, and leave **Stripe coupon** empty.
+3. In the Screen Composer, [select the plan and the offer](#use-the-offer-on-a-screen) on the purchase action.
+
+<Image src="https://files.readme.io/2eb4f8f013e57988c30597936db5ff0662987d9ab811ca9375966ec1a5223fb7-intro-offers-05-console-promo-offer-free-trial.png" align="center" border={true} />
+
+> 🚧 Do not use a 100% off coupon as a free trial
+>
+> A 100% off coupon makes full billing cycles free: one month on a monthly price, but one year on a yearly price. Purchasely also reports it as an intro offer, not as a free trial.
+
+### Discount
+
+1. In Stripe, [create the coupon](#create-the-coupon-in-stripe).
+2. In the Purchasely Console, [add a Promotional Offer to the plan](#declare-the-promotional-offer-on-the-plan).
+3. Select the coupon in **Stripe coupon**, and leave **Stripe trial days** empty.
+4. In the Screen Composer, [select the plan and the offer](#use-the-offer-on-a-screen) on the purchase action.
+
+<Image src="https://files.readme.io/19aa21677a73cf3c9eb2eef49b947bd24c9734d4f0ec4562275be3a887f3a09e-intro-offers-02-console-promo-offer-stripe-coupon.png" border={true} />
+
+### Free trial, then discount
+
+1. In Stripe, [create the coupon](#create-the-coupon-in-stripe).
+2. In the Purchasely Console, [add a Promotional Offer to the plan](#declare-the-promotional-offer-on-the-plan).
+3. Enter the length of the trial in **Stripe trial days**, and select the coupon in **Stripe coupon**. Use one offer for the two fields, not two offers.
+4. In the Screen Composer, [select the plan and the offer](#use-the-offer-on-a-screen) on the purchase action.
+
+> 🚧 The months of the coupon start at the subscription, not at the end of the trial
+>
+> With a *Multiple months* coupon, a long trial uses a part of the discounted months. If the trial ends after the coupon, the subscriber gets no discount: the Console shows a warning in this case. A *Once* coupon always applies to the first payment after the trial.
+
+## Create the coupon in Stripe
+
+You need a coupon for a discount only. For a free trial, go to [Declare the Promotional Offer on the plan](#declare-the-promotional-offer-on-the-plan).
 
 In the [Stripe Dashboard](https://dashboard.stripe.com/coupons), open **Product catalog → Coupons** and click **Create coupon**.
 
@@ -51,31 +89,21 @@ In the [Stripe Dashboard](https://dashboard.stripe.com/coupons), open **Product 
 >
 > A *Multiple months* coupon discounts every invoice issued during that period. For a monthly price, *3 months* means three discounted months; for a yearly price, it means one discounted year. If the coupon is limited to specific products, the product of the plan must be among them.
 
-## 2. Declare the Promotional Offer on the plan
+## Declare the Promotional Offer on the plan
 
 In the Console, open **Products & Plans**, click the three dots of the plan and **Manage promotional offers**, then **Promotional Offer** to add one. This is the same screen as for App Store and Play Store offers, described on [Configuring promotional offers](promotional-offers-configuration).
-
-
-<Image src="https://files.readme.io/19aa21677a73cf3c9eb2eef49b947bd24c9734d4f0ec4562275be3a887f3a09e-intro-offers-02-console-promo-offer-stripe-coupon.png" border={true} />
 
 | Field | What to enter |
 | --- | --- |
 | **Name** | An internal name, for example *Intro Offer - 30% off for 3m*. |
 | **Vendor ID** | Your own identifier for the offer, reused in the Composer and in your data. |
 | **Appstore Offer ID**, **Playstore Offer ID** | Leave empty for a web-only offer, or fill them to use the same offer in the app. |
-| **Stripe trial days** | The length of the free trial, from 1 to 730 days. Leave empty for no trial. |
-| **Stripe coupon** | Pick the coupon in the list, searchable by name, coupon ID or discount. Leave empty for a trial without discount. |
+| **Stripe trial days** | For a free trial: the length of the trial, from 1 to 730 days. Leave empty for no trial. |
+| **Stripe coupon** | For a discount: pick the coupon in the list, searchable by name, coupon ID or discount. Leave empty for a free trial without discount. |
 
-Three combinations are possible:
-
-| Offer | Stripe trial days | Stripe coupon | What the subscriber pays |
-| --- | --- | --- | --- |
-| **Free trial** | 7 | empty | Nothing for 7 days, then the full price. |
-| **Intro price** | empty | 30% off, 3 months | The discounted price for 3 cycles, then the full price. |
-| **Trial then intro price** | 7 | 30% off, 3 months | Nothing for 7 days, then the discounted price for 3 cycles, then the full price. |
-
-
-<Image src="https://files.readme.io/2eb4f8f013e57988c30597936db5ff0662987d9ab811ca9375966ec1a5223fb7-intro-offers-05-console-promo-offer-free-trial.png" align="center" border={true} />
+> 📘 One Promotional Offer for all stores
+>
+> A Promotional Offer is the same object you use for App Store and Play Store offers. An offer can carry an App Store offer ID, a Play Store offer ID and the Stripe fields at the same time, so one offer on one plan serves the same Screen in the app and on the web.
 
 The Console warns you when a coupon has no amount in one of the currencies of the plan's prices, and when a *Multiple months* coupon would end before the trial does, which would leave no discounted cycle.
 
@@ -83,7 +111,7 @@ The Console warns you when a coupon has no amount in one of the currencies of th
 >
 > Like store offer IDs, the Stripe fields of an offer are locked after the first purchase made with it. To change a trial length or a coupon, create a new offer.
 
-## 3. Use the offer on a Screen
+## Use the offer on a Screen
 
 In the Screen Composer, an offer is attached to a **purchase action** of a button or a plan picker:
 
@@ -91,7 +119,7 @@ In the Screen Composer, an offer is attached to a **purchase action** of a butto
 2. select the **Plan**, which must be mapped to the Stripe price, see [Setup 1 · Connect Stripe](web2app-setup-stripe),
 3. select the **Offer**.
 
-The checkout then applies the trial and the coupon automatically. A visitor cannot get the offer without going through that action, and the Composer only proposes the offers of the selected plan.
+The checkout then applies the trial days and the coupon of the offer automatically. A visitor cannot get the offer without going through that action, and the Composer only proposes the offers of the selected plan.
 
 ### Display the offer with tags
 
@@ -139,6 +167,7 @@ Test the offer on the **sandbox URL** of the flow with a [Stripe test card](http
 
 | Problem | Cause and solution |
 | --- | --- |
+| I want a free trial, but I have no coupon to select. | A free trial needs no coupon. Enter the **Stripe trial days** and leave **Stripe coupon** empty. |
 | The coupon is not in the list. | It was created in the other Stripe mode, it is a *Forever* coupon, or it has expired or reached its redemption limit. |
 | The offer does not appear in the Composer. | The offer belongs to another plan, or the plan is not mapped to a Stripe price. Select the plan first. |
 | The checkout shows the full price. | The Screen is published without the offer on its purchase action, or the coupon has no amount in the visitor's currency, or it is limited to other products. |

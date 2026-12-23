@@ -36,7 +36,7 @@ From the Stripe price. With a multi-currency price, Purchasely charges the curre
 
 # Can I offer a free trial or an introductory price?
 
-Yes, but not on the Stripe price itself. Create a coupon in Stripe for the discount, then declare a Promotional Offer on the plan in Products & Plans with the trial days and/or the coupon, and select it with the plan in the Screen Composer. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
+Yes, but not on the Stripe price itself. Declare a Promotional Offer on the plan in Products & Plans. For a free trial, enter the **Stripe trial days**: you do not need a Stripe coupon. For an introductory price, create a coupon in Stripe and select it in the offer. Then select the offer with the plan in the Screen Composer. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
 
 # I changed a price in Stripe. When does Purchasely see it?
 

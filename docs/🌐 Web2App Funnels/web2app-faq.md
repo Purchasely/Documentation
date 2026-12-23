@@ -52,7 +52,7 @@ Yes. It keeps its smartphone width, centered on the page. Tablet and desktop lay
 Cards, and Apple Pay and Google Pay once your domains are registered in [Setup 2](web2app-setup-domains-and-wallets). Payments are processed by Stripe only.
 
 **Can I offer a free trial or an introductory price on the web?**
-Yes. Create a coupon in Stripe for the discount, declare a Promotional Offer on the plan with the trial days and/or the coupon, and select the offer with the plan in the Screen Composer. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
+Yes, with a Promotional Offer on the plan. For a free trial, enter the **Stripe trial days** of the offer: you do not need a Stripe coupon. For an introductory price, create a coupon in Stripe and select it in the offer. For a free trial then a discount, fill in both. Then select the offer with the plan in the Screen Composer. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
 
 **Can I use Stripe promotion codes?**
 Visitors cannot type a code at checkout. Attach the Stripe coupon to a Promotional Offer on the plan instead: it is applied automatically, and you can reveal it with a spin wheel or a scratch card. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).

@@ -60,7 +60,7 @@ In the [Stripe Dashboard](https://dashboard.stripe.com/products), open **Product
 
 > 📘 Free trials and introductory prices
 >
-> Do not configure a trial period or a discount on the Stripe price itself: Purchasely applies them at checkout from a **Promotional Offer** declared on the plan, made of a number of trial days and/or a Stripe **coupon**. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
+> Do not configure a trial period or a discount on the Stripe price itself: Purchasely applies them at checkout from a **Promotional Offer** declared on the plan: a number of trial days for a free trial (no Stripe coupon needed), a Stripe **coupon** for a discount. See [Free trials & intro offers with Stripe](web2app-stripe-intro-offers).
 
 ## Adding billing periods and currencies
 
