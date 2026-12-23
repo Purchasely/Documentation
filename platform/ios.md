@@ -337,7 +337,7 @@ PLYPresentationBuilder
 
 ### Observer Mode
 
-In `.observer` mode, you handle transactions with your own infrastructure. Use the Action Interceptor to capture purchase intents (see below); when you return the success result the SDK calls `synchronize()` automatically so Purchasely can track revenue and analytics.
+In `.observer` mode, you handle transactions with your own infrastructure. Use the Action Interceptor to capture purchase intents (see below); when you return the success result of a purchase, the SDK calls `synchronize()` automatically so Purchasely can track revenue and analytics. After a restore, call `Purchasely.synchronize(success:failure:)` yourself.
 
 ---
 
@@ -398,7 +398,7 @@ The interceptor receives a `PLYInterceptorInfo` (the v6 replacement for `PLYPres
 
 ### Observer Mode with In-House Infrastructure
 
-Intercept the purchase and restore actions to perform them with your own purchase system; when you return the success result the SDK calls `synchronize()` automatically so Purchasely receives the transaction:
+Intercept the purchase and restore actions to perform them with your own purchase system; when you return the success result of a purchase, the SDK calls `synchronize()` automatically so Purchasely receives the transaction. The SDK does not do this after a restore: call `synchronize()` in your restore interceptor, before you return the success result:
 
 ```swift
 Purchasely.interceptAction(.purchase) { info, params, completion in
@@ -419,7 +419,8 @@ Purchasely.interceptAction(.purchase) { info, params, completion in
 
 Purchasely.interceptAction(.restore) { info, params, completion in
     MyPurchaseSystem.restorePurchases()
-    // SDK auto-synchronizes on success in observer mode
+    // The SDK does not synchronize after a restore: call it yourself
+    Purchasely.synchronize(success: { }, failure: { error in })
     completion(.success) // notify the Purchasely paywall the action was handled
 }
 ```
@@ -455,7 +456,8 @@ Purchasely.interceptAction(.purchase) { info, params, completion in
 
 Purchasely.interceptAction(.restore) { info, params, completion in
     Purchases.shared.restorePurchases { customerInfo, error in
-        // SDK auto-synchronizes on success in observer mode
+        // The SDK does not synchronize after a restore: call it yourself
+        Purchasely.synchronize(success: { }, failure: { error in })
         // notify the Purchasely paywall the action was handled
         completion(.success)
     }
@@ -1056,7 +1058,7 @@ Purchasely.setDefaultPresentationDismissHandler { outcome in
 }
 ```
 
-> 📘 In `.observer` mode, when your action interceptor returns the success result for a purchase or restore the SDK calls `Purchasely.synchronize(success:failure:)` automatically.
+> 📘 In `.observer` mode, when your action interceptor returns the success result for a purchase, the SDK calls `Purchasely.synchronize(success:failure:)` automatically. After a restore, call it yourself in your restore interceptor.
 
 ### Supported Deeplink Formats
 

@@ -316,7 +316,7 @@ In `Full` mode the SDK launches the native purchase flow automatically when the 
 
 ### Observer mode
 
-In `Observer` mode you run purchases with your own billing system and use Purchasely for the paywall UI. Intercept `purchase` / `restore` and run your flow; when you acknowledge success the SDK calls `synchronize()` automatically so Purchasely receives the transaction, and close the paywall yourself (Observer mode does not auto-close):
+In `Observer` mode you run purchases with your own billing system and use Purchasely for the paywall UI. Intercept `purchase` / `restore` and run your flow; when you acknowledge the success of a purchase, the SDK calls `synchronize()` automatically so Purchasely receives the transaction. After a restore, the SDK does this on Android only: on iOS, call `synchronize()` in your restore interceptor. Close the paywall yourself (Observer mode does not auto-close):
 
 ```javascript
 Purchasely.interceptAction(Purchasely.PresentationAction.purchase, (info, parameters) => {
@@ -338,7 +338,10 @@ Purchasely.interceptAction(Purchasely.PresentationAction.restore, (info, paramet
     return new Promise((resolve) => {
         MyPurchaseSystem.restore(
             () => {
-                // SDK auto-synchronizes on success in observer mode
+                if (cordova.platformId === 'ios') {
+                    // On iOS, the SDK does not synchronize after a restore: call it yourself
+                    Purchasely.synchronize();
+                }
                 Purchasely.closeAllScreens();
                 resolve(Purchasely.InterceptResult.success);
             },
@@ -350,7 +353,7 @@ Purchasely.interceptAction(Purchasely.PresentationAction.restore, (info, paramet
 
 ### `synchronize` reports completion
 
-In v6, `synchronize` accepts optional success / error callbacks and resolves when the native synchronization completes (the v5 fire-and-forget behavior is gone). Calling `Purchasely.synchronize()` with no arguments still works. Call this manually for transactions completed outside the interceptor (the SDK already auto-syncs when you acknowledge success for a purchase or restore in observer mode).
+In v6, `synchronize` accepts optional success / error callbacks and resolves when the native synchronization completes (the v5 fire-and-forget behavior is gone). Calling `Purchasely.synchronize()` with no arguments still works. Call this manually for transactions completed outside the interceptor, and in your restore interceptor on iOS. In observer mode, the SDK synchronizes for you after a purchase, and after a restore on Android only.
 
 ```javascript
 Purchasely.synchronize(
@@ -682,7 +685,7 @@ Each call replaces the full list of refused purposes. Pass every refused purpose
 |---------|-------|
 | `SDK not configured` | Call `Purchasely.start(...)` before any other SDK method. |
 | Purchases do not validate / paywall does not auto-close after purchase | You are likely in the new default `Observer` mode. Pass `Purchasely.RunningMode.full`. |
-| Observer purchase does not update access | The SDK auto-syncs when you acknowledge success for a purchase or restore in the interceptor. Call `Purchasely.synchronize()` manually only for purchases completed outside the interceptor. |
+| Observer purchase does not update access | The SDK auto-syncs after a purchase, and after a restore on Android only, when your interceptor returns the success result. Call `Purchasely.synchronize()` manually in your restore interceptor on iOS, and for purchases completed outside the interceptor. |
 | Purchases not working on Android | Install `@purchasely/cordova-plugin-purchasely-google` and keep every `io.purchasely:*` dependency on the same version. |
 | Paywall not displaying | Verify the placement exists in the Console, the SDK is initialized, and the device has network access. |
 | Deeplink does nothing | Ensure `Purchasely.allowDeeplink(true)` and that you forward the URL with `handleDeeplink(...)`. |

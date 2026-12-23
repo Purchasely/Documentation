@@ -398,7 +398,10 @@ await Purchasely.interceptAction(
   (info, payload) async {
     try {
       await MyPurchaseSystem.restoreAllPurchases();
-      // SDK auto-synchronizes on success in observer mode
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        // On iOS, the SDK does not synchronize after a restore: call it yourself
+        Purchasely.synchronize().then((_) {}, onError: (e) => print(e));
+      }
       await info.presentation?.close();
       return PLYInterceptResult.success;
     } catch (e) {
@@ -409,7 +412,7 @@ await Purchasely.interceptAction(
 );
 ```
 
-> 📘 `synchronize()` now reports completion. The 6.0 native SDKs expose success/error callbacks on `synchronize()`. The Dart `Purchasely.synchronize()` keeps its `Future<void>` signature but now **resolves when the synchronization actually completes** and **throws a `PlatformException` on failure**. `await` it (and optionally `try/catch`) before chaining a follow-up presentation that targets subscribers. Call this manually for transactions completed outside the interceptor (the SDK already auto-syncs when an interceptor returns the success result for a purchase or restore in observer mode).
+> 📘 `synchronize()` now reports completion. The 6.0 native SDKs expose success/error callbacks on `synchronize()`. The Dart `Purchasely.synchronize()` keeps its `Future<void>` signature but now **resolves when the synchronization actually completes** and **throws a `PlatformException` on failure**. `await` it (and optionally `try/catch`) before chaining a follow-up presentation that targets subscribers. Call this manually for transactions completed outside the interceptor, and in your restore interceptor on iOS. In observer mode, the SDK synchronizes for you after a purchase, and after a restore on Android only.
 
 ---
 
@@ -921,7 +924,7 @@ Expanded(
    - The SDK is properly initialized (the `start()` future returned `true`)
    - You have an active internet connection
 
-5. **Observer purchase does not update access**: The SDK auto-syncs when your interceptor returns the success result for a purchase or restore. Call `await Purchasely.synchronize()` manually only for purchases completed outside the interceptor.
+5. **Observer purchase does not update access**: The SDK auto-syncs after a purchase, and after a restore on Android only, when your interceptor returns the success result. Call `await Purchasely.synchronize()` manually in your restore interceptor on iOS, and for purchases completed outside the interceptor.
 
 6. **iOS build issues**: Ensure that **Minimum Deployments** of the `Runner` target is at least **13.4**, and that Swift Package Manager is on (`flutter config --enable-swift-package-manager`).
 
