@@ -235,6 +235,8 @@ Purchasely.interceptAction(.purchase) { [weak self] info, params, completion in
 
 Purchasely.interceptAction(.restore) { info, params, completion in
 	Purchases.shared.restorePurchases { customerInfo, error in
+	    // On iOS, the SDK does not synchronize after a restore: call it yourself
+	    Purchasely.synchronize(success: { }, failure: { error in })
 	    //stop process on Purchasely side
 	    completion(.success)
 	}
@@ -276,7 +278,7 @@ Purchasely.interceptAction<PLYPresentationAction.Restore> { info, _ ->
     // restore purchases with RevenueCat
     Purchases.sharedInstance.restorePurchases(::showError) { customerInfo ->
         //... check customerInfo to see if entitlement is now active
-        // SDK auto-synchronizes on success in observer mode
+        // On Android, the SDK also synchronizes after a restore
     }
     //stop process on Purchasely side
     PLYInterceptResult.SUCCESS
@@ -320,7 +322,10 @@ Purchasely.interceptAction('restore', async (info, payload) => {
   try {
     await Purchases.restorePurchases();
     // ... check restored customerInfo to see if entitlement is now active
-    // SDK auto-synchronizes on success in observer mode
+    if (Platform.OS === 'ios') {
+      // On iOS, the SDK does not synchronize after a restore: call it yourself
+      Purchasely.synchronize().catch((e) => console.warn(e));
+    }
     return 'success';
   } catch (e) {
     return 'failed';
@@ -365,7 +370,10 @@ await Purchasely.interceptAction(
     try {
       PurchaserInfo restoredInfo = await Purchases.restoreTransactions();
       // ... check restored purchaserInfo to see if entitlement is now active
-      // SDK auto-synchronizes on success in observer mode
+      if (Platform.isIOS) {
+        // On iOS, the SDK does not synchronize after a restore: call it yourself
+        Purchasely.synchronize().then((_) {}, onError: (e) => print(e));
+      }
       return PLYInterceptResult.success;
     } on PlatformException catch (e) {
       // Error restoring purchases
@@ -396,7 +404,10 @@ Purchasely.interceptAction(Purchasely.PresentationAction.purchase, async (info, 
 Purchasely.interceptAction(Purchasely.PresentationAction.restore, async (info, parameters) => {
   try {
     await Purchases.restoreTransactions();
-    // SDK auto-synchronizes on success in observer mode
+    if (cordova.platformId === 'ios') {
+      // On iOS, the SDK does not synchronize after a restore: call it yourself
+      Purchasely.synchronize();
+    }
     return Purchasely.InterceptResult.success;
   } catch (e) {
     return Purchasely.InterceptResult.failed;
@@ -406,9 +417,15 @@ Purchasely.interceptAction(Purchasely.PresentationAction.restore, async (info, p
 
 <br />
 
-> 🚧 Synchroniztation
+> 🚧 Synchronization
 >
-> When **a purchase or a restoration** is made with your current flow, return a success result from the action interceptor. The SDK then synchronizes automatically so that new transactions are [caught](https://docs.purchasely.com/quick-start-1/sdk-configuration/observer-mode#4-sync-your-purchases-android-only) by our SDK (but not processed) — you no longer need to call `Purchasely.synchronize()` yourself in the interceptor success path.
+> In observer mode, Purchasely must receive each transaction that RevenueCat makes. Purchasely records it, but does not process it.
+>
+> * **Purchase**: return `success` from the interceptor. The SDK then calls `synchronize()` for you, on iOS and on Android.
+> * **Restore on Android**: return `success`. The SDK calls `synchronize()` for you.
+> * **Restore on iOS**: the SDK does not call `synchronize()`. Call `Purchasely.synchronize()` in your restore interceptor, before you return `success`. This also applies to React Native, Flutter and Cordova apps on iOS.
+>
+> Refer to [Process transactions with the action interceptor](process-transactions-with-paywall-action-interceptor#restore).
 
 # Data processing
 
