@@ -33,4 +33,12 @@ The other mode available with the Purchasely SDK is the `observer` mode.\
 
 # Architecture diagram full mode
 
-<Image align="center" className="border" border={true} src="https://files.readme.io/7a061ad6985b462d2a80d8ecfc5a2432445e71ba48d4c64dcf055323a1274b45-full_mode.png" />
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#full-mode"
+  title="How Full mode works"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
