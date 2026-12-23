@@ -134,7 +134,7 @@ For React Native, Flutter, and Cordova: the main SDK does NOT include Google Pla
 | Android | Kotlin/Java | `io.purchasely:core` (Maven) |
 | React Native | JavaScript/TypeScript | `react-native-purchasely` (npm) |
 | Flutter | Dart | `purchasely_flutter` (pub.dev) |
-| Cordova | JavaScript | `cordova-plugin-purchasely` |
+| Cordova | JavaScript | `@purchasely/cordova-plugin-purchasely` |
 
 ### SDK Version Naming
 
@@ -148,7 +148,7 @@ Current major version: **6.x** (6.4.0 on iOS and Android, 6.3.0 on React Native,
 ### Minimum Requirements
 
 - **iOS**: Check `{user.sdk_ios_minimum_version}` in docs
-- **Android**: minSdkVersion 23, compileSdkVersion 34, Kotlin 2.+, Gradle 8.+
+- **Android**: minSdkVersion 23, compileSdkVersion 36, Kotlin 2.+, Gradle 8.+
 
 ---
 
@@ -257,7 +257,7 @@ Two ways to manage:
 - Offer Codes
 
 ### Google Play Store
-- Billing v4, v5, v6, v7
+- Google Play Billing (see `platform/android.md` for the version)
 - Developer-determined offers
 - Promo codes
 
