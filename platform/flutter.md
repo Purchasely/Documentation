@@ -412,7 +412,7 @@ await Purchasely.interceptAction(
 );
 ```
 
-> 📘 `synchronize()` now reports completion. The 6.0 native SDKs expose success/error callbacks on `synchronize()`. The Dart `Purchasely.synchronize()` keeps its `Future<void>` signature but now **resolves when the synchronization actually completes** and **throws a `PlatformException` on failure**. `await` it (and optionally `try/catch`) before chaining a follow-up presentation that targets subscribers. Call this manually for transactions completed outside the interceptor, and in your restore interceptor on iOS. In observer mode, the SDK synchronizes for you after a purchase, and after a restore on Android only.
+> 📘 `synchronize()` now reports completion. The 6.0 native SDKs expose success/error callbacks on `synchronize()`. The Dart `Purchasely.synchronize()` returns a `Future<bool>` that **resolves with `true` when the synchronization actually completes** and **throws a `PlatformException` on failure**. `await` it (and optionally `try/catch`) before chaining a follow-up presentation that targets subscribers. Call this manually for transactions completed outside the interceptor, and in your restore interceptor on iOS. In observer mode, the SDK synchronizes for you after a purchase, and after a restore on Android only.
 
 ---
 

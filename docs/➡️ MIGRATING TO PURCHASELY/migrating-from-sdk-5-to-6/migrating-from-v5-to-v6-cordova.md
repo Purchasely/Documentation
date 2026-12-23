@@ -385,7 +385,7 @@ A few builder-parity features that ship on React Native and/or Flutter are **not
 * **Inline `PLYPresentationView`** — not available on Cordova. There is no declarative native view through a WebView plugin the way RN/Flutter expose one.
 * **Style modifiers `.progressColor()` / `.displayCloseButton()` / `.displayBackButton()`** — not wired on the Cordova presentation builder. Only `.backgroundColor()` is.
 * **`automaticDeeplinkHandling`** (an Android-only `start()` option on other platforms) — not exposed on Cordova.
-* **BYOS `clientPresentationDisplayed` / `clientPresentationClosed`** — not available on Cordova.
+* **[BYOS](byos)**: the SDK cannot show a Custom Screen of your app inside a Flow on Cordova. To report a screen that your app shows itself, call `clientPresentationDisplayed` and `clientPresentationClosed` (SDK 6.3.0 and later).
 * **Event transport** — Cordova uses `cordova.exec` keep-alive callbacks rather than a `NativeEventEmitter`; the event/outcome payload *shapes* match RN/Flutter, only the transport differs.
 
 ***

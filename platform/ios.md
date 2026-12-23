@@ -388,7 +388,7 @@ The interceptor receives a `PLYInterceptorInfo` (the v6 replacement for `PLYPres
 
 | Property | Description |
 |----------|-------------|
-| `info.presentation?.id` | The presentation id |
+| `info.presentation?.screenId` | The presentation id |
 | `info.presentation?.placementId` | The placement id |
 | `info.presentation?.audienceId` | The audience id |
 | `info.presentation?.abTestId` / `…abTestVariantId` | A/B test identifiers |

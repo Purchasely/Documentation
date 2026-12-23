@@ -546,7 +546,7 @@ These are pure renames — same shapes, same behavior. **No deprecated aliases a
 
 ```swift
 let mode: PLYDisplayMode = .modal(dismissible: false)
-print(info.presentation?.id ?? "-")
+print(info.presentation?.screenId ?? "-")
 let t = presentation.displayMode
 PLYPresentationBuilder.forPlacementId("onboarding").onClose { /* … */ }
 ```
