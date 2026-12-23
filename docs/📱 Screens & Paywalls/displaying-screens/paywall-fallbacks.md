@@ -17,7 +17,7 @@ Purchasely has fallback mechanisms on the server side. The SDK does not have an 
 | Situation | What Purchasely does | What your app does |
 | --- | --- | --- |
 | No audience of the placement matches the user | Sends the default Screen of the placement | Display it |
-| The placement has no default Screen | Sends the default paywall of the app | Display it |
+| The user gets [None](displaying-screens-placements#show-nothing-none), or the placement has no default Screen | Sends a presentation of the type `deactivated`, without a Screen | Display nothing |
 | An error occurs on the server while it selects the Screen | Sends the default Screen of the placement, with the type `fallback` | Display it |
 | The SDK version of the user cannot show the Screen | Sends the fallback Screen for this SDK version | Display it |
 | The device cannot reach Purchasely (no network, timeout, outage) | Nothing: the SDK returns an error | Show your own native paywall, or skip the paywall |
@@ -30,9 +30,9 @@ When the SDK requests a Screen for a placement, the server selects the Screen in
 
 1. The Screen of the first audience of the placement that matches the user (or a variant of the A/B test of this audience).
 2. If no audience matches: the **Default screen or flow** of the placement.
-3. If the placement has no default Screen: the **Default paywall** of the app, in **App settings**.
+3. If the default Screen is **None** or is not set: no Screen. The SDK receives a presentation of the type `deactivated`.
 
-If you set the default Screen of the placement to **None**, the SDK receives a presentation of the type `deactivated`. Display nothing in this case.
+You can also set an audience to **None**. If this audience is the first that matches the user, the SDK also receives the type `deactivated`. Refer to [Show nothing: None](displaying-screens-placements#show-nothing-none).
 
 If an error occurs on the server while it selects the Screen, the server sends the default Screen of the placement. The presentation then has the type `fallback`. Display it as a normal Screen.
 
