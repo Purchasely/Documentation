@@ -17,6 +17,7 @@ This version also adds text fields, gives your app the history of the campaigns 
 - Text fields, with a format check, saved in a custom user attribute
 - `ply_campaigns`: the campaigns that served the user, in one built-in attribute
 - `EXPERIMENT_EXPOSED` for each step of a flow
+- Custom Screens on React Native and Flutter
 
 ***
 
@@ -24,13 +25,13 @@ This version also adds text fields, gives your app the history of the campaigns 
 
 Detailed changelogs are available on each platform's GitHub repository:
 
-| Platform         | SDK Version                                                        |
-| :--------------- | :----------------------------------------------------------------- |
-| **iOS**          | [6.4.0](https://github.com/Purchasely/Purchasely-iOS/releases)     |
-| **Android**      | [6.4.0](https://github.com/Purchasely/Purchasely-Android/releases) |
-| **Flutter**      | Coming soon                                                        |
-| **React Native** | Coming soon                                                        |
-| **Cordova**      | Coming soon                                                        |
+| Platform         | SDK Version                                                            |
+| :--------------- | :--------------------------------------------------------------------- |
+| **iOS**          | [6.4.0](https://github.com/Purchasely/Purchasely-iOS/releases)         |
+| **Android**      | [6.4.0](https://github.com/Purchasely/Purchasely-Android/releases)     |
+| **Flutter**      | [6.4.0](https://github.com/Purchasely/Purchasely-Flutter/releases)     |
+| **React Native** | [6.4.0](https://github.com/Purchasely/Purchasely-ReactNative/releases) |
+| **Cordova**      | [6.4.0](https://github.com/Purchasely/Purchasely-Cordova/releases)     |
 
 ***
 
@@ -73,6 +74,8 @@ Put text fields, switches and choices in one form with a submit button. When the
 
 The SDK calls your app on the main thread. It keeps the listener until you remove it: `Purchasely.setFormDelegate(nil)` on iOS, `Purchasely.formListener = null` on Android.
 
+React Native, Flutter and Cordova have the same listener: `Purchasely.addFormListener` on React Native and Cordova, `Purchasely.setFormListener` on Flutter. See [Receive form values in your app](doc:receiving-form-values).
+
 New page: [Forms](doc:forms)
 
 ## ⌨️ Text Fields
@@ -104,10 +107,17 @@ In a flow, the SDK now sends `EXPERIMENT_EXPOSED` for each step, with the varian
 
 Reference: [Campaign SDK implementation](doc:campaigns-implementation#campaign-experiments)
 
+## 🧩 Custom Screens on React Native and Flutter
+
+Show a screen of your app, for example a login, inside a flow. It was available on iOS and Android only. You give the SDK one React component or one Dart entrypoint, with `Purchasely.setCustomScreenProvider`, and it shows your screen at the correct step of the flow.
+
+Reference: [BYOS implementation guide](doc:byos-implementation)
+
 ***
 
 # ⚠️ Behavior Changes
 
+- **Flutter and Cordova: Swift Package Manager is required on iOS.** CocoaPods has accepted no new version since December 2, 2026. Flutter uses Swift Package Manager by default from version 3.44. On an older version, run `flutter config --enable-swift-package-manager`. On Cordova, use `cordova-ios` 8 or later.
 - **`userLogin` with another user logs the first user out.** When a user is logged in and your app calls `userLogin` with another user, the SDK sends `USER_LOGGED_OUT`, then `USER_LOGGED_IN`, and clears the user attributes of the first user. Set the attributes of the new user after `userLogin`.
 - **The answers given in a Screen follow the personalization consent.** The SDK no longer saves them as user attributes when the user refuses this purpose. This applies to forms, text fields, choices, surveys and quizzes.
 - **iOS: the purchase result is correct when the Screen closes later.** `onDismissed` gives `PURCHASED` or `RESTORED`, also when another Screen was opened after the purchase. Before, it could give `CANCELLED`.
