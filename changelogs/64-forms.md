@@ -30,8 +30,10 @@ Detailed changelogs are available on each platform's GitHub repository:
 | **iOS**          | [6.4.0](https://github.com/Purchasely/Purchasely-iOS/releases)         |
 | **Android**      | [6.4.0](https://github.com/Purchasely/Purchasely-Android/releases)     |
 | **Flutter**      | [6.4.0](https://github.com/Purchasely/Purchasely-Flutter/releases)     |
-| **React Native** | [6.4.0](https://github.com/Purchasely/Purchasely-ReactNative/releases) |
+| **React Native** | [6.4.1](https://github.com/Purchasely/Purchasely-ReactNative/releases) |
 | **Cordova**      | [6.4.0](https://github.com/Purchasely/Purchasely-Cordova/releases)     |
+
+**React Native 0.89:** use version 6.4.1 of all the Purchasely packages. With version 6.4.0, an iOS app that uses React Native 0.89 does not compile. You have no code to change.
 
 ***
 
