@@ -11,12 +11,12 @@ Placements can be configured in the section [Placements of the Purchasely Consol
 
 <br />
 
-The main benefits of leveraging Placements is that:
+The main benefits of Placements are:
 
 * they allow you to change the In-App Experience associated with the Placement directly from the Purchasely Console, in no-code and without needing an app release
 
   <Image align="center" className="border" border={true} src="https://files.readme.io/53183c4c7aadea70fb77f55d1e619e5d0462a9a3d30f6a4b41f6c42cec6d0e91-placement.gif" />
-* the also let you map different Audiences with different In-App Experiences
+* they also let you map different Audiences with different In-App Experiences
 
   <Image align="center" className="border" border={true} src="https://files.readme.io/c754feadb7af91aa1c8c2bc29503011ef38d282fbfd4f5c3ef5065257a139a56-audience-placement.gif" />
 * they can be prioritized to manage overlaps

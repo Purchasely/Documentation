@@ -1,8 +1,8 @@
 ---
 title: Using Placements to display Screens & Paywalls
 excerpt: >-
-  This section describes how to use and implement Placements inside your
-  application
+  How a Placement selects what each user sees, how to show nothing with None,
+  and how to call a Placement from your application
 deprecated: false
 hidden: false
 metadata:
@@ -20,16 +20,26 @@ next:
 
 <PlacementOverview />
 
-Placements are a core principle of the Purchasely platform. To use our [Audience](segmenting-your-user-base) and [A/B tests](ab-tests) features, you need to use Placements.
+<br />
 
-Placements are also useful for a common use case: changing the Screen to display by default at any time.\
-By calling a Placement from your application, you never have to change your code afterwards as any Screen, audience, or A/B test that you apply to that Placement will be live right away. You can also "disable" it by setting no Screen for a specific Audience or for the entire Placement.
+A Placement connects your app and the Purchasely Console:
 
-<Image align="center" className="border" border={true} src="https://files.readme.io/581b709-SCR-20240620-oatg.png" />
+* **Your app** calls the Placement with its ID, at one moment of the user journey.
+* **The Console** sets what each user sees at this moment: a Screen, a [Flow](flows), or [nothing](#show-nothing-none).
 
-## Example with New Yorker application
+```mermaid
+flowchart LR
+  A["Your app<br/>calls the Placement"] --> B["Purchasely<br/>selects the experience<br/>for this user"]
+  B --> C["A Screen"]
+  B --> D["A Flow"]
+  B --> E["Nothing<br/>None"]
+```
 
-Let's take the example of the New Yorker app, which has many triggers to display paywalls.
+After your app calls a Placement, you can change its Screen, its [audiences](audiences), its [A/B tests](ab-tests) and its [campaigns](campaign-configuration) in the Console. You do not change your code, and you do not release a new version of your app.
+
+## Example with the New Yorker application
+
+The New Yorker app displays paywalls at many moments of the user journey.
 
 <Image align="center" className="border" border={true} src="https://files.readme.io/84f38f1-Paywalls_image.avif" />
 
@@ -37,7 +47,7 @@ Let's take the example of the New Yorker app, which has many triggers to display
 
 <Image align="center" className="border" border={true} src="https://files.readme.io/6c9ba6f-Paywalls_presentation.avif" />
 
-For this specific case the New Yorker should create 5 Placements:
+This app needs 5 Placements, one for each moment:
 
 * App launch
 * Nav bar
@@ -45,37 +55,199 @@ For this specific case the New Yorker should create 5 Placements:
 * Toaster
 * Settings
 
+<br />
+
+# What each user sees
+
+In the Console, each row of a Placement associates an audience with a Screen, a Flow or None. The last row applies to all the other users. Its name is **Everyone else**, or **Everyone** when the Placement has no audience.
+
+When your app calls the Placement, Purchasely selects one experience in this order:
+
+```mermaid
+flowchart TD
+  A["Your app calls the Placement"] --> B{"Does a campaign<br/>apply to this user?"}
+  B -->|"Yes"| C["The experience<br/>of the campaign"]
+  B -->|"No"| D{"Does the user match<br/>an audience?"}
+  D -->|"Yes"| E["The experience of the first<br/>audience that matches"]
+  D -->|"No"| F["The experience of<br/>Everyone else"]
+```
+
+1. **Campaigns.** A [campaign](campaign-configuration) that runs on this Placement has priority over the rows of the Placement.
+2. **Audiences.** Purchasely reads the audiences from the top (priority 1) to the bottom. Only the first audience that matches the user applies.
+3. **Everyone else.** This row applies when no audience matches the user.
+
+If an [A/B test](ab-tests) runs on the row that applies, the user sees a variant of the A/B test and not the Screen of the row.
+
+<br />
+
+# Show nothing: None
+
+Set a row to **None** to display no Screen to its users. Your app continues to call the Placement, and Purchasely answers that there is nothing to display. The Console shows an orange **NONE** badge on this row.
+
+| Your goal | Audience row | Everyone else |
+| :-- | :-- | :-- |
+| Do not show a paywall to your subscribers | Subscribers: **None** | Your paywall |
+| Show an offer to one audience only | This audience: your offer | **None** |
+| Turn off the Placement for all users | Remove the audiences, or set each one to **None** | **None** |
+
+A Placement that you create without a Screen or a Flow is also set to None.
+
+## Set an audience to None
+
+1. In the Console, open **Placements** and find your Placement.
+2. Click **Customize for an Audience** and select the audience. If the audience is already in the Placement, open the menu of its row and click **Edit**.
+3. In **In-app experience**, open the list of Screens and select **None**, at the top of the list.
+4. If the Console shows **Next**, click it and set the priority of the audience.
+5. Click **Publish**.
+
+## Set Everyone else to None
+
+1. Open the menu of the **Everyone else** (or **Everyone**) row and click **Edit**.
+2. In **Default screen or flow**, open the list and select **None**.
+3. Click **Save**.
+
+> 🚧 None is different from an audience that you remove
+>
+> * **None**: Purchasely stops at this row. The users of this audience see nothing.
+> * **Audience removed**: Purchasely reads the next rows. The users of this audience can see the Screen of a different audience, or the Screen of **Everyone else**.
+
+## What your app receives
+
+When the user gets None, Purchasely returns a presentation of the type `deactivated`. This is not an error.
+
+```mermaid
+flowchart TD
+  A["Your app calls the Placement"] --> B{"Type of the<br/>presentation"}
+  B -->|"normal, fallback"| C["The Screen or<br/>the Flow opens"]
+  B -->|"deactivated"| D["Nothing opens"]
+  B -->|"client"| E["Your own Screen"]
+  C --> F["The user closes it"]
+  E --> F
+  D --> G["Your app continues"]
+  F --> G
+```
+
+| Your app uses | Result with None |
+| :-- | :-- |
+| `display()` | Nothing opens and there is no error. If you set `onDismissed`, it receives an outcome without a purchase. |
+| `preload()` | You receive a presentation of the type `deactivated`. |
+| A [deeplink](#deeplinks) to the Placement | Nothing opens. |
+
+> 📘 SDK version
+>
+> `display()` has this behavior from SDK 6.3.0. With an older version, call `preload()` and do not call `display()` when the type is `deactivated`.
+
+**If the Placement protects a premium feature**, no Screen does not mean that the user has access. Read the type of the presentation, then decide in your app if the user can continue.
+
+```swift Swift
+PLYPresentationBuilder
+    .forPlacementId("<<default_placement>>")
+    .build()
+    .preload { presentation, error in
+        guard let presentation = presentation, error == nil else {
+            // No network or error: show your own paywall, or continue
+            return
+        }
+
+        // With None, display() opens nothing
+        presentation.display(from: self)
+
+        if presentation.type == .deactivated {
+            // The user sees no Screen: continue the flow of your app
+        }
+    }
+```
+```kotlin Kotlin
+PLYPresentation {
+  placementId("<<default_placement>>")
+}.preload { presentation, error ->
+  if (error != null || presentation == null) {
+    // No network or error: show your own paywall, or continue
+    return@preload
+  }
+
+  // With None, display() opens nothing
+  presentation.display(context)
+
+  if (presentation.type == PLYPresentationType.DEACTIVATED) {
+    // The user sees no Screen: continue the flow of your app
+  }
+}
+```
+```typescript React Native
+try {
+  const request = Purchasely.presentation.placement('<<default_placement>>').build();
+  const presentation = await request.preload();
+
+  // With None, display() opens nothing
+  await request.display();
+
+  if (presentation.type === PLYPresentationType.DEACTIVATED) {
+    // The user sees no Screen: continue the flow of your app
+  }
+} catch (e) {
+  // No network or error: show your own paywall, or continue
+}
+```
+```dart Flutter
+try {
+  final request = PLYPresentationBuilder.placement('<<default_placement>>').build();
+  final presentation = await request.preload();
+
+  // With None, display() opens nothing
+  await request.display();
+
+  if (presentation.type == PLYPresentationType.deactivated) {
+    // The user sees no Screen: continue the flow of your app
+  }
+} catch (e) {
+  // No network or error: show your own paywall, or continue
+}
+```
+```javascript Cordova
+try {
+  const request = Purchasely.presentation.placement('<<default_placement>>').build();
+  const presentation = await request.preload();
+
+  // With None, display() opens nothing
+  await request.display();
+
+  if (presentation.type === Purchasely.PresentationType.deactivated) {
+    // The user sees no Screen: continue the flow of your app
+  }
+} catch (e) {
+  // No network or error: show your own paywall, or continue
+}
+```
+
+Call `display()` also when the type is `deactivated`. When a [campaign with an A/B test](campaigns-implementation) gives None to the user, this call tells Purchasely that the user reached this step. If you show the Screen in an inline view, refer to [Inline view of a deactivated presentation](campaigns-implementation#inline-view-of-a-deactivated-presentation).
+
+<br />
+
 # Implementation
+
+| Method | Use it to |
+| :-- | :-- |
+| [Direct call](#direct-call) | Load and open the Screen with one call. |
+| [Pre-fetching](pre-fetching) | Load the Screen before the user needs it, then open it without a delay. |
+| [Nested view](nesting-views) | Show the Screen inside one of your own screens. |
+| [Deeplinks](#deeplinks) | Open the Placement from a push notification, an email or an SMS. |
 
 ## Direct call
 
-In one line of code in your application, you can retrieve the UIViewController (iOS) / View (Android) to display it. It will be displayed automatically with our <Glossary>bridge sdk</Glossary>, unless you want to use a [nested view](nesting-views).
+The SDK loads the Screen of the Placement, then opens it.
 
 ```swift Swift
-let placementId = "<<default_placement>>"
-// The SDK fetches the Screen and presents it for you
-PLYPresentationBuilder.forPlacementId(placementId).build().display(completion: nil)
+PLYPresentationBuilder
+    .forPlacementId("<<default_placement>>")
+    .build()
+    .display(completion: nil)
 ```
 ```kotlin Kotlin
-// Retrieve the view to display in your layout hierarchy
 PLYPresentation {
   placementId("<<default_placement>>")
-  onCloseRequested {
-    // remove view from layout hierarchy
-  }
-}.preload { loaded, error ->
-  if (error != null || loaded == null) return@preload
-
-  val presentationView = loaded.buildView(context) { outcome ->
-    when (outcome.purchaseResult) {
-      PLYPurchaseResult.PURCHASED -> Log.d("Purchasely", "User purchased ${outcome.plan?.name}")
-      PLYPurchaseResult.CANCELLED -> Log.d("Purchasely", "User cancelled purchased")
-      PLYPurchaseResult.RESTORED -> Log.d("Purchasely", "User restored ${outcome.plan?.name}")
-      null -> {}
-    }
-  }
-
-  // Add presentationView to your layout hierarchy
+}.display(context) { outcome ->
+  // The Screen is closed, or the Placement is set to None
 }
 ```
 ```typescript React Native
@@ -84,21 +256,30 @@ await Purchasely.presentation
     .build()
     .display();
 ```
-```typescript Flutter
+```dart Flutter
 await PLYPresentationBuilder.placement('<<default_placement>>').build().display();
 ```
 ```javascript Cordova
-Purchasely.presentPresentationForPlacement('<<default_placement>>');
+await Purchasely.presentation
+    .placement('<<default_placement>>')
+    .build()
+    .display();
 ```
+
+To know if the user purchased, restored or closed the Screen, refer to [Handling the presentation result](handling-presentation-result).
 
 ## Deeplinks
 
-Placements can also be shown directly from a deeplink if the [related implementation](deeplinks-management) has been completed.\
-A deeplink for a Placement can be copied directly from the console in the Placements section and should look like this:\
+A deeplink can open a Placement if your app has the [related implementation](deeplinks-management). Copy the deeplink of a Placement from the **Placements** section of the Console. It has this format:
+
 `yourapp://ply/placements/{placement_id}`
 
 <Image align="center" className="border" border={true} src="https://files.readme.io/6f2715c-SCR-20240620-papo.png" />
 
-# Limitations
+<br />
 
-<LimitationsSynchronousDisplay />
+# Good to know
+
+* **Do not change the ID of a Placement that a published version of your app uses.** If the ID that your app calls does not exist in the Console, Purchasely answers with the default Placement of your app.
+* **The Screen comes from the network.** With a direct call, the Screen opens after the server answers. To prevent this delay, use [pre-fetching](pre-fetching).
+* **Without a network, the SDK returns an error and shows nothing.** Refer to [No network: show your own paywall](paywall-fallbacks#no-network-show-your-own-paywall).
