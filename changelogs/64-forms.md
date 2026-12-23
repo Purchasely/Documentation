@@ -135,6 +135,7 @@ References: [User identification](doc:user-identification) and [Privacy settings
 
 ## ⚠️ Action Required
 
+- If you install the SDK with CocoaPods, move to Swift Package Manager. CocoaPods has accepted no new version since December 2, 2026, so 6.3.0 is the last version there. See [Install the iOS SDK](doc:installation-swift).
 - Set the attributes of a new user after `userLogin`, not before.
 - A custom Lottie bridge must accept `file://` URLs. A bridge that uses `LottieAnimationView(url:)` works as is. We recommend that you remove `animationCache: nil` from your bridge.
 - A `switch` over `PLYEventProperty` or `Purchasely.PLYAttribute` without a `default` must handle the new cases `componentName` and `pianoVisitorId`.
