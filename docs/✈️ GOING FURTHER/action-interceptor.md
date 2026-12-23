@@ -30,7 +30,7 @@ Every interceptor **must return a result** telling the SDK how your app handled 
 
 | Result | iOS (Swift) | Android (Kotlin) | React Native | Flutter | What the SDK does |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`SUCCESS`** | `completion(.success)` | `PLYInterceptResult.SUCCESS` | `return 'success'` | `PLYInterceptResult.success` | Your app handled the action. The SDK marks it done and **moves on to the next action** in the chain. For `purchase` / `restore` in `observer` mode, the SDK also **synchronizes the transaction automatically** — no `synchronize()` call needed. |
+| **`SUCCESS`** | `completion(.success)` | `PLYInterceptResult.SUCCESS` | `return 'success'` | `PLYInterceptResult.success` | Your app handled the action. The SDK marks it done and **moves on to the next action** in the chain. In `observer` mode, the SDK also **synchronizes the transaction automatically** after a `purchase`, and after a `restore` on Android only. On iOS, [call `synchronize()` yourself after a restore](process-transactions-with-paywall-action-interceptor#restore). |
 | **`FAILED`** | `completion(.failed)` | `PLYInterceptResult.FAILED` | `return 'failed'` | `PLYInterceptResult.failed` | Your app tried but failed. The SDK **stops the chain** (e.g. it won't open a screen after a failed purchase) and the button stops its loading state. |
 | **`NOT_HANDLED`** | `completion(.notHandled)` | `PLYInterceptResult.NOT_HANDLED` | `return 'notHandled'` | `PLYInterceptResult.notHandled` | Your app declines to handle this occurrence. The SDK **performs the default action itself** (triggers the native purchase flow, opens the login screen, navigates…). Exception: in `observer` mode Purchasely never processes `purchase` / `restore`, so `NOT_HANDLED` on those does nothing. |
 
@@ -42,9 +42,14 @@ Every interceptor **must return a result** telling the SDK how your app handled 
 >
 > Cordova exposes the same three results as `Purchasely.InterceptResult.success` / `.failed` / `.notHandled`. Return one of them from your `interceptAction` handler — there is no separate "process action" step.
 
-> 📘 `synchronize()` is only needed outside the interceptor
+> 📘 When to call `synchronize()` yourself
 >
-> In `observer` mode, returning `SUCCESS` on `purchase` / `restore` already triggers synchronization. Call `Purchasely.synchronize()` yourself **only** for transactions completed outside the paywall action interceptor — for example a purchase made in your own store screen or [BYOS](byos-implementation). See [observer — using the Action Interceptor](process-transactions-with-paywall-action-interceptor).
+> In `observer` mode, when you return `SUCCESS`, the SDK synchronizes after a `purchase` (iOS and Android) and after a `restore` on Android. Call `Purchasely.synchronize()` yourself in these two cases:
+>
+> * **A restore on iOS**: call it in your restore interceptor, before you return `SUCCESS`. This also applies to React Native, Flutter and Cordova apps on iOS.
+> * **A transaction completed outside the paywall action interceptor**: for example a purchase made in your own store screen or [BYOS](byos-implementation).
+>
+> See [observer mode: using the Action Interceptor](process-transactions-with-paywall-action-interceptor).
 
 # Chaining several actions on one component
 

@@ -172,7 +172,7 @@ Yes. **Every interceptor must return a result** telling the SDK how your app han
 
 | Result        | Effect                                                                                                      |
 | :------------ | :---------------------------------------------------------------------------------------------------------- |
-| `SUCCESS`     | The action succeeded. The chain continues to the next action on that button. In Observer mode, `purchase` and `restore` also trigger synchronization automatically. |
+| `SUCCESS`     | The action succeeded. The chain continues to the next action on that button. In Observer mode, the SDK also calls `synchronize()` after a `purchase`, and after a `restore` on Android only. On iOS, [call it yourself after a restore](process-transactions-with-paywall-action-interceptor#restore). |
 | `FAILED`      | Stops the chain, the remaining actions are skipped, and the button leaves its loading state.                  |
 | `NOT_HANDLED` | You did not handle it — the SDK performs its own default behavior for that action.                            |
 
@@ -250,7 +250,9 @@ Less often than most integrations assume.
 
 | Situation                                                                        | What to do                                                                          |
 | :------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| Purchase or restore made **through the paywall**, bridged via the interceptor      | **Nothing.** Returning the success result already triggers synchronization for you.  |
+| Purchase made **through the paywall**, bridged via the interceptor                 | **Nothing.** Returning the success result already triggers synchronization for you.  |
+| Restore made **through the paywall**, on Android                                   | **Nothing.** Returning the success result already triggers synchronization for you.  |
+| Restore made **through the paywall**, on iOS (also with React Native, Flutter and Cordova) | Call `Purchasely.synchronize()` in your [restore interceptor](process-transactions-with-paywall-action-interceptor#restore), before you return the success result. |
 | Purchase made **outside** the paywall — your own store screen, a BYOS Custom Screen | Call `Purchasely.synchronize()` yourself once your billing flow completes.            |
 
 ```swift Swift
