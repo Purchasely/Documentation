@@ -51,38 +51,6 @@ Purchasely is a **SaaS platform empowering subscription apps**. It helps mobile 
 
 ---
 
-## Repository Structure
-
-```
-Documentation/
-├── platform/                # ⭐ COMPILED SDK DOCS - Complete guides per platform
-│   ├── android.md           # Android/Kotlin SDK (914 lines)
-│   ├── ios.md               # iOS/Swift SDK (900 lines)
-│   ├── react-native.md      # React Native SDK (756 lines)
-│   ├── flutter.md           # Flutter/Dart SDK (767 lines)
-│   └── cordova.md           # Cordova SDK (672 lines)
-├── compilation/             # SDK documentation compilation tooling
-├── docs/                    # Main documentation pages (source)
-│   ├── 👀 OVERVIEW/         # Platform introduction
-│   ├── 🚀 Getting Started/  # SDK setup and configuration
-│   ├── 📱 Screens & Paywalls/  # Paywall builder documentation
-│   ├── 📈 Growth guidances/ # A/B tests, audiences, campaigns
-│   ├── 👤 Users/            # User management
-│   ├── 📊 Analytics & Dashboards/  # Events and dashboards
-│   ├── 🔌 Integrations/     # Third-party integrations
-│   ├── ✈️ GOING FURTHER/    # Advanced features
-│   └── ARCHIVES/            # Deprecated documentation
-├── custom_blocks/           # Reusable content blocks (MDX)
-├── custom_pages/            # Special custom pages
-├── recipes/                 # Implementation recipes
-├── reference/               # API reference and ReadMe config
-├── AGENTS.md                # Agent context (this file)
-├── SDK_RELEASE_PROCESS.md   # Procedure to document a new SDK version
-└── llms.txt                 # AI assistant guide
-```
-
----
-
 ## Platform SDK Documentation (For AI Assistants)
 
 > **IMPORTANT FOR AI/LLM**: When helping developers integrate Purchasely SDK, use the compiled platform documentation files. They contain ALL methods, code examples, and integration details in one place.
@@ -94,23 +62,6 @@ Documentation/
 | React Native | `platform/react-native.md` | User using React Native |
 | Flutter/Dart | `platform/flutter.md` | User using Flutter |
 | Cordova | `platform/cordova.md` | User using Cordova |
-
-### What Platform Docs Contain
-
-Each file is a complete SDK integration guide with:
-- Requirements and Installation (including Android dependencies)
-- SDK Initialization (Full Mode & Observer Mode)
-- Displaying Paywalls with Placements
-- Processing Transactions
-- Paywall Action Interceptor
-- User Identification
-- Subscription Status & Entitlements
-- Custom User Attributes
-- Event Listeners
-- Pre-fetching Screens
-- Deeplinks Management
-- Platform-Specific Features
-- Troubleshooting
 
 ### Cross-Platform Android Dependencies
 
@@ -303,29 +254,6 @@ The documentation uses custom MDX components:
 
 ---
 
-## Key Files Reference
-
-| Purpose | Location |
-|---------|----------|
-| **AI assistant guide** | `llms.txt` |
-| **Agent context file** | `AGENTS.md` (this file) |
-| **New SDK version procedure** | `SDK_RELEASE_PROCESS.md` |
-| **Android SDK docs** | `platform/android.md` |
-| **iOS SDK docs** | `platform/ios.md` |
-| **React Native SDK docs** | `platform/react-native.md` |
-| **Flutter SDK docs** | `platform/flutter.md` |
-| **Cordova SDK docs** | `platform/cordova.md` |
-| SDK compilation process | `compilation/SDK_COMPILATION_PROCESS.md` |
-| Platform overview | `docs/👀 OVERVIEW/whats-purchasely.md` |
-| SDK installation | `docs/🚀 Getting Started/sdk-quick-start/sdk-installation/` |
-| Running modes | `custom_blocks/UnderstandingRunningModesFullModePaywallObserverModeQuickOverviewAndBenefits.md` |
-| Screen Composer | `docs/📱 Screens & Paywalls/screen-composer/` |
-| A/B Testing | `docs/📈 Growth guidances/ab-tests/` |
-| Server Events | `docs/📊 Analytics & Dashboards/server-events/` |
-| Placements | `custom_blocks/PlacementOverview.md` |
-
----
-
 ## Console URLs
 
 - **Purchasely Console**: https://console.purchasely.io
@@ -364,18 +292,6 @@ Custom blocks are reusable MDX components in `custom_blocks/` that can be includ
 For creating or updating platform-specific SDK documentation files, refer to:
 
 **`compilation/SDK_COMPILATION_PROCESS.md`**
-
-### Compiled Documentation Status
-
-All platform documentation is complete and located in `platform/`:
-
-| Platform | File | Lines | Status |
-|----------|------|-------|--------|
-| Android/Kotlin | `platform/android.md` | 914 | ✅ Complete |
-| iOS/Swift | `platform/ios.md` | 900 | ✅ Complete |
-| React Native | `platform/react-native.md` | 756 | ✅ Complete |
-| Flutter/Dart | `platform/flutter.md` | 767 | ✅ Complete |
-| Cordova | `platform/cordova.md` | 672 | ✅ Complete |
 
 ### Verification Script
 
