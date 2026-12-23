@@ -54,16 +54,16 @@ Cordova v6 is a **true breaking builder API**, at parity with the React Native a
 Both Cordova plugins must be pinned to the **same** version:
 
 ```shell
-cordova plugin add @purchasely/cordova-plugin-purchasely@6.3.0
-cordova plugin add @purchasely/cordova-plugin-purchasely-google@6.3.0
+cordova plugin add @purchasely/cordova-plugin-purchasely@6.4.0
+cordova plugin add @purchasely/cordova-plugin-purchasely-google@6.4.0
 ```
 
 This pulls the native SDKs:
 
 | Platform | Native artifact |
 |----------|-----------------|
-| iOS | `Purchasely-iOS` `6.3.0` (Swift Package Manager, with `cordova-ios` 8 or later) |
-| Android | `io.purchasely:core:6.3.0` + `io.purchasely:google-play:6.3.0` (Maven Central) |
+| iOS | `Purchasely-iOS` `6.4.0` (Swift Package Manager, with `cordova-ios` 8 or later) |
+| Android | `io.purchasely:core:6.4.0` + `io.purchasely:google-play:6.4.0` (Maven Central) |
 
 > 📘 6.0.0 is a stable release
 >

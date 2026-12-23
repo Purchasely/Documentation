@@ -21,7 +21,7 @@ We rely on [NPM](https://www.npmjs.com/package/react-native-purchasely) to distr
 # Main dependency
 
 ```shell
-npm install react-native-purchasely@6.3.0 --save
+npm install react-native-purchasely@6.4.0 --save
 ```
 
 On iOS, the Purchasely SDK comes from **Swift Package Manager**. `pod install` (CocoaPods 1.13 or later) adds it for you. Do not add `pod 'Purchasely'` or the `Purchasely-iOS` package yourself.
@@ -60,9 +60,9 @@ See below to add the store you want to use
 >
 > ```json package.json
 > "dependencies": {
->   "react-native-purchasely": "6.3.0",
->   "@purchasely/react-native-purchasely-google": "6.3.0",
->   "@purchasely/react-native-purchasely-android-player": "6.3.0",
+>   "react-native-purchasely": "6.4.0",
+>   "@purchasely/react-native-purchasely-google": "6.4.0",
+>   "@purchasely/react-native-purchasely-android-player": "6.4.0",
 > },
 > ```
 
@@ -71,7 +71,7 @@ See below to add the store you want to use
 To add Google as a store, you can use our NPM dependency
 
 ```shell
-npm install @purchasely/react-native-purchasely-google@6.3.0 --save
+npm install @purchasely/react-native-purchasely-google@6.4.0 --save
 ```
 
 Then you must add Google in the list of stores when starting the SDK with the builder
@@ -91,7 +91,7 @@ A video player is not provided by default on Android to avoid conflict with anot
 We provide one in an external dependency that is detected and handled automatically
 
 ```shell
-npm install @purchasely/react-native-purchasely-android-player@6.3.0 --save
+npm install @purchasely/react-native-purchasely-android-player@6.4.0 --save
 ```
 
 <ReactnativeSdkInstallation />

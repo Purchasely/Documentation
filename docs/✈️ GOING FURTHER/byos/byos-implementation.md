@@ -11,11 +11,12 @@ metadata:
 ---
 > 🚧 Requirements
 >
-> BYOS requires SDK **v5.6** ([changelog](/changelog/56)) or later and the use of the `display()` method to show In-App Experiences.
+> BYOS requires the use of the `display()` method to show In-App Experiences, and this SDK version or later:
 >
-> The API described on these pages is the **6.0** one, and BYOS is available on **native Swift and Kotlin only** — React Native, Flutter and Cordova support is planned. See the [v5 → v6 migration guides](migrating-from-sdk-5-to-6) if you are still on 5.x.
+> * iOS (Swift) and Android (Kotlin): **5.6** ([changelog](/changelog/56))
+> * React Native and Flutter: **6.4.0**
 >
-> It is currently available for **native Swift and Kotlin apps** and will be extended to React Native, Flutter, and Cordova in a future release.
+> BYOS is not available on Cordova. The code on these pages is for SDK v6. If you are still on 5.x, see the [v5 → v6 migration guides](migrating-from-sdk-5-to-6).
 
 # How It Works
 
@@ -39,6 +40,8 @@ Here’s the general lifecycle of a Custom Screen:
 <br />
 
 # Implementation Guidelines
+
+The steps below are for Swift and Kotlin. For the other SDKs, see [React Native](#react-native) and [Flutter](#flutter).
 
 To integrate a Custom Screen using BYOS, you must implement three components on the app side:
 
@@ -458,3 +461,90 @@ When a Flow is displayed by the SDK, Custom Screens are automatically tracked ju
 User interactions inside Custom Screens are not tracked by the SDK, since these screens are fully controlled by your app. If you need additional interaction analytics, you should instrument them directly within your client-side code.
 
 <br />
+
+# React Native
+
+The SDK shows one React component of your app for every Custom Screen. The component reads the Screen ID and renders the correct screen.
+
+1. Register the component with `AppRegistry`, in `index.js`:
+
+   ```javascript
+   AppRegistry.registerComponent('PurchaselyCustomScreen', () => PurchaselyCustomScreen);
+   ```
+2. Give its name to the SDK, after `start()`:
+
+   ```typescript
+   await Purchasely.setCustomScreenProvider({ componentName: 'PurchaselyCustomScreen' });
+   ```
+3. Write the component. The `usePurchaselyCustomScreen` hook gives the presentation and the functions to leave the screen:
+
+   ```tsx
+   import { type PLYCustomScreenProps, usePurchaselyCustomScreen } from 'react-native-purchasely';
+
+   export default function PurchaselyCustomScreen(props: PLYCustomScreenProps) {
+     const { presentation, executeConnection, close } = usePurchaselyCustomScreen(props);
+
+     switch (presentation.screenId) {
+       case 'login':
+         return <LoginScreen onSuccess={() => executeConnection('login')} onCancel={close} />;
+       default:
+         return null;
+     }
+   }
+   ```
+
+`presentation.connections` gives the ids of the connections. `executeConnection()` with no id runs the default connection. To remove the component, call `Purchasely.removeCustomScreenProvider()`.
+
+On iOS, your app delegate must be a subclass of `RCTAppDelegate`, or have a `reactNativeFactory` property (the template of React Native 0.79 and later, and Expo). If not, the SDK does not show the Custom Screen and logs a warning.
+
+<br />
+
+# Flutter
+
+The SDK runs a Dart function of your app, called an entrypoint, for every Custom Screen. The function reads the Screen ID and builds the correct widget.
+
+1. Declare the entrypoint at the top level of `lib/main.dart`:
+
+   ```dart
+   @pragma('vm:entry-point')
+   void purchaselyCustomScreen(List<String> args) {
+     Purchasely.runCustomScreen(args, (context, presentation) {
+       switch (presentation.screenId) {
+         case 'login':
+           return LoginScreen(presentation: presentation);
+         default:
+           return const SizedBox.shrink();
+       }
+     });
+   }
+   ```
+2. Register it, after `start()`:
+
+   ```dart
+   await Purchasely.setCustomScreenProvider();
+   ```
+3. When the user completes the screen, run the connection:
+
+   ```dart
+   presentation.executeConnection('login');
+   ```
+
+The widget is the root of its own Flutter app: wrap it in a `MaterialApp`, with your theme and your localizations.
+
+`presentation.connections` gives the ids of the connections. `executeConnection()` with no id runs the default connection. To remove the entrypoint, call `Purchasely.removeCustomScreenProvider()`.
+
+If the entrypoint has another name or is in another file, give both to the SDK: `Purchasely.setCustomScreenProvider(entrypoint: 'myScreen', libraryUri: 'package:my_app/screens.dart')`.
+
+> 🚧 The entrypoint shares no Dart state with your app
+>
+> The SDK runs the entrypoint in its own Flutter engine. Your global variables, your providers and your singletons have their initial value there. The entrypoint can use your plugins and call the `Purchasely` methods, for example `Purchasely.userLogin`. The listeners that you set on `Purchasely` stay in your app.
+>
+> On Android, this engine has no `Activity`. A plugin that needs one, for example an image picker, does not work in a Custom Screen.
+
+<br />
+
+# Limits on React Native and Flutter
+
+* On iOS, `back()` closes the whole Flow. To go back one step, use a connection that goes back.
+* Outside of a Flow, on Android, `close()` does not close the Custom Screen: use `back()`. On iOS, `display()` does not complete after `close()`.
+* A Custom Screen does not show in an inline `PLYPresentationView`.

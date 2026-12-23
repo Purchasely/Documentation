@@ -24,10 +24,11 @@ This guide covers the Purchasely **Cordova** SDK **v6** for JavaScript apps. Pur
 10. [Subscription Status & Entitlements](#subscription-status--entitlements)
 11. [Custom User Attributes](#custom-user-attributes)
 12. [Event Listeners](#event-listeners)
-13. [Deeplinks Management](#deeplinks-management)
-14. [Platform-Specific Features](#platform-specific-features)
-15. [Troubleshooting](#troubleshooting)
-16. [Additional Resources](#additional-resources)
+13. [Forms](#forms)
+14. [Deeplinks Management](#deeplinks-management)
+15. [Platform-Specific Features](#platform-specific-features)
+16. [Troubleshooting](#troubleshooting)
+17. [Additional Resources](#additional-resources)
 
 ---
 
@@ -49,8 +50,8 @@ The v6 native Android SDK is built with Kotlin 2.2.x and `compileSdk 36`; make s
 The Purchasely Cordova SDK is split into two plugins. **Both must be pinned to the exact same version.**
 
 ```shell
-cordova plugin add @purchasely/cordova-plugin-purchasely@6.3.0
-cordova plugin add @purchasely/cordova-plugin-purchasely-google@6.3.0
+cordova plugin add @purchasely/cordova-plugin-purchasely@6.4.0
+cordova plugin add @purchasely/cordova-plugin-purchasely-google@6.4.0
 ```
 
 | Plugin | Purpose |
@@ -62,14 +63,14 @@ These plugins pull the native SDKs:
 
 | Platform | Native artifact |
 |----------|-----------------|
-| iOS | `Purchasely-iOS` `6.3.0` (Swift Package Manager) |
-| Android | `io.purchasely:core:6.3.0` + `io.purchasely:google-play:6.3.0` (Maven Central) |
+| iOS | `Purchasely-iOS` `6.4.0` (Swift Package Manager) |
+| Android | `io.purchasely:core:6.4.0` + `io.purchasely:google-play:6.4.0` (Maven Central) |
 
 > There is **no video player plugin on Cordova** — the `io.purchasely:player` artifact is not bridged.
 
 ### iOS Setup
 
-Use `cordova-ios` 8 or later: it gets the Purchasely iOS SDK with Swift Package Manager. Set the minimum iOS version in your `config.xml`:
+Use `cordova-ios` 8 or later: it gets the Purchasely iOS SDK with Swift Package Manager. An older version uses CocoaPods, where the last version of the Purchasely SDK is 6.3.0. Set the minimum iOS version in your `config.xml`:
 
 ```xml
 <platform name="ios">
@@ -114,8 +115,8 @@ allprojects {
 ```json
 // package.json
 "dependencies": {
-  "@purchasely/cordova-plugin-purchasely": "6.3.0",
-  "@purchasely/cordova-plugin-purchasely-google": "6.3.0"
+  "@purchasely/cordova-plugin-purchasely": "6.4.0",
+  "@purchasely/cordova-plugin-purchasely-google": "6.4.0"
 }
 ```
 
@@ -453,6 +454,8 @@ Purchasely.userLogin('123456789', (shouldRefresh) => {
 Purchasely.userLogout();
 ```
 
+> 🚧 From SDK 6.4.0, when a user is logged in and you call `userLogin` with another user, the SDK logs the first user out and clears their attributes. Set the attributes of the new user **after** `userLogin`.
+
 Retrieve the auto-generated anonymous id when needed:
 
 ```javascript
@@ -580,6 +583,31 @@ The plugin checks no property type: the backend casts each value to the type tha
 
 ---
 
+## Forms
+
+From SDK 6.4.0, a Screen can contain a [form](https://docs.purchasely.com/docs/forms): text fields, switches and radio buttons that the user sends with a **Submit form** button. Set a form listener to receive all the values of the form in one call.
+
+```javascript
+Purchasely.addFormListener(
+  function (form) {
+    if (form.formId !== 'onboarding_profile') return;
+    var firstName = form.values.first_name; // undefined when the field is empty
+    var newsletter = form.values.newsletter === true;
+    // Save the profile in your backend
+  },
+  function (error) { console.error('Form listener error:', error); }
+);
+```
+
+- The SDK calls the listener after it saved the user attributes of the form. The next action of the button does not wait for your listener.
+- The key of each value is the name of the field. A text field gives a string, a switch a boolean, radio buttons a string, a quiz with several answers a list of strings. An empty or hidden text field gives no key.
+- Each quiz is also a form, with the form id `<quiz id>_form`.
+- There is one listener: a new one replaces the previous one. Remove it with `Purchasely.removeFormListener()`.
+
+See [Receive form values in your app](https://docs.purchasely.com/docs/receiving-form-values).
+
+---
+
 ## Deeplinks Management
 
 To let Purchasely display Screens via deeplinks:
@@ -689,7 +717,7 @@ Each call replaces the full list of refused purposes. Pass every refused purpose
 | Purchases not working on Android | Install `@purchasely/cordova-plugin-purchasely-google` and keep every `io.purchasely:*` dependency on the same version. |
 | Paywall not displaying | Verify the placement exists in the Console, the SDK is initialized, and the device has network access. |
 | Deeplink does nothing | Ensure `Purchasely.allowDeeplink(true)` and that you forward the URL with `handleDeeplink(...)`. |
-| `NoSuchMethodError` at runtime (Android) | A mismatched `io.purchasely:*` version outranks the pinned one in Gradle; pin every artifact to the same string (`6.3.0`). |
+| `NoSuchMethodError` at runtime (Android) | A mismatched `io.purchasely:*` version outranks the pinned one in Gradle; pin every artifact to the same string (`6.4.0`). |
 
 ### Debug logging
 

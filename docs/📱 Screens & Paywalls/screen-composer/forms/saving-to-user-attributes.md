@@ -19,7 +19,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Text fields, switches and radio buttons save user attributes from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**.
+  Text fields, switches and radio buttons save user attributes from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**.
 </Callout>
 
 A field of a Screen can save its answer as a [custom user attribute](custom-user-attributes). Then you can:

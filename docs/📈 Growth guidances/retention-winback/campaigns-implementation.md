@@ -81,7 +81,7 @@ The SDK sends two events to your [event listener](ui-sdk-events-list):
 | Event | When the SDK sends it |
 | :-- | :-- |
 | `EXPERIMENT_ASSIGNED` | A campaign answer assigns the user to a new experiment. One event for each new experiment. |
-| `EXPERIMENT_EXPOSED` | The user reaches the arm: the SDK shows its Screen, or `display()` gets a `DEACTIVATED` presentation. In a [flow](flows), from SDK 6.4.0 on iOS and Android, one event for each step, with the variant that the user saw. |
+| `EXPERIMENT_EXPOSED` | The user reaches the arm: the SDK shows its Screen, or `display()` gets a `DEACTIVATED` presentation. In a [flow](flows), from SDK 6.4.0, one event for each step, with the variant that the user saw. |
 
 The two events carry `experiment_id` and `experiment_variant_id`, with the `placement_id` or the triggering event of the campaign.
 
@@ -89,7 +89,7 @@ The two events carry `experiment_id` and `experiment_variant_id`, with the `plac
 
 > 📘 Availability
 >
-> SDK 6.4.0 and later, on iOS and Android.
+> SDK 6.4.0 and later, on iOS, Android, React Native, Flutter and Cordova.
 
 The built-in attribute `ply_campaigns` holds the campaigns that served the user in one list, with or without an A/B test. Each entry has these fields:
 

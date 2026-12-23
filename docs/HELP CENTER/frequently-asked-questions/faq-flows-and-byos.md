@@ -186,7 +186,7 @@ No per-Quiz SDK code is needed. Forwarding the answers to your backend or a thir
 
 # BYOS — how do I put one of my own native screens inside a Flow?
 
-**BYOS (Bring Your Own Screen)** is available on **native Swift and Kotlin only**. React Native, Flutter and Cordova support is planned but not shipped.
+**BYOS (Bring Your Own Screen)** is available on iOS and Android from SDK 5.6, and on React Native and Flutter from SDK **6.4.0**. It is not available on Cordova.
 
 The lifecycle:
 
@@ -234,6 +234,10 @@ Set the provider at application initialization, before any presentation is displ
 > 📘 The method names differ between platforms
 >
 > iOS: `presentation.executeConnection(_:)` · Android: `presentation.execute(connection:)`. Passing no connection falls back to the presentation's default connection, if one is defined.
+
+## React Native and Flutter
+
+You give the SDK one React component or one Dart entrypoint, and it shows every Custom Screen. See the code for [React Native](byos-implementation#react-native) and [Flutter](byos-implementation#flutter).
 
 <br />
 

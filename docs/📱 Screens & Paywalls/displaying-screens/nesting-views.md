@@ -185,6 +185,32 @@ class PresentationScreen extends StatelessWidget {
 
 Since **PLYPresentationView** is a **StatelessWidget**, you can easily add it to your widget tree for display. For instance, you can embed it within a Center widget inside a Scaffold in your Flutter app to present the paywall view to the user.
 
+## Inline Screen in a scroll view
+
+On Android, the inline Screen receives all the gestures that start on it, so a vertical swipe on the Screen does not scroll the page behind it. From SDK 6.4.0, `androidGestureRecognizers` gives the vertical swipes back to the page:
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
+
+SizedBox(
+  height: 360,
+  child: PLYPresentationView(
+    request: request,
+    androidGestureRecognizers: {
+      Factory<TapGestureRecognizer>(() => TapGestureRecognizer()),
+      Factory<HorizontalDragGestureRecognizer>(
+          () => HorizontalDragGestureRecognizer()),
+    },
+  ),
+)
+```
+
+* The Screen then cannot scroll its own content: give the view the height of the Screen.
+* Each `Factory` must have a different recognizer type.
+* The widget reads this parameter once. To change it, give the widget a new `key`.
+* iOS ignores this parameter.
+
 # React Native
 
 React Native developers can nest a Purchasely Screen with the **`PLYPresentationView`** component shipped in `react-native-purchasely` (no need to copy any file into your project). Build a `PresentationRequest`, `preload()` it, then pass it to the component through the `request` prop — the native view resolves the loaded presentation by the request's `requestId`, so there is no second network fetch. Because it is a regular React component, you can place it anywhere in your view tree (for example inside a half-height container) to size the paywall as you like.

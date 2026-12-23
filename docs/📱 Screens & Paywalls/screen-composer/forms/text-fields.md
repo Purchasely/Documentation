@@ -19,7 +19,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Text fields are available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**. On an older SDK, the Screen does not show the text field. On **tvOS**, a text field is read only.
+  Text fields are available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**. On an older SDK, the Screen does not show the text field. On **tvOS**, a text field is read only.
 </Callout>
 
 A text field lets the user type a text in a Screen. You can send the text to your app with a [form](building-a-form), save it as a [user attribute](saving-to-user-attributes), or both.

@@ -52,7 +52,7 @@ The Purchasely SDK follows the version naming convention `x.y.z`:
 * **Minor (y)**: Incremented for new features, compatible with the current major version.
 * **Patch (z)**: Incremented for backward-compatible bug fixes.
 
-The latest version is **6.4.0** on iOS and Android, and **6.3.0** on React Native, Flutter and Cordova (6.4.0 is coming soon). Pin the exact version of your platform, and do not use a floating range. Here is the pin for each platform:
+The latest version is **6.4.0** on every platform. Pin the exact version, and do not use a floating range. Here is the pin for each platform:
 
 * **iOS (Swift Package Manager)**
   ```swift Package.swift
@@ -65,18 +65,18 @@ The latest version is **6.4.0** on iOS and Android, and **6.3.0** on React Nativ
 * **React Native**  
   ```json package.json
   "dependencies": {  
-    "react-native-purchasely": "6.3.0"  
+    "react-native-purchasely": "6.4.0"  
   }
   ```
 * **Flutter**
   ```yaml pubspec.yaml
   dependencies:  
-    purchasely_flutter: 6.3.0
+    purchasely_flutter: 6.4.0
   ```
 * **Cordova**  
   ```json package.json
   "dependencies": {  
-    "@purchasely/cordova-plugin-purchasely": "6.3.0"  
+    "@purchasely/cordova-plugin-purchasely": "6.4.0"  
   }
   ```
 

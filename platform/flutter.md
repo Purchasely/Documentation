@@ -1,6 +1,6 @@
 # Purchasely Flutter SDK Documentation
 
-This guide covers the Purchasely Flutter SDK **v6** (`6.3.0`) for Dart apps. The plugin bridges to the Purchasely 6.3.0 native SDKs (iOS `Purchasely 6.3.0`, Android `io.purchasely:core 6.3.0`) and displays **Presentations** (Screens / paywalls) configured in the Console through placements, direct `screen` lookups, campaigns, deeplinks and Flows.
+This guide covers the Purchasely Flutter SDK **v6** (`6.4.0`) for Dart apps. The plugin bridges to the Purchasely 6.4.0 native SDKs (iOS `Purchasely 6.4.0`, Android `io.purchasely:core 6.4.0`) and displays **Presentations** (Screens / paywalls) configured in the Console through placements, direct `screen` lookups, campaigns, deeplinks and Flows.
 
 > 🤖 Install the [Purchasely CLI](https://docs.purchasely.com/docs/cli), then run `purchasely ai install`, for integration, review, debug and migration. It gives your AI coding assistant the `purchasely-integrate`, `purchasely-review`, `purchasely-debug` and `purchasely-migrate` skills.
 
@@ -24,11 +24,13 @@ This guide covers the Purchasely Flutter SDK **v6** (`6.3.0`) for Dart apps. The
 8. [Subscription Status & Entitlements](#subscription-status--entitlements)
 9. [Custom User Attributes](#custom-user-attributes)
 10. [Event Listeners](#event-listeners)
-11. [Pre-fetching Screens](#pre-fetching-screens)
-12. [Deeplinks Management](#deeplinks-management)
-13. [Platform-Specific Features](#platform-specific-features)
-14. [Troubleshooting](#troubleshooting)
-15. [Additional Resources](#additional-resources)
+11. [Forms](#forms)
+12. [Custom Screens (BYOS)](#custom-screens-byos)
+13. [Pre-fetching Screens](#pre-fetching-screens)
+14. [Deeplinks Management](#deeplinks-management)
+15. [Platform-Specific Features](#platform-specific-features)
+16. [Troubleshooting](#troubleshooting)
+17. [Additional Resources](#additional-resources)
 
 ---
 
@@ -51,7 +53,7 @@ We rely on [pub.dev](https://pub.dev/packages/purchasely_flutter) to distribute 
 Pin the Purchasely Flutter SDK to the exact version:
 
 ```shell
-flutter pub add purchasely_flutter:6.3.0
+flutter pub add purchasely_flutter:6.4.0
 ```
 
 Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 13.4 / Android minSdk 23).
@@ -60,7 +62,7 @@ Don't forget to change the minimum OS versions to match Purchasely requirements 
 
 Set **Minimum Deployments** of the `Runner` target to iOS 13.4 in Xcode.
 
-Flutter gets the iOS native dependency (`Purchasely-iOS` 6.3.0) with Swift Package Manager, by default from Flutter 3.44. On an older version, turn it on:
+Flutter gets the iOS native dependency (`Purchasely-iOS` 6.4.0) with Swift Package Manager, by default from Flutter 3.44. Swift Package Manager is required: the last version of the Purchasely SDK on CocoaPods is 6.3.0. On an older version of Flutter, turn it on:
 
 ```shell
 flutter config --enable-swift-package-manager
@@ -87,7 +89,7 @@ allprojects {
 }
 ```
 
-The Android native dependencies (`io.purchasely:core` / `google-play` / `player` `6.3.0`) are published on **Maven Central**, so they resolve from the public repositories with no `mavenLocal()`.
+The Android native dependencies (`io.purchasely:core` / `google-play` / `player` `6.4.0`) are published on **Maven Central**, so they resolve from the public repositories with no `mavenLocal()`.
 
 ### Android Dependencies
 
@@ -100,7 +102,7 @@ With Android, you can choose to use Google Play Store and/or Huawei AppGallery a
 If your app is distributed on the **Google Play Store**, you **must** install the Google Play Billing dependency:
 
 ```shell
-flutter pub add purchasely_google:6.3.0
+flutter pub add purchasely_google:6.4.0
 ```
 
 **Why is this required?**
@@ -116,7 +118,7 @@ flutter pub add purchasely_google:6.3.0
 If your paywalls contain videos, you **must** install the Android video player dependency:
 
 ```shell
-flutter pub add purchasely_android_player:6.3.0
+flutter pub add purchasely_android_player:6.4.0
 ```
 
 **Why is this required?**
@@ -126,14 +128,14 @@ flutter pub add purchasely_android_player:6.3.0
 
 #### Version Matching (Critical)
 
-> ⚠️ **All Purchasely packages must be pinned to the exact same version.** Mismatched versions cause runtime errors. Pin each package to `6.3.0` — do **not** use a floating range (`^6.3.0`, `6.+`, …).
+> ⚠️ **All Purchasely packages must be pinned to the exact same version.** Mismatched versions cause runtime errors. Pin each package to `6.4.0` — do **not** use a floating range (`^6.4.0`, `6.+`, …).
 
 ```yaml
 # pubspec.yaml
 dependencies:
-  purchasely_flutter: 6.3.0
-  purchasely_google: 6.3.0
-  purchasely_android_player: 6.3.0
+  purchasely_flutter: 6.4.0
+  purchasely_google: 6.4.0
+  purchasely_android_player: 6.4.0
 ```
 
 #### Complete Android Installation Example
@@ -142,9 +144,9 @@ For a typical app distributed on Google Play Store with video paywalls:
 
 ```shell
 # Install all required dependencies (same exact version)
-flutter pub add purchasely_flutter:6.3.0
-flutter pub add purchasely_google:6.3.0
-flutter pub add purchasely_android_player:6.3.0
+flutter pub add purchasely_flutter:6.4.0
+flutter pub add purchasely_google:6.4.0
+flutter pub add purchasely_android_player:6.4.0
 ```
 
 Then initialize with the Google store:
@@ -505,6 +507,8 @@ if (refresh) {
 
 You can also provide the user id at initialization with `Purchasely.apiKey('…').appUserId('123456789').start()`.
 
+> 🚧 From SDK 6.4.0, when a user is logged in and you call `userLogin` with another user, the SDK logs the first user out and clears their attributes. Set the attributes of the new user **after** `userLogin`.
+
 ### User Logout
 
 ```dart
@@ -676,6 +680,85 @@ The `PLYUserAttributeSource` enum indicates where the update originated:
 
 - **purchasely**: The change was initiated internally by the Purchasely SDK (e.g., from surveys)
 - **client**: The change was triggered directly by your app — you can usually ignore these since your app already has the data
+
+---
+
+## Forms
+
+From SDK 6.4.0, a Screen can contain a [form](https://docs.purchasely.com/docs/forms): text fields, switches and radio buttons that the user sends with a **Submit form** button. Set a form listener to receive all the values of the form in one call.
+
+```dart
+class MyFormListener implements FormListener {
+  @override
+  void onFormSubmitted(String formId, Map<String, dynamic> values, PLYPresentation? presentation) {
+    if (formId != 'onboarding_profile') return;
+    final firstName = values['first_name'] as String?;
+    final newsletter = values['newsletter'] as bool? ?? false;
+    // Save the profile in your backend
+  }
+}
+
+Purchasely.setFormListener(MyFormListener());
+```
+
+- The SDK calls the listener after it saved the user attributes of the form. The next action of the button does not wait for your listener.
+- The key of each value is the name of the field. A text field gives a string, a switch a boolean, radio buttons a string, a quiz with several answers a list of strings. An empty or hidden text field gives no key.
+- Each quiz is also a form, with the form id `<quiz id>_form`.
+- There is one listener: a new one replaces the previous one. Remove it with `Purchasely.clearFormListener()`.
+
+See [Receive form values in your app](https://docs.purchasely.com/docs/receiving-form-values).
+
+---
+
+## Custom Screens (BYOS)
+
+From SDK 6.4.0, a [Custom Screen](https://docs.purchasely.com/docs/byos) lets you show a screen of your app inside a Flow. You configure it in the Console with the layout **Bring Your Own Screen**.
+
+The SDK runs a Dart function of your app, called an entrypoint, for every Custom Screen. The function reads the Screen ID and builds the correct widget.
+
+1. Declare the entrypoint at the top level of `lib/main.dart`:
+
+   ```dart
+   @pragma('vm:entry-point')
+   void purchaselyCustomScreen(List<String> args) {
+     Purchasely.runCustomScreen(args, (context, presentation) {
+       switch (presentation.screenId) {
+         case 'login':
+           return LoginScreen(presentation: presentation);
+         default:
+           return const SizedBox.shrink();
+       }
+     });
+   }
+   ```
+2. Register it, after `start()`:
+
+   ```dart
+   await Purchasely.setCustomScreenProvider();
+   ```
+3. When the user completes the screen, run the connection:
+
+   ```dart
+   presentation.executeConnection('login');
+   ```
+
+The widget is the root of its own Flutter app: wrap it in a `MaterialApp`, with your theme and your localizations.
+
+`presentation.connections` gives the ids of the connections. `executeConnection()` with no id runs the default connection. To remove the entrypoint, call `Purchasely.removeCustomScreenProvider()`.
+
+If the entrypoint has another name or is in another file, give both to the SDK: `Purchasely.setCustomScreenProvider(entrypoint: 'myScreen', libraryUri: 'package:my_app/screens.dart')`.
+
+> 🚧 The entrypoint shares no Dart state with your app
+>
+> The SDK runs the entrypoint in its own Flutter engine. Your global variables, your providers and your singletons have their initial value there. The entrypoint can use your plugins and call the `Purchasely` methods, for example `Purchasely.userLogin`. The listeners that you set on `Purchasely` stay in your app.
+>
+> On Android, this engine has no `Activity`. A plugin that needs one, for example an image picker, does not work in a Custom Screen.
+
+**Limits**
+
+- On iOS, `back()` closes the whole Flow. To go back one step, use a connection that goes back.
+- Outside of a Flow, on Android, `close()` does not close the Custom Screen: use `back()`. On iOS, `display()` does not complete after `close()`.
+- A Custom Screen does not show in an inline `PLYPresentationView`.
 
 ---
 
@@ -907,6 +990,30 @@ Expanded(
 );
 ```
 
+On Android, the inline Screen receives all the gestures that start on it, so a vertical swipe on the Screen does not scroll the page behind it. From SDK 6.4.0, `androidGestureRecognizers` gives the vertical swipes back to the page:
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
+
+SizedBox(
+  height: 360,
+  child: PLYPresentationView(
+    request: request,
+    androidGestureRecognizers: {
+      Factory<TapGestureRecognizer>(() => TapGestureRecognizer()),
+      Factory<HorizontalDragGestureRecognizer>(
+          () => HorizontalDragGestureRecognizer()),
+    },
+  ),
+)
+```
+
+* The Screen then cannot scroll its own content: give the view the height of the Screen.
+* Each `Factory` must have a different recognizer type.
+* The widget reads this parameter once. To change it, give the widget a new `key`.
+* iOS ignores this parameter.
+
 ---
 
 ## Troubleshooting
@@ -917,7 +1024,7 @@ Expanded(
 
 2. **Purchases not validating / paywall does not auto-close after purchase**: You are likely in the new default `Observer` mode. Set `.runningMode(PLYRunningMode.full)` for Purchasely to own the purchase flow. In observer mode, presentations do not auto-close — dismiss them with `info.presentation?.close()`.
 
-3. **Purchases not working on Android**: Verify that you've added `purchasely_google` and that all Purchasely packages are pinned to the exact same version (`6.3.0`).
+3. **Purchases not working on Android**: Verify that you've added `purchasely_google` and that all Purchasely packages are pinned to the exact same version (`6.4.0`).
 
 4. **Paywall not displaying**: Check that:
    - The placement / screen exists in your Purchasely Console

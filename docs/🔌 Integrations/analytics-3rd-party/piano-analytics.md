@@ -44,7 +44,7 @@ Initialize the Piano Analytics SDK in your app first. Then give the Piano visito
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Use `pianoVisitorId` from SDK **6.4.0** on iOS, and `PIANO_VISITOR_ID` from SDK **6.3.0** on Android. On an older SDK, and on React Native, Flutter and Cordova, use the previous name `atInternetIdClient` / `AT_INTERNET_ID_CLIENT`. The previous name is deprecated on iOS and Android, and still works.
+  Use `pianoVisitorId` / `PIANO_VISITOR_ID` from SDK **6.4.0** (from **6.3.0** on Android). On an older SDK, use the previous name `atInternetIdClient` / `AT_INTERNET_ID_CLIENT`. The previous name is deprecated, and still works.
 </Callout>
 
 ```swift Swift
@@ -62,15 +62,15 @@ PianoAnalytics.getInstance().visitorId?.let { visitorId ->
 ```
 ```typescript React Native
 // pianoVisitorId: the visitor ID read from the Piano Analytics SDK on the native side
-Purchasely.setAttribute(Attributes.AT_INTERNET_ID_CLIENT, pianoVisitorId);
+Purchasely.setAttribute(Attributes.PIANO_VISITOR_ID, pianoVisitorId);
 ```
 ```dart Flutter
 // pianoVisitorId: the visitor ID read from the Piano Analytics SDK on the native side
-Purchasely.setAttribute(PLYAttribute.atInternetIdClient, pianoVisitorId);
+Purchasely.setAttribute(PLYAttribute.pianoVisitorId, pianoVisitorId);
 ```
 ```javascript Cordova
 // pianoVisitorId: the visitor ID read from the Piano Analytics SDK on the native side
-Purchasely.setAttribute(Purchasely.Attribute.AT_INTERNET_ID_CLIENT, pianoVisitorId);
+Purchasely.setAttribute(Purchasely.Attribute.PIANO_VISITOR_ID, pianoVisitorId);
 ```
 
 <Callout icon="🚧" theme="warn">

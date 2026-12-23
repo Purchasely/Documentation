@@ -43,7 +43,7 @@ implementation 'io.purchasely:player:6.4.0'
 ## React Native
 
 ```shell npm
-npm install @purchasely/react-native-purchasely-android-player@6.3.0 --save
+npm install @purchasely/react-native-purchasely-android-player@6.4.0 --save
 ```
 
 ## Flutter

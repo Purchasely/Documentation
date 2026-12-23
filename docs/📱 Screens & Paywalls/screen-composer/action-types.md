@@ -263,7 +263,7 @@ The event carries the context of the Screen: presentation, placement, audience, 
 
 ## Submit form
 
-**Submit form** Action sends a [form](forms) to your app. This action requires SDK 6.4.0 or later on iOS and Android.
+**Submit form** Action sends a [form](forms) to your app. This action requires SDK 6.4.0 or later.
 
 1. **Action**: Submit form
 2. **Form id**: choose the form that the button sends.

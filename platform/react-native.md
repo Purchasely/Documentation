@@ -1,6 +1,6 @@
 # Purchasely React Native SDK Documentation
 
-This guide covers the Purchasely React Native SDK **v6** (`6.3.0`) for JavaScript / TypeScript apps. The bridge wraps the Purchasely 6.3.0 native SDKs (iOS `Purchasely 6.3.0`, Android `io.purchasely:core 6.3.0`) and displays **Presentations** (Screens / paywalls) configured in the Console through placements, direct `screen` lookups, campaigns, deeplinks and Flows.
+This guide covers the Purchasely React Native SDK **v6** (`6.4.0`) for JavaScript / TypeScript apps. The bridge wraps the Purchasely 6.4.0 native SDKs (iOS `Purchasely 6.4.0`, Android `io.purchasely:core 6.4.0`) and displays **Presentations** (Screens / paywalls) configured in the Console through placements, direct `screen` lookups, campaigns, deeplinks and Flows.
 
 > 🤖 Install the [Purchasely CLI](https://docs.purchasely.com/docs/cli), then run `purchasely ai install`, for integration, review, debug and migration. It gives your AI coding assistant the `purchasely-integrate`, `purchasely-review`, `purchasely-debug` and `purchasely-migrate` skills.
 
@@ -24,14 +24,16 @@ This guide covers the Purchasely React Native SDK **v6** (`6.3.0`) for JavaScrip
 8. [Subscription Status & Entitlements](#subscription-status--entitlements)
 9. [Custom User Attributes](#custom-user-attributes)
 10. [Event Listeners](#event-listeners)
-11. [Pre-fetching Screens](#pre-fetching-screens)
-12. [Deeplinks Management](#deeplinks-management)
-13. [Embedded Presentations](#embedded-presentations)
-14. [Platform-Specific Features](#platform-specific-features)
-15. [Theme & Appearance](#theme--appearance)
-16. [Privacy & Consent](#privacy--consent)
-17. [Troubleshooting](#troubleshooting)
-18. [Additional Resources](#additional-resources)
+11. [Forms](#forms)
+12. [Custom Screens (BYOS)](#custom-screens-byos)
+13. [Pre-fetching Screens](#pre-fetching-screens)
+14. [Deeplinks Management](#deeplinks-management)
+15. [Embedded Presentations](#embedded-presentations)
+16. [Platform-Specific Features](#platform-specific-features)
+17. [Theme & Appearance](#theme--appearance)
+18. [Privacy & Consent](#privacy--consent)
+19. [Troubleshooting](#troubleshooting)
+20. [Additional Resources](#additional-resources)
 
 ---
 
@@ -43,7 +45,7 @@ This guide covers the Purchasely React Native SDK **v6** (`6.3.0`) for JavaScrip
 | compileSdkVersion | - | 36 |
 | targetSdkVersion | - | 35 |
 
-The SDK packages are pinned to `6.3.0`. Pin every Purchasely package to that **exact** version, and do **not** use a floating range (`^6.3.0`, `6.x`, …).
+The SDK packages are pinned to `6.4.0`. Pin every Purchasely package to that **exact** version, and do **not** use a floating range (`^6.4.0`, `6.x`, …).
 
 ---
 
@@ -54,7 +56,7 @@ We rely on [NPM](https://www.npmjs.com/package/react-native-purchasely) to distr
 ### Main Dependency
 
 ```shell
-npm install react-native-purchasely@6.3.0 --save
+npm install react-native-purchasely@6.4.0 --save
 ```
 
 Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 15.1 / Android minSdk 23).
@@ -74,7 +76,7 @@ Then run, with CocoaPods 1.13 or later:
 cd ios && pod install
 ```
 
-`pod install` adds the iOS native dependency (`Purchasely-iOS` 6.3.0) with Swift Package Manager. Do not add `pod 'Purchasely'` or the `Purchasely-iOS` package yourself.
+`pod install` adds the iOS native dependency (`Purchasely-iOS` 6.4.0) with Swift Package Manager. Do not add `pod 'Purchasely'` or the `Purchasely-iOS` package yourself.
 
 ### Android Setup
 
@@ -97,7 +99,7 @@ allprojects {
 }
 ```
 
-The Android native dependencies (`io.purchasely:core` / `google-play` / `player` `6.3.0`) are published on **Maven Central**, so they resolve from the public repositories with no extra configuration.
+The Android native dependencies (`io.purchasely:core` / `google-play` / `player` `6.4.0`) are published on **Maven Central**, so they resolve from the public repositories with no extra configuration.
 
 ### Android Dependencies
 
@@ -110,7 +112,7 @@ With Android, you can choose to use Google Play Store and/or Huawei AppGallery a
 If your app is distributed on the **Google Play Store**, you **must** install the Google Play Billing dependency:
 
 ```shell
-npm install @purchasely/react-native-purchasely-google@6.3.0 --save
+npm install @purchasely/react-native-purchasely-google@6.4.0 --save
 ```
 
 **Why is this required?**
@@ -126,7 +128,7 @@ npm install @purchasely/react-native-purchasely-google@6.3.0 --save
 If your paywalls contain videos, you **must** install the Android video player dependency:
 
 ```shell
-npm install @purchasely/react-native-purchasely-android-player@6.3.0 --save
+npm install @purchasely/react-native-purchasely-android-player@6.4.0 --save
 ```
 
 **Why is this required?**
@@ -136,22 +138,22 @@ npm install @purchasely/react-native-purchasely-android-player@6.3.0 --save
 
 #### Version Matching (Critical)
 
-> ⚠️ **All Purchasely packages must be pinned to the exact same version.** Mismatched versions cause runtime errors. Pin each package to `6.3.0` — do **not** use a floating range.
+> ⚠️ **All Purchasely packages must be pinned to the exact same version.** Mismatched versions cause runtime errors. Pin each package to `6.4.0` — do **not** use a floating range.
 
 ```json
 // package.json
 "dependencies": {
-  "react-native-purchasely": "6.3.0",
-  "@purchasely/react-native-purchasely-google": "6.3.0",
-  "@purchasely/react-native-purchasely-android-player": "6.3.0"
+  "react-native-purchasely": "6.4.0",
+  "@purchasely/react-native-purchasely-google": "6.4.0",
+  "@purchasely/react-native-purchasely-android-player": "6.4.0"
 }
 ```
 
 The two remaining alternative stores follow the same pattern:
 
 ```shell
-npm install @purchasely/react-native-purchasely-amazon@6.3.0 --save
-npm install @purchasely/react-native-purchasely-huawei@6.3.0 --save
+npm install @purchasely/react-native-purchasely-amazon@6.4.0 --save
+npm install @purchasely/react-native-purchasely-huawei@6.4.0 --save
 ```
 
 #### Complete Android Installation Example
@@ -160,9 +162,9 @@ For a typical app distributed on Google Play Store with video paywalls:
 
 ```shell
 # Install all required dependencies (same exact version)
-npm install react-native-purchasely@6.3.0 --save
-npm install @purchasely/react-native-purchasely-google@6.3.0 --save
-npm install @purchasely/react-native-purchasely-android-player@6.3.0 --save
+npm install react-native-purchasely@6.4.0 --save
+npm install @purchasely/react-native-purchasely-google@6.4.0 --save
+npm install @purchasely/react-native-purchasely-android-player@6.4.0 --save
 ```
 
 Then initialize with the Google store:
@@ -573,6 +575,8 @@ Purchasely.userLogin('123456789').then((refresh) => {
 
 You can also provide the user id at initialization with `Purchasely.builder('YOUR_API_KEY').appUserId('123456789').start()`.
 
+> 🚧 From SDK 6.4.0, when a user is logged in and you call `userLogin` with another user, the SDK logs the first user out and clears their attributes. Set the attributes of the new user **after** `userLogin`.
+
 ### User Logout
 
 ```typescript
@@ -789,6 +793,73 @@ The source values:
 
 - **`PLYUserAttributeSource.PURCHASELY`**: The change was initiated internally by the Purchasely SDK (e.g., from surveys)
 - **`PLYUserAttributeSource.CLIENT`**: The change was triggered directly by your app — you can usually ignore these since your app already has the data
+
+---
+
+## Forms
+
+From SDK 6.4.0, a Screen can contain a [form](https://docs.purchasely.com/docs/forms): text fields, switches and radio buttons that the user sends with a **Submit form** button. Set a form listener to receive all the values of the form in one call.
+
+```typescript
+Purchasely.addFormListener(({ formId, values, presentation }) => {
+  if (formId !== 'onboarding_profile') return;
+  const firstName = values.first_name as string | undefined;
+  const newsletter = (values.newsletter as boolean | undefined) ?? false;
+  // Save the profile in your backend
+});
+```
+
+- The SDK calls the listener after it saved the user attributes of the form. The next action of the button does not wait for your listener.
+- The key of each value is the name of the field. A text field gives a string, a switch a boolean, radio buttons a string, a quiz with several answers a list of strings. An empty or hidden text field gives no key.
+- Each quiz is also a form, with the form id `<quiz id>_form`.
+- `addFormListener` returns a subscription: `subscription.remove()` removes this listener, and `Purchasely.removeFormListener()` removes all of them.
+
+See [Receive form values in your app](https://docs.purchasely.com/docs/receiving-form-values).
+
+---
+
+## Custom Screens (BYOS)
+
+From SDK 6.4.0, a [Custom Screen](https://docs.purchasely.com/docs/byos) lets you show a screen of your app inside a Flow. You configure it in the Console with the layout **Bring Your Own Screen**.
+
+The SDK shows one React component of your app for every Custom Screen. The component reads the Screen ID and renders the correct screen.
+
+1. Register the component with `AppRegistry`, in `index.js`:
+
+   ```javascript
+   AppRegistry.registerComponent('PurchaselyCustomScreen', () => PurchaselyCustomScreen);
+   ```
+2. Give its name to the SDK, after `start()`:
+
+   ```typescript
+   await Purchasely.setCustomScreenProvider({ componentName: 'PurchaselyCustomScreen' });
+   ```
+3. Write the component. The `usePurchaselyCustomScreen` hook gives the presentation and the functions to leave the screen:
+
+   ```tsx
+   import { type PLYCustomScreenProps, usePurchaselyCustomScreen } from 'react-native-purchasely';
+
+   export default function PurchaselyCustomScreen(props: PLYCustomScreenProps) {
+     const { presentation, executeConnection, close } = usePurchaselyCustomScreen(props);
+
+     switch (presentation.screenId) {
+       case 'login':
+         return <LoginScreen onSuccess={() => executeConnection('login')} onCancel={close} />;
+       default:
+         return null;
+     }
+   }
+   ```
+
+`presentation.connections` gives the ids of the connections. `executeConnection()` with no id runs the default connection. To remove the component, call `Purchasely.removeCustomScreenProvider()`.
+
+On iOS, your app delegate must be a subclass of `RCTAppDelegate`, or have a `reactNativeFactory` property (the template of React Native 0.79 and later, and Expo). If not, the SDK does not show the Custom Screen and logs a warning.
+
+**Limits**
+
+- On iOS, `back()` closes the whole Flow. To go back one step, use a connection that goes back.
+- Outside of a Flow, on Android, `close()` does not close the Custom Screen: use `back()`. On iOS, `display()` does not complete after `close()`.
+- A Custom Screen does not show in an inline `PLYPresentationView`.
 
 ---
 
@@ -1162,7 +1233,7 @@ Each call replaces the full list of refused purposes. Pass every refused purpose
 
 2. **Purchases not validating / paywall does not auto-close after purchase**: You are likely in the new default `'observer'` mode. Pass `.runningMode('full')` for Purchasely to own the purchase flow. In observer mode, presentations do not auto-close — dismiss them yourself with `request.close()`.
 
-3. **Purchases not working on Android**: Verify that you've added `@purchasely/react-native-purchasely-google` and that all Purchasely packages are pinned to the exact same version (`6.3.0`).
+3. **Purchases not working on Android**: Verify that you've added `@purchasely/react-native-purchasely-google` and that all Purchasely packages are pinned to the exact same version (`6.4.0`).
 
 4. **Paywall not displaying**: Check that:
    - The placement / screen exists in your Purchasely Console

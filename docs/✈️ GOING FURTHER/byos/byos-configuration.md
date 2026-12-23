@@ -16,11 +16,12 @@ next:
 ---
 > 🚧 Requirements
 >
-> BYOS requires SDK **v5.6** ([changelog](/changelog/56)) or later and the use of the `display()` method to show In-App Experiences.
+> BYOS requires the use of the `display()` method to show In-App Experiences, and this SDK version or later:
 >
-> The API described on these pages is the **6.0** one, and BYOS is available on **native Swift and Kotlin only** — React Native, Flutter and Cordova support is planned. See the [v5 → v6 migration guides](migrating-from-sdk-5-to-6) if you are still on 5.x.
+> * iOS (Swift) and Android (Kotlin): **5.6** ([changelog](/changelog/56))
+> * React Native and Flutter: **6.4.0**
 >
-> It is currently available for **native Swift and Kotlin apps** and will be extended to React Native, Flutter, and Cordova in a future release.
+> BYOS is not available on Cordova. The code on these pages is for SDK v6. If you are still on 5.x, see the [v5 → v6 migration guides](migrating-from-sdk-5-to-6).
 
 # Creating a Custom Screen
 

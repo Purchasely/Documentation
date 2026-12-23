@@ -16,7 +16,7 @@ next:
 ---
 > 🚧 Minimum SDK versions
 >
-> The lifecycle described here is the **v6** display API. The native SDKs are at 6.4.0, the bridges at 6.3.0.
+> The lifecycle described here is the **v6** display API. All the SDKs are at 6.4.0.
 >
 > * iOS: 6.1.0
 > * Android: 6.1.0

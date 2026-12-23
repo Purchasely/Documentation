@@ -22,7 +22,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Text fields and forms are available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**. On an older SDK, the Screen does not show the text fields, and the submit button goes directly to its next action.
+  Text fields and forms are available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**. On an older SDK, the Screen does not show the text fields, and the submit button goes directly to its next action.
 </Callout>
 
 A form collects answers in a Screen. The user fills the fields, then taps a button. The SDK checks the fields, saves the answers and sends all of them to your app in one call.

@@ -261,7 +261,7 @@ Purchasely.userLogin("123456789", (shouldRefresh) => {
 
 > 🚧 Login with another user
 >
-> From SDK 6.4.0 on iOS and Android, when a user is logged in and you call `userLogin` with another user, the SDK logs the first user out. It sends `USER_LOGGED_OUT`, then `USER_LOGGED_IN`, and clears the user attributes of the first user. Set the attributes of the new user **after** `userLogin`.
+> From SDK 6.4.0, when a user is logged in and you call `userLogin` with another user, the SDK logs the first user out. It sends `USER_LOGGED_OUT`, then `USER_LOGGED_IN`, and clears the user attributes of the first user. Set the attributes of the new user **after** `userLogin`.
 
 ## Authenticate from Purchasely Screen
 

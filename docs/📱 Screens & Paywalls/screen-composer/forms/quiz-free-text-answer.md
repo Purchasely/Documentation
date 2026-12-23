@@ -19,7 +19,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  A free-text answer in a quiz is available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**. On an older SDK, the Screen does not show the text field, and the quiz works as before.
+  A free-text answer in a quiz is available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**. On an older SDK, the Screen does not show the text field, and the quiz works as before.
 </Callout>
 
 A quiz gives a list of answers. Sometimes the user wants to give another answer. With a free-text answer, the quiz shows a text field when the user selects the answer "Other", and your app receives the text.

@@ -19,7 +19,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Radio buttons in forms are available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**.
+  Radio buttons in forms are available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**.
 </Callout>
 
 Radio buttons ask a question with one answer, for example "What is your age range?". The user selects one answer. When the user selects another answer, the first one is deselected.

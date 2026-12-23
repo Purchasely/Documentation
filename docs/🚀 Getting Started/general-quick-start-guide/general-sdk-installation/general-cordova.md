@@ -15,10 +15,10 @@ We rely on [NPM](https://www.npmjs.com/package/@purchasely/cordova-plugin-purcha
 # Main dependency
 
 ```shell
-cordova plugin add @purchasely/cordova-plugin-purchasely@6.3.0
+cordova plugin add @purchasely/cordova-plugin-purchasely@6.4.0
 ```
 
-On iOS, the Purchasely SDK comes from **Swift Package Manager**. Use `cordova-ios` 8 or later.
+On iOS, the Purchasely SDK comes from **Swift Package Manager**. Use `cordova-ios` 8 or later. An older version uses CocoaPods, where the last version of the Purchasely SDK is 6.3.0, so the installation does not find 6.4.0.
 
 Don't forget to change the minimum OS versions to match Purchasely requirements (iOS 13.4 / Android 23)
 
@@ -56,8 +56,8 @@ We do include a store by default in our SDK, with Android you can choose to use 
 
   ```json package.json
   "dependencies": {
-    "@purchasely/cordova-plugin-purchasely": "6.3.0",
-    "@purchasely/cordova-plugin-purchasely-google": "6.3.0"
+    "@purchasely/cordova-plugin-purchasely": "6.4.0",
+    "@purchasely/cordova-plugin-purchasely-google": "6.4.0"
   },
   ```
 </Callout>

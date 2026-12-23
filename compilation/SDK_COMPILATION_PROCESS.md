@@ -12,7 +12,7 @@ The goal is to compile all scattered documentation into a single, comprehensive 
 
 ## Target version & sources of truth (v6)
 
-The compiled docs target the stable v6 SDKs (**6.4.0** on iOS and Android, **6.3.0** on React Native, Flutter and Cordova). When compiling or re-compiling, verify every API name, signature, enum case and default against the authoritative sources — **do not guess or rely on the scattered docs alone**:
+The compiled docs target the stable v6 SDKs (**6.4.0** on every platform). When compiling or re-compiling, verify every API name, signature, enum case and default against the authoritative sources — **do not guess or rely on the scattered docs alone**:
 
 | Platform | Migration guide (authoritative) | SDK source to grep |
 |----------|---------------------------------|--------------------|
@@ -248,9 +248,9 @@ Include a note like this in each platform:
 > Example for React Native (use the matching released version for your platform):
 > ```json
 > "dependencies": {
->   "react-native-purchasely": "6.3.0",
->   "@purchasely/react-native-purchasely-google": "6.3.0",
->   "@purchasely/react-native-purchasely-android-player": "6.3.0"
+>   "react-native-purchasely": "6.4.0",
+>   "@purchasely/react-native-purchasely-google": "6.4.0",
+>   "@purchasely/react-native-purchasely-android-player": "6.4.0"
 > }
 > ```
 
@@ -408,7 +408,7 @@ Before finalizing the documentation:
 - [ ] Consistent formatting throughout
 - [ ] All sections have content
 - [ ] Links to Purchasely Console are correct
-- [ ] Version number is **6.4.0** on iOS and Android, **6.3.0** on React Native, Flutter and Cordova
+- [ ] Version number is **6.4.0** on every platform
 - [ ] Table of contents matches actual sections
 
 ---

@@ -41,9 +41,7 @@ It might seem odd to bring your own paywall in a no-code environment, but it can
 
 > 🚧 Requirements
 >
-> BYOS requires SDK **v5.6** ([changelog](/changelog/56)) or later and the use of the `display()` method to show In-App Experiences.
->
-> The API described in the BYOS guides is the **6.0** one, and BYOS is available on **native Swift and Kotlin only** — React Native, Flutter and Cordova support is planned.
+> BYOS requires the use of the `display()` method to show In-App Experiences, and SDK **5.6** ([changelog](/changelog/56)) or later on iOS and Android, **6.4.0** or later on React Native and Flutter. It is not available on Cordova.
 
 <br />
 

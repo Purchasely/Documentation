@@ -15,7 +15,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  The form listener is available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**.
+  The form listener is available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**.
 </Callout>
 
 When the user sends a [form](building-a-form), the SDK gives all its values to your app in one call. Your app receives:
@@ -26,7 +26,7 @@ When the user sends a [form](building-a-form), the SDK gives all its values to y
 
 # Set the form listener
 
-Set the listener once, for example when your app starts. The SDK keeps it until you set another one, or `nil` / `null`.
+Set the listener once, for example when your app starts. The SDK keeps it until you remove it.
 
 ```swift Swift
 import Purchasely
@@ -64,27 +64,72 @@ Purchasely.setFormListener(new FormListener() {
     }
 });
 ```
-```javascript React Native
-// Coming soon
+```typescript React Native
+Purchasely.addFormListener(({ formId, values, presentation }) => {
+  if (formId !== 'onboarding_profile') return;
+  const firstName = values.first_name as string | undefined;
+  const newsletter = (values.newsletter as boolean | undefined) ?? false;
+  // Save the profile in your backend
+});
 ```
-```javascript Flutter
-// Coming soon
+```dart Flutter
+class MyFormListener implements FormListener {
+  @override
+  void onFormSubmitted(String formId, Map<String, dynamic> values, PLYPresentation? presentation) {
+    if (formId != 'onboarding_profile') return;
+    final firstName = values['first_name'] as String?;
+    final newsletter = values['newsletter'] as bool? ?? false;
+    // Save the profile in your backend
+  }
+}
+
+Purchasely.setFormListener(MyFormListener());
 ```
 ```javascript Cordova
-// Coming soon
+Purchasely.addFormListener(
+  function (form) {
+    if (form.formId !== 'onboarding_profile') return;
+    var firstName = form.values.first_name; // undefined when the field is empty
+    var newsletter = form.values.newsletter === true;
+    // Save the profile in your backend
+  },
+  function (error) { console.error('Form listener error:', error); }
+);
 ```
 
-On iOS, the SDK keeps a strong reference to the delegate until you call `Purchasely.setFormDelegate(nil)`.
+## Remove the form listener
+
+```swift Swift
+Purchasely.setFormDelegate(nil)
+```
+```kotlin
+Purchasely.formListener = null
+```
+```java
+Purchasely.setFormListener(null);
+```
+```typescript React Native
+Purchasely.removeFormListener();
+```
+```dart Flutter
+Purchasely.clearFormListener();
+```
+```javascript Cordova
+Purchasely.removeFormListener();
+```
+
+* On iOS, the SDK keeps a strong reference to the delegate until you remove it.
+* On React Native, you can add several listeners. `addFormListener` returns a subscription: `subscription.remove()` removes this listener, and `removeFormListener()` removes all of them. On the other platforms, a new listener replaces the previous one.
 
 # The values
 
 | Field | Type of the value |
 | :-- | :-- |
 | [Text field](text-fields) | The text, without the spaces at the start and at the end (`String`). |
-| [Switch](switches) | `true` or `false` (`Bool` on iOS, `Boolean` on Android). With custom values in **States and values**, the text of the value (`String`). |
+| [Switch](switches) | `true` or `false` (a Boolean). With custom values in **States and values**, the text of the value (`String`). |
 | [Radio buttons](radio-buttons) | The value of the selected picker (`String`). The values `true` and `false` arrive as Booleans. |
 | Quiz with one answer | The value of the selected answer (`String`). |
-| Quiz with several answers | The values of the selected answers, in the order of the selection: `[String]` on iOS, `List<String>` on Android. It is an array also when the user selected one answer. |
+| Quiz with several answers | The values of the selected answers, in the order of the selection, as a list of `String`. It is a list also when the user selected one answer. |
 
 A field gives **no entry** when:
 
@@ -109,8 +154,8 @@ The SDK calls the listener once each time the user taps a **Submit form** button
 
 1. The SDK checks the fields. A form that is not valid shows its errors and does not call the listener.
 2. The SDK saves the [user attributes](saving-to-user-attributes) of the fields.
-3. The SDK calls the listener, on the main thread.
-4. The button runs its next action, for example **Close**.
+3. The SDK calls the listener, on the main thread in Swift and Kotlin.
+4. The button runs its next action, for example **Close**. It does not wait for the network calls of your listener.
 
 The SDK does not call the listener when a field saves its attribute right away, when the user leaves a field, or when the user closes the Screen.
 

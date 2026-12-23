@@ -51,11 +51,11 @@ generate_prompt() {
     local output_file="platform/${platform}.md"
 
     cat > "compile_${platform}_prompt.txt" << EOF
-Compile / RE-compile the comprehensive ${platform_upper} SDK documentation file, targeting SDK v6.4.0 (iOS, Android) or v6.3.0 (React Native, Flutter, Cordova), following compilation/SDK_COMPILATION_PROCESS.md.
+Compile / RE-compile the comprehensive ${platform_upper} SDK documentation file, targeting SDK v6.4.0, following compilation/SDK_COMPILATION_PROCESS.md.
 
 TASK: (Over)write ${output_file}
 
-PLATFORM: ${platform_upper}   (target SDK version: 6.4.0 on iOS and Android, 6.3.0 on React Native, Flutter and Cordova)
+PLATFORM: ${platform_upper}   (target SDK version: 6.4.0)
 
 PROCESS TO FOLLOW:
 1. Read compilation/SDK_COMPILATION_PROCESS.md for the complete process and the standard 15-section structure.
@@ -186,9 +186,9 @@ main() {
 
             # Create a master instruction file
             cat > "COMPILE_ALL_PLATFORMS.md" << 'EOF'
-# Compile All Platform SDKs (target SDK v6.4.0 on iOS and Android, v6.3.0 on the bridges)
+# Compile All Platform SDKs (target SDK v6.4.0)
 
-Please (re)compile SDK documentation for all platforms following the process in `SDK_COMPILATION_PROCESS.md`. Target SDK version is **6.4.0** on iOS and Android, **6.3.0** on React Native, Flutter and Cordova. If a `platform/<platform>.md` already exists, use it as the structural/quality template and overwrite it with refreshed v6 content.
+Please (re)compile SDK documentation for all platforms following the process in `SDK_COMPILATION_PROCESS.md`. Target SDK version is **6.4.0** on every platform. If a `platform/<platform>.md` already exists, use it as the structural/quality template and overwrite it with refreshed v6 content.
 
 ## Sources of truth for v6 (verify against these — do not guess)
 

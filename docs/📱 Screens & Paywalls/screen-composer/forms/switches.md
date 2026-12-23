@@ -19,7 +19,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Switches in forms, and the settings of this page, are available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**.
+  Switches in forms, and the settings of this page, are available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**.
 </Callout>
 
 A switch lets the user turn an option on or off, for example "Send me the weekly newsletter" or "I accept the terms of use". You can send its state to your app with a [form](building-a-form), save it as a [user attribute](saving-to-user-attributes), and show or hide other components with it.

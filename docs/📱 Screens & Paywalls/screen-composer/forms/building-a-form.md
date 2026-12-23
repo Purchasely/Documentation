@@ -19,7 +19,7 @@ next:
 <Callout icon="📘" theme="info">
   ### Availability
 
-  Forms are available from version **6.4.0** of the Purchasely SDK on **iOS** and **Android**. On an older SDK, the Screen does not show the text fields, and the submit button goes directly to its next action.
+  Forms are available from version **6.4.0** of the Purchasely SDK on **iOS**, **Android**, **React Native**, **Flutter** and **Cordova**. On an older SDK, the Screen does not show the text fields, and the submit button goes directly to its next action.
 </Callout>
 
 A form groups the fields of a Screen. When the user taps the submit button, the SDK checks the fields, saves their user attributes and sends all their values to your app in one call.
