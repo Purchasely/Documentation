@@ -123,7 +123,7 @@ This key gives Purchasely read access to Apple data that the StoreKit 2 key cann
 1. Sign in to [App Store Connect](https://appstoreconnect.apple.com/) as an **Account Holder** or **Admin** to create a team key.
 2. Open **Users and Access → Integrations → App Store Connect API → Team Keys**. If API access has not been enabled, the Account Holder must first use **Request Access**.
 3. Click **Generate API Key** (or **+**) and name it, for example, `Purchasely`.
-4. Under **Access**, select **Admin**. Apple accepts the analytics report request behind the Retention Messaging report only from an Admin key. For catalog access alone, a role that can read the app's in-app purchases and subscriptions is enough.
+4. Under **Access**, select **Admin**. Apple accepts the analytics report request behind the Retention Messaging report only from an Admin key. For catalog access alone, a role that can read the app's in-app purchases and subscriptions is enough. If you cannot share an Admin key, see [Without sharing an Admin key](#without-sharing-an-admin-key).
 5. Generate the key, download its `.p8` private key file, and copy the **Key ID** and **Issuer ID**. Apple allows only one download of the private key, so store it securely.
 
 Use a **team key** for this integration. Apple team keys cover all apps in the account; Purchasely only reads the app configured in Purchasely.
@@ -140,3 +140,61 @@ In the Purchasely Console, select your application and open **Setup → Platform
 4. Save your changes.
 
 Your Purchasely administrator needs **Setup → Platforms → View** to see the credentials and **Edit** to change them. To read the Apple catalog through MCP, grant **Setup → Apple catalog → View (MCP only)** when inviting or configuring the administrator, and include it in the MCP connection's consent. Renew the connection's consent if it was authorized before this permission was granted.
+
+## Without sharing an Admin key
+
+Apple requires the Admin role only to create the analytics report request, one time for each app. A key with the **Sales and Reports** role is sufficient to read the report. Thus, you can create the request yourself and give Purchasely a key with fewer permissions.
+
+1. Save the script below as `create_analytics_report_request.py`.
+2. Run the script one time on your computer, with an App Store Connect API team key that has the **Admin** role. This key stays on your computer.
+3. Create a second team key with the **Sales and Reports** role, then [configure this key in Purchasely](#configure-the-key-in-purchasely).
+
+Apple generates the first report in 1 to 2 days. Then, Purchasely imports the report each night.
+
+```python
+#!/usr/bin/env python3
+# Creates Apple's ONGOING analytics report request for one app. Needs an Admin team key.
+import sys
+import time
+
+import jwt
+import requests
+
+issuer_id, key_id, key_path, app_apple_id = sys.argv[1:]
+
+now = int(time.time())
+token = jwt.encode(
+    {"iss": issuer_id, "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+    open(key_path).read(),
+    algorithm="ES256",
+    headers={"kid": key_id},
+)
+
+response = requests.post(
+    "https://api.appstoreconnect.apple.com/v1/analyticsReportRequests",
+    headers={"Authorization": f"Bearer {token}"},
+    json={"data": {
+        "type": "analyticsReportRequests",
+        "attributes": {"accessType": "ONGOING"},
+        "relationships": {"app": {"data": {"type": "apps", "id": app_apple_id}}},
+    }},
+)
+print(response.status_code, response.text)
+```
+
+```shell
+pip install "pyjwt[crypto]" requests
+python3 create_analytics_report_request.py ISSUER_ID KEY_ID AuthKey_KEYID.p8 APP_APPLE_ID
+```
+
+| Argument | Where to find it |
+| :-- | :-- |
+| `ISSUER_ID`, `KEY_ID` | App Store Connect, **Users and Access → Integrations → App Store Connect API → Team Keys** |
+| `AuthKey_KEYID.p8` | The private key file of the Admin key |
+| `APP_APPLE_ID` | The numeric **Apple ID** of the app, in App Store Connect, **App Information** |
+
+The script prints the status code and the answer from Apple:
+
+* `201`: Apple created the request.
+* `409`: a request exists for this app. No other step is necessary.
+* `403`: the key does not have the Admin role.
