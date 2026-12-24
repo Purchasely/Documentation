@@ -17440,6 +17440,102 @@
         "x-required-scope": "experiences.screens:view"
       }
     },
+    "/management/v1/applications/{application_id}/simulated_purchases": {
+      "post": {
+        "description": "Simulate the App Store purchase of a plan by a user, on an app set up as a test store app. The purchase is processed like a sandbox purchase and has no amount. Errors: TEST_STORE_REQUIRED (403), PLATFORM_NOT_STOREKIT2 (422).\n\n**Required scope:** `customers.simulated_purchases:create`",
+        "operationId": "post_management_v1_applications_application_id_simulated_purchases",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "offer": {
+                    "description": "intro, or promotional with promo_offer_id.",
+                    "enum": [
+                      "intro",
+                      "promotional"
+                    ],
+                    "type": "string"
+                  },
+                  "plan_id": {
+                    "description": "Plan public_id. The plan needs an App Store distribution.",
+                    "type": "string"
+                  },
+                  "promo_offer_id": {
+                    "description": "Promotional offer public_id of the plan, with an App Store offer id.",
+                    "type": "string"
+                  },
+                  "user_id": {
+                    "description": "Your own identifier of the user who buys.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "user_id",
+                  "plan_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "simulated_purchase": {
+                      "properties": {
+                        "receipt_id": {
+                          "format": "uuid",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "receipt_id"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "simulated_purchase"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Simulate an App Store purchase",
+        "tags": [
+          "Simulated Purchases"
+        ],
+        "x-required-scope": "customers.simulated_purchases:create"
+      }
+    },
     "/management/v1/applications/{application_id}/surveys": {
       "get": {
         "description": "List surveys for an application.\n\n**Required scope:** `setup.surveys:view`",
@@ -24488,6 +24584,9 @@
       "name": "Screens"
     },
     {
+      "name": "Simulated Purchases"
+    },
+    {
       "name": "Subscriptions"
     },
     {
@@ -24549,6 +24648,7 @@
       "name": "Customers",
       "tags": [
         "One-Time Purchases",
+        "Simulated Purchases",
         "Subscriptions",
         "Users"
       ]
