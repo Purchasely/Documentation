@@ -17440,6 +17440,108 @@
         "x-required-scope": "experiences.screens:view"
       }
     },
+    "/management/v1/applications/{application_id}/setup_status": {
+      "get": {
+        "description": "Check what stops an application from selling. Each check is `ok`, `warning` or `missing`; `ready` is true when no check is `missing`. It covers stores, store keys, products, plans, store product ids, stored prices, screens and the screen a placement shows. Prices come from what is already loaded and do not block.\n\n**Required scope:** `setup.apps:view`",
+        "operationId": "get_management_v1_applications_application_id_setup_status",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "setup_status": {
+                      "properties": {
+                        "application_id": {
+                          "type": "string"
+                        },
+                        "checks": {
+                          "items": {
+                            "properties": {
+                              "console_id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "console_section": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "enum": [
+                                  "ok",
+                                  "missing",
+                                  "warning"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "status",
+                              "message",
+                              "console_section",
+                              "console_id"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "ready": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "application_id",
+                        "ready",
+                        "checks"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "setup_status"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Get an application's setup status",
+        "tags": [
+          "Applications"
+        ],
+        "x-required-scope": "setup.apps:view"
+      }
+    },
     "/management/v1/applications/{application_id}/simulated_purchases": {
       "post": {
         "description": "Simulate the App Store purchase of a plan by a user, on an app set up as a test store app. The purchase is processed like a sandbox purchase and has no amount. Errors: TEST_STORE_REQUIRED (403), PLATFORM_NOT_STOREKIT2 (422).\n\n**Required scope:** `customers.simulated_purchases:create`",

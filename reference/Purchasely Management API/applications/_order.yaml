@@ -3,3 +3,4 @@
 - patch_management_v1_applications_application_id
 - get_management_v1_applications_application_id_colors_palette
 - patch_management_v1_applications_application_id_update_colors_palette
+- get_management_v1_applications_application_id_setup_status
