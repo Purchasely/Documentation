@@ -39,7 +39,7 @@
             }
           }
         },
-        "description": "RATE_LIMITED — the coarse per-key, per-write, per-heavy-read, or per-moderate-read rate limit tier was exceeded.",
+        "description": "RATE_LIMITED — the coarse per-key, per-write, per-heavy-read, per-moderate-read, or per-store-catalog-read rate limit tier was exceeded.",
         "headers": {
           "X-RateLimit-Limit": {
             "description": "Requests allowed in the current window.",
@@ -60,6 +60,26 @@
             }
           }
         }
+      },
+      "StoreNotFound": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "NOT_FOUND — the store has no such resource (for example an unknown subscription group or base plan)."
+      },
+      "StoreUnavailable": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "The store timed out, throttled the request or failed (for example GOOGLE_TIMEOUT or APPLE_RATE_LIMITED). The same request can succeed later: retry with a delay."
       },
       "ValidationFailed": {
         "content": {
@@ -113,7 +133,7 @@
     }
   },
   "info": {
-    "description": "Manage your Purchasely catalog, monetization, targeting, screens, engagement, and webhooks over HTTPS.\n\n## Authentication\n\nEvery request must carry your Management API key as a bearer token:\n\n```\nAuthorization: Bearer pk_mgmt_live_xxx\n```\n\nCreate your keys in the Purchasely console: open the account menu (bottom left, your avatar) and choose **Management API keys**. The page is available to administrators who hold the `account.api_keys:manage` permission (included in the Full, Developer and Editor roles, or granted by a custom role). For each key you choose:\n\n- a **name**;\n- the **applications** it covers: a specific set, or every application you can access, now and in the future;\n- its **scopes** (see below);\n- an optional **expiration** date. Without one, the key expires after 90 days.\n\nThe key is shown only once, when you create it: store it securely. From the same page you can edit a key's scopes, rotate it (a new key is issued and the old one stops working immediately) or revoke it. A missing, invalid, expired or revoked key returns `401` with the code `UNAUTHORIZED`.\n\n## Scopes\n\nEach endpoint requires one scope, listed under **Required scope** on the endpoint. A scope has the form `category.object:verb`, for example `setup.products:view`, `targeting.audiences:edit` or `experiences.screens:publish`. The verbs are `view`, `create`, `edit`, `delete`, `publish` and `restore`.\n\nA key only holds the scopes you give it, and you can only give a key scopes that you hold yourself. Account scopes (`account.*`: billing, administrators, API keys, app creation) are never available on a key. A request to an endpoint whose scope the key does not hold returns `403`.\n\n## Rate limits\n\nEach key is limited to:\n\n- **60 requests per minute** on every endpoint (the general limit);\n- **10 requests per minute** on writes (`POST`, `PUT`, `PATCH`, `DELETE`), on top of the general limit;\n- **20 requests per minute** on heavy reads (dashboards other than the moderate ones below, subscription and one-time purchase lists, A/B test variant statistics, survey results), on top of the general limit;\n- **30 requests per minute** on moderate reads (`dashboard/mrr_evolution_live`, `dashboard/one_time_purchases_revenues`, `dashboard_v2/sdk_evolution`, `dashboard_v2/paywall_latency`, `dashboard_v2/subscription_reactivations` and `campaigns/index_stats`), on top of the general limit.\n\nCounters are kept per key and per resource. Successful responses and `429` responses carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (a Unix timestamp, in seconds) for the limit of the request's category: writes, heavy reads, moderate reads, or otherwise the general limit; other error responses may omit them. A request can still be refused by another limit that applies to it (for example a heavy read refused by the general limit), so a `429` can show remaining capacity.\n\nOver a limit, the API returns `429` with the code `RATE_LIMITED`. Retry after `X-RateLimit-Reset`; when a `429` shows remaining capacity, slow down across all your requests.\n\n## Ignored parameters\n\nA parameter an endpoint does not support is ignored, and the request still succeeds. When a request carries such a parameter, the response says so: a `Purchasely-Ignored-Parameters` header lists the names (comma-separated, sorted), and a successful response body has a `warnings` array with one entry: `{\"code\": \"IGNORED_PARAMETERS\", \"message\": \"...\", \"parameters\": [\"created_at_from\"], \"more\": 0}`. `more` counts names left out of `parameters` (a list over 20 names, or a name that is not made of letters, digits and `_ . [ ] -`). A parameter sent in a form the endpoint does not read, such as `status=ACTIVE` where only `status[]` is supported, is reported too. Nothing is added when every parameter was read. If a filter you sent shows up here, it did not filter anything.\n\n## Your first request\n\nList the applications your key can access:\n\n```\ncurl https://api.purchasely.io/management/v1/applications \\\n  -H \"Authorization: Bearer pk_mgmt_live_xxx\"\n```\n\n## Conventions\n\n- **Array query parameters** — send one bracketed key per value: `date_range[]=2026-10-01&date_range[]=2026-10-25`. A repeated plain key (`date_range=…&date_range=…`) or a comma-joined value is not read as a list.\n- **Field selection** — endpoints that return a resource accept a `fields` query parameter (an explicit list of field names, or `[\"*\"]` for every field) to control response size. Omit it for the endpoint's default field set. It is listed under the parameters of each endpoint that supports it; the dashboards, the deletions and a few other endpoints do not take it.\n- **Pagination** — list endpoints accept `page` and `per_page`, and responses include pagination metadata.\n- **Errors** — failures return a consistent envelope: `{ \"error\": { \"code\": \"...\", \"messages\": [...] } }`.\n- **Confirmation** — destructive or high-impact writes use a two-step flow: the first call returns `CONFIRMATION_REQUIRED` with a `confirm_token`; resend the identical request with that token. The change is then attempted and can still be rejected, for example with `422` and `VALIDATION_FAILED`.\n- **Live metrics** — a few live metrics take over a minute on large apps: live users, active subscribers and trials. API keys do not get them (`dashboard/trials_live` returns `403`). Read them in the Purchasely console.\n\n_This reference is generated from the live API and always reflects the current surface._",
+    "description": "Manage your Purchasely catalog, monetization, targeting, screens, engagement, and webhooks over HTTPS.\n\n## Authentication\n\nEvery request must carry your Management API key as a bearer token:\n\n```\nAuthorization: Bearer pk_mgmt_live_xxx\n```\n\nCreate your keys in the Purchasely console: open the account menu (bottom left, your avatar) and choose **Management API keys**. The page is available to administrators who hold the `account.api_keys:manage` permission (included in the Full, Developer and Editor roles, or granted by a custom role). For each key you choose:\n\n- a **name**;\n- the **applications** it covers: a specific set, or every application you can access, now and in the future;\n- its **scopes** (see below);\n- an optional **expiration** date. Without one, the key expires after 90 days.\n\nThe key is shown only once, when you create it: store it securely. From the same page you can edit a key's scopes, rotate it (a new key is issued and the old one stops working immediately) or revoke it. A missing, invalid, expired or revoked key returns `401` with the code `UNAUTHORIZED`.\n\n## Scopes\n\nEach endpoint requires one scope, listed under **Required scope** on the endpoint. A scope has the form `category.object:verb`, for example `setup.products:view`, `targeting.audiences:edit` or `experiences.screens:publish`. The verbs are `view`, `create`, `edit`, `delete`, `publish` and `restore`.\n\nA key only holds the scopes you give it, and you can only give a key scopes that you hold yourself. Account scopes (`account.*`: billing, administrators, API keys, app creation) are never available on a key. A request to an endpoint whose scope the key does not hold returns `403`.\n\n## Rate limits\n\nEach key is limited to:\n\n- **60 requests per minute** on every endpoint (the general limit);\n- **10 requests per minute** on writes (`POST`, `PUT`, `PATCH`, `DELETE`), on top of the general limit;\n- **20 requests per minute** on heavy reads (dashboards other than the moderate ones below, subscription and one-time purchase lists, A/B test variant statistics, survey results), on top of the general limit;\n- **30 requests per minute** on moderate reads (`dashboard/mrr_evolution_live`, `dashboard/one_time_purchases_revenues`, `dashboard_v2/sdk_evolution`, `dashboard_v2/paywall_latency`, `dashboard_v2/subscription_reactivations` and `campaigns/index_stats`), on top of the general limit;\n- **10 requests per minute** on the six store catalog reads (`apple_catalog/in_app_purchases`, `apple_catalog/subscription_groups`, `apple_catalog/subscriptions`, `google_catalog/subscriptions`, `google_catalog/offers` and `google_catalog/one_time_products`), on one counter shared by the six, on top of the general limit.\n\nCounters are kept per key and per resource. Successful responses and `429` responses carry `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (a Unix timestamp, in seconds) for the limit of the request's category: writes, heavy reads, moderate reads, store catalog reads, or otherwise the general limit; other error responses may omit them. A request can still be refused by another limit that applies to it (for example a heavy read refused by the general limit), so a `429` can show remaining capacity.\n\nOver a limit, the API returns `429` with the code `RATE_LIMITED`. Retry after `X-RateLimit-Reset`; when a `429` shows remaining capacity, slow down across all your requests.\n\n## Ignored parameters\n\nA parameter an endpoint does not support is ignored, and the request still succeeds. When a request carries such a parameter, the response says so: a `Purchasely-Ignored-Parameters` header lists the names (comma-separated, sorted), and a successful response body has a `warnings` array with one entry: `{\"code\": \"IGNORED_PARAMETERS\", \"message\": \"...\", \"parameters\": [\"created_at_from\"], \"more\": 0}`. `more` counts names left out of `parameters` (a list over 20 names, or a name that is not made of letters, digits and `_ . [ ] -`). A parameter sent in a form the endpoint does not read, such as `status=ACTIVE` where only `status[]` is supported, is reported too. Nothing is added when every parameter was read. If a filter you sent shows up here, it did not filter anything.\n\n## Your first request\n\nList the applications your key can access:\n\n```\ncurl https://api.purchasely.io/management/v1/applications \\\n  -H \"Authorization: Bearer pk_mgmt_live_xxx\"\n```\n\n## Conventions\n\n- **Array query parameters** — send one bracketed key per value: `date_range[]=2026-10-01&date_range[]=2026-10-25`. A repeated plain key (`date_range=…&date_range=…`) or a comma-joined value is not read as a list.\n- **Field selection** — endpoints that return a resource accept a `fields` query parameter (an explicit list of field names, or `[\"*\"]` for every field) to control response size. Omit it for the endpoint's default field set. It is listed under the parameters of each endpoint that supports it; the dashboards, the deletions and a few other endpoints do not take it.\n- **Pagination** — list endpoints accept `page` and `per_page`, and responses include pagination metadata.\n- **Errors** — failures return a consistent envelope: `{ \"error\": { \"code\": \"...\", \"messages\": [...] } }`.\n- **Confirmation** — destructive or high-impact writes use a two-step flow: the first call returns `CONFIRMATION_REQUIRED` with a `confirm_token`; resend the identical request with that token. The change is then attempted and can still be rejected, for example with `422` and `VALIDATION_FAILED`.\n- **Live metrics** — a few live metrics take over a minute on large apps: live users, active subscribers and trials. API keys do not get them (`dashboard/trials_live` returns `403`). Read them in the Purchasely console.\n\n_This reference is generated from the live API and always reflects the current surface._",
     "title": "Purchasely Management API",
     "version": "1.0.0"
   },
@@ -1772,6 +1792,362 @@
           "Answers"
         ],
         "x-required-scope": "setup.surveys:edit"
+      }
+    },
+    "/management/v1/applications/{application_id}/apple_catalog/in_app_purchases": {
+      "get": {
+        "description": "List Apple consumables, non-consumables and non-renewing subscriptions for the configured iOS app. Optional purchase_type filter. Reads App Store Connect, not Purchasely plans. Requires an App Store Connect API key, not just the StoreKit 2 key. Does not include prices, localizations or offers.\n\n**Required scope:** `setup.apple_catalog:view`",
+        "operationId": "get_management_v1_applications_application_id_apple_catalog_in_app_purchases",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque next_cursor from the previous page; valid with the same other arguments. Absent for the first page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum items per Apple page (1–200, default 100). meta.next_cursor names the next page while meta.has_more is true.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Optional Apple type: CONSUMABLE, NON_CONSUMABLE or NON_RENEWING_SUBSCRIPTION. Without it, the list covers all three. Non-renewing duration is not supplied by Apple.",
+            "in": "query",
+            "name": "purchase_type",
+            "required": false,
+            "schema": {
+              "enum": [
+                "CONSUMABLE",
+                "NON_CONSUMABLE",
+                "NON_RENEWING_SUBSCRIPTION"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "in_app_purchases": {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "meta": {
+                      "properties": {
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "description": "Pass as cursor, with the same other arguments, to read the next page. Absent on the last page.",
+                          "type": "string"
+                        },
+                        "returned_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "enum": [
+                            "app_store_connect"
+                          ],
+                          "type": "string"
+                        },
+                        "total_count": {
+                          "description": "Apple's total for the listing, when it reports one.",
+                          "type": "integer"
+                        },
+                        "warnings": {
+                          "description": "Notes on how to read the records (subscriptions only).",
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "in_app_purchases"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/StoreNotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "summary": "List Apple in-app purchases",
+        "tags": [
+          "Apple Catalog"
+        ],
+        "x-required-scope": "setup.apple_catalog:view"
+      }
+    },
+    "/management/v1/applications/{application_id}/apple_catalog/subscription_groups": {
+      "get": {
+        "description": "List Apple subscription groups for the configured iOS app. A group's apple_id is the subscription_group_id of its Apple subscriptions. Requires an App Store Connect API key. This lists Apple groups, not Purchasely products.\n\n**Required scope:** `setup.apple_catalog:view`",
+        "operationId": "get_management_v1_applications_application_id_apple_catalog_subscription_groups",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque next_cursor from the previous page; valid with the same other arguments. Absent for the first page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum items per Apple page (1–200, default 100). meta.next_cursor names the next page while meta.has_more is true.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "meta": {
+                      "properties": {
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "description": "Pass as cursor, with the same other arguments, to read the next page. Absent on the last page.",
+                          "type": "string"
+                        },
+                        "returned_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "enum": [
+                            "app_store_connect"
+                          ],
+                          "type": "string"
+                        },
+                        "total_count": {
+                          "description": "Apple's total for the listing, when it reports one.",
+                          "type": "integer"
+                        },
+                        "warnings": {
+                          "description": "Notes on how to read the records (subscriptions only).",
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "subscription_groups": {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "subscription_groups"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/StoreNotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "summary": "List Apple subscription groups",
+        "tags": [
+          "Apple Catalog"
+        ],
+        "x-required-scope": "setup.apple_catalog:view"
+      }
+    },
+    "/management/v1/applications/{application_id}/apple_catalog/subscriptions": {
+      "get": {
+        "description": "List Apple auto-renewing subscriptions of the configured iOS app: every subscription group in one call, or one group when subscription_group_id is given. Each record carries its subscription_group_id, SKU, state, period and group level; suggested_purchasely_level negates the Apple rank, matching the existing SKU lookup. The level mapping is a suggestion, not a check. Does not include prices, localizations or offers.\n\n**Required scope:** `setup.apple_catalog:view`",
+        "operationId": "get_management_v1_applications_application_id_apple_catalog_subscriptions",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque next_cursor from the previous page; valid with the same other arguments. Absent for the first page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum items per Apple page (1–200, default 100). meta.next_cursor names the next page while meta.has_more is true.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Optional Apple numeric subscription group ID (apple_id) of this application's Apple catalog. Without it, the list covers every group.",
+            "in": "query",
+            "name": "subscription_group_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "meta": {
+                      "properties": {
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "description": "Pass as cursor, with the same other arguments, to read the next page. Absent on the last page.",
+                          "type": "string"
+                        },
+                        "returned_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "enum": [
+                            "app_store_connect"
+                          ],
+                          "type": "string"
+                        },
+                        "total_count": {
+                          "description": "Apple's total for the listing, when it reports one.",
+                          "type": "integer"
+                        },
+                        "warnings": {
+                          "description": "Notes on how to read the records (subscriptions only).",
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "subscriptions": {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "subscriptions"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/StoreNotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "summary": "List Apple subscriptions",
+        "tags": [
+          "Apple Catalog"
+        ],
+        "x-required-scope": "setup.apple_catalog:view"
       }
     },
     "/management/v1/applications/{application_id}/audiences": {
@@ -12935,6 +13311,366 @@
           "Fonts"
         ],
         "x-required-scope": "setup.fonts:edit"
+      }
+    },
+    "/management/v1/applications/{application_id}/google_catalog/offers": {
+      "get": {
+        "description": "List Google Play offers for one subscription base plan, including phases, eligibility and regional configuration. product_id and base_plan_id come from the app's Google Play subscription catalog. Does not create offers or modify the store.\n\n**Required scope:** `setup.google_catalog:view`",
+        "operationId": "get_management_v1_applications_application_id_google_catalog_offers",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque next_cursor from the previous page; valid with the same other arguments.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum items per Google page (1–200, default 20). meta.next_cursor names the next page while meta.has_more is true.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Two-letter region codes (e.g. [\"US\", \"FR\"]) whose full regional entries are returned. Without it, each regional list is replaced by regional_prices_summary (region_count and reference_prices for US, FR, GB, DE, JP). [\"ALL\"] returns every region (very large). A next_cursor is valid with the same value.",
+            "explode": true,
+            "in": "query",
+            "name": "regions[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Google subscription product_id, as in the app's Google Play subscription catalog.",
+            "in": "query",
+            "name": "product_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Google base_plan_id within that subscription.",
+            "in": "query",
+            "name": "base_plan_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "meta": {
+                      "properties": {
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "description": "Pass as cursor, with the same other arguments, to read the next page. Absent on the last page.",
+                          "type": "string"
+                        },
+                        "returned_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "enum": [
+                            "google_play"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "offers": {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "offers"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/StoreNotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "summary": "List Google Play offers",
+        "tags": [
+          "Google Catalog"
+        ],
+        "x-required-scope": "setup.google_catalog:view"
+      }
+    },
+    "/management/v1/applications/{application_id}/google_catalog/one_time_products": {
+      "get": {
+        "description": "List Google Play one-time products with localized listings and purchase options. Uses the configured Android package and service account. Google Play does not say whether a product is consumable, and a purchase option has no Purchasely distribution mapping.\n\n**Required scope:** `setup.google_catalog:view`",
+        "operationId": "get_management_v1_applications_application_id_google_catalog_one_time_products",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque next_cursor from the previous page; valid with the same other arguments.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum items per Google page (1–200, default 20). meta.next_cursor names the next page while meta.has_more is true.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Two-letter region codes (e.g. [\"US\", \"FR\"]) whose full regional entries are returned. Without it, each regional list is replaced by regional_prices_summary (region_count and reference_prices for US, FR, GB, DE, JP). [\"ALL\"] returns every region (very large). A next_cursor is valid with the same value.",
+            "explode": true,
+            "in": "query",
+            "name": "regions[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "meta": {
+                      "properties": {
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "description": "Pass as cursor, with the same other arguments, to read the next page. Absent on the last page.",
+                          "type": "string"
+                        },
+                        "returned_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "enum": [
+                            "google_play"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "one_time_products": {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "one_time_products"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/StoreNotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "summary": "List Google Play one-time products",
+        "tags": [
+          "Google Catalog"
+        ],
+        "x-required-scope": "setup.google_catalog:view"
+      }
+    },
+    "/management/v1/applications/{application_id}/google_catalog/subscriptions": {
+      "get": {
+        "description": "List Google Play subscriptions with base plans, billing periods, state, a regional price summary (full prices per region with the regions argument) and renewal/prepaid/installment details. Uses the configured Android package and service account. store_product_id combines productId:basePlanId. Google provides no ranking level: the Purchasely level of a mapped plan is the user's choice. No plans or distributions are created.\n\n**Required scope:** `setup.google_catalog:view`",
+        "operationId": "get_management_v1_applications_application_id_google_catalog_subscriptions",
+        "parameters": [
+          {
+            "description": "Public ID of the resource.",
+            "in": "path",
+            "name": "application_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Opaque next_cursor from the previous page; valid with the same other arguments.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum items per Google page (1–200, default 20). meta.next_cursor names the next page while meta.has_more is true.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Two-letter region codes (e.g. [\"US\", \"FR\"]) whose full regional entries are returned. Without it, each regional list is replaced by regional_prices_summary (region_count and reference_prices for US, FR, GB, DE, JP). [\"ALL\"] returns every region (very large). A next_cursor is valid with the same value.",
+            "explode": true,
+            "in": "query",
+            "name": "regions[]",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "meta": {
+                      "properties": {
+                        "has_more": {
+                          "type": "boolean"
+                        },
+                        "next_cursor": {
+                          "description": "Pass as cursor, with the same other arguments, to read the next page. Absent on the last page.",
+                          "type": "string"
+                        },
+                        "returned_count": {
+                          "type": "integer"
+                        },
+                        "source": {
+                          "enum": [
+                            "google_play"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "subscriptions": {
+                      "items": {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "subscriptions"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/StoreNotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/StoreUnavailable"
+          }
+        },
+        "summary": "List Google Play subscriptions",
+        "tags": [
+          "Google Catalog"
+        ],
+        "x-required-scope": "setup.google_catalog:view"
       }
     },
     "/management/v1/applications/{application_id}/placements": {
@@ -24626,6 +25362,9 @@
       "name": "Answers"
     },
     {
+      "name": "Apple Catalog"
+    },
+    {
       "name": "Applications"
     },
     {
@@ -24663,6 +25402,9 @@
     },
     {
       "name": "Fonts"
+    },
+    {
+      "name": "Google Catalog"
     },
     {
       "name": "One-Time Purchases"
@@ -24759,6 +25501,7 @@
       "name": "Setup",
       "tags": [
         "Answers",
+        "Apple Catalog",
         "Applications",
         "Client Errors",
         "Custom Event Properties",
@@ -24766,6 +25509,7 @@
         "Custom Properties",
         "Distributions",
         "Fonts",
+        "Google Catalog",
         "Plans",
         "Platforms",
         "Products",
