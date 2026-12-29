@@ -15437,7 +15437,7 @@
         "x-required-scope": "setup.plans:view"
       },
       "post": {
-        "description": "Add a store distribution (the store SKU / store_product_id) to a plan. Requires that store's platform configured on the app. For stripe, store_product_ids carries (an array of Stripe price IDs). store_product_id is frozen once a purchase has been made.\n\n**Required scope:** `setup.plans:edit`",
+        "description": "Link a plan to a product that already exists in a store, by its store_product_id. Nothing is created in the store. Requires that store's platform configured on the app. A plan has one distribution per store, and an existing one is not replaced; for stripe, store_product_ids adds prices to the linked ones. store_product_id is frozen once a purchase has been made.\n\n**Required scope:** `setup.plans:edit`",
         "operationId": "post_management_v1_applications_application_id_plans_plan_id_distributions",
         "parameters": [
           {
@@ -15491,7 +15491,7 @@
                     "type": "boolean"
                   },
                   "only_if_new": {
-                    "description": "When true, refuse replacing any existing has-one store distribution or re-adding a linked Stripe price. New Stripe prices remain additive. A repeated import changes no existing distribution.",
+                    "description": "When true, the call fails and changes nothing if the plan already has a distribution for this store, or one of these Stripe prices.",
                     "type": "boolean"
                   },
                   "store": {
@@ -15503,7 +15503,7 @@
                     "type": "string"
                   },
                   "store_product_ids": {
-                    "description": "stripe only — the Stripe price IDs. A plan can have many stripe distributions; this field carries the full set (stripe is has_many, not one-per-plan).",
+                    "description": "stripe only — the Stripe price IDs to add. A plan can have many; the prices already linked to it stay.",
                     "items": {
                       "type": "string"
                     },
