@@ -57,7 +57,7 @@ flutter pub add purchasely_android_player
 Add the native android dependency in the `build.gradle` file of your android project:
 
 ```groovy Gradle
-implementation 'io.purchasely:player:6.4.1'
+implementation 'io.purchasely:player:6.4.0'
 ```
 
 Already included in the SDK.
