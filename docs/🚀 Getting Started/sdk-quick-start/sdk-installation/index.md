@@ -52,7 +52,7 @@ The Purchasely SDK follows the version naming convention `x.y.z`:
 * **Minor (y)**: Incremented for new features, compatible with the current major version.
 * **Patch (z)**: Incremented for backward-compatible bug fixes.
 
-The latest version of the Android SDK is **6.4.1**. Pin the exact version, and do not use a floating range. Here is the pin for each platform:
+Pin the exact version, and do not use a floating range. Here is the pin for each platform:
 
 * **iOS (Swift Package Manager)**
   ```swift Package.swift

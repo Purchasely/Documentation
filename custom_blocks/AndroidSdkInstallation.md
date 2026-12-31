@@ -55,7 +55,7 @@ This dependency contains everything you need to make purchasely run **except** t
 
 ## Google Play Billing - Only for Subscription Apps
 
-Our SDK integrates Google Play Billing Library version 9.2.1 (from SDK 6.4.1). Gradle resolves your app to this version. You must not use another dependency with an older version in your project.
+Our SDK integrates Google Play Billing Library version 9.2.1 from SDK 6.4.1 (9.1.0 in SDK 6.3.0 and 6.4.0). Gradle resolves your app to this version. You must not use another dependency with an older version in your project.
 
 If your app calls the Billing Library directly, do not use the APIs that Billing 9 removes: `SkuDetails`, `SkuDetailsParams`, `BillingClient.SkuType` and `QueryPurchaseHistoryParams`. Read the [Billing 9 migration guide](https://developer.android.com/google/play/billing/migrate-gpblv9).
 

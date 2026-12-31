@@ -56,7 +56,7 @@ This dependency contains everything you need to make purchasely run **except** t
 
 ## Google Play Billing
 
-Our SDK integrates Google Play Billing Library version 9.2.1 (from SDK 6.4.1), you must not use with your project another dependency with an older version.
+Our SDK integrates Google Play Billing Library version 9.2.1 from SDK 6.4.1 (9.1.0 in SDK 6.3.0 and 6.4.0). You must not use with your project another dependency with an older version.
 
 `implementation 'io.purchasely:google-play:6.4.1'`
 
