@@ -72,14 +72,14 @@ Add the Purchasely artifacts to your app module. **All Purchasely dependencies m
 ```kotlin
 dependencies {
     // Core SDK — required. Contains everything except the store and the video player.
-    implementation("io.purchasely:core:6.4.0")
+    implementation("io.purchasely:core:6.4.1")
 
     // Google Play Billing — required for purchases on the Google Play Store.
     // Provides the GoogleStore class added to Purchasely.Builder.
-    implementation("io.purchasely:google-play:6.4.0")
+    implementation("io.purchasely:google-play:6.4.1")
 
     // Optional — video support for Screens containing video components.
-    implementation("io.purchasely:player:6.4.0")
+    implementation("io.purchasely:player:6.4.1")
 }
 ```
 
@@ -95,14 +95,14 @@ For Huawei or Amazon stores, add their Purchasely store artifact instead of, or 
 >
 > Mismatched versions cause runtime errors. Keep every Purchasely artifact on the same version:
 > ```kotlin
-> implementation("io.purchasely:core:6.4.0")
-> implementation("io.purchasely:google-play:6.4.0")
-> implementation("io.purchasely:player:6.4.0")
+> implementation("io.purchasely:core:6.4.1")
+> implementation("io.purchasely:google-play:6.4.1")
+> implementation("io.purchasely:player:6.4.1")
 > ```
 
 > 📘 Google Play Billing
 >
-> The `io.purchasely:google-play` artifact pulls in Google Play Billing Client v8 (`com.android.billingclient:billing:8.3.0`) transitively. Do not force an older billing dependency into your project.
+> The `io.purchasely:google-play` artifact pulls in Google Play Billing Client v9 (`com.android.billingclient:billing:9.2.1`) transitively. Do not force an older billing dependency into your project.
 
 ---
 

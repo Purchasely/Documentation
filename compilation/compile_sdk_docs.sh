@@ -49,13 +49,15 @@ generate_prompt() {
     local platform=$1
     local platform_upper=$(echo "$platform" | tr '[:lower:]' '[:upper:]')
     local output_file="platform/${platform}.md"
+    local sdk_version="6.4.0"
+    [ "$platform" = "android" ] && sdk_version="6.4.1"
 
     cat > "compile_${platform}_prompt.txt" << EOF
-Compile / RE-compile the comprehensive ${platform_upper} SDK documentation file, targeting SDK v6.4.0, following compilation/SDK_COMPILATION_PROCESS.md.
+Compile / RE-compile the comprehensive ${platform_upper} SDK documentation file, targeting SDK v${sdk_version}, following compilation/SDK_COMPILATION_PROCESS.md.
 
 TASK: (Over)write ${output_file}
 
-PLATFORM: ${platform_upper}   (target SDK version: 6.4.0)
+PLATFORM: ${platform_upper}   (target SDK version: ${sdk_version})
 
 PROCESS TO FOLLOW:
 1. Read compilation/SDK_COMPILATION_PROCESS.md for the complete process and the standard 15-section structure.
@@ -186,9 +188,9 @@ main() {
 
             # Create a master instruction file
             cat > "COMPILE_ALL_PLATFORMS.md" << 'EOF'
-# Compile All Platform SDKs (target SDK v6.4.0)
+# Compile All Platform SDKs (target SDK v6.4.1 on Android, v6.4.0 on the other platforms)
 
-Please (re)compile SDK documentation for all platforms following the process in `SDK_COMPILATION_PROCESS.md`. Target SDK version is **6.4.0** on every platform. If a `platform/<platform>.md` already exists, use it as the structural/quality template and overwrite it with refreshed v6 content.
+Please (re)compile SDK documentation for all platforms following the process in `SDK_COMPILATION_PROCESS.md`. Target SDK version is **6.4.1** on Android and **6.4.0** on the other platforms. If a `platform/<platform>.md` already exists, use it as the structural/quality template and overwrite it with refreshed v6 content.
 
 ## Sources of truth for v6 (verify against these — do not guess)
 
@@ -201,7 +203,7 @@ Please (re)compile SDK documentation for all platforms following the process in 
 ### 1. Android (android.md)
 - Language: **Kotlin only** (Java is no longer documented — do NOT include `java Java` blocks)
 - Code identifiers: `kotlin`, `Kotlin`
-- v6 specifics: default running mode is **Observer** (set `PLYRunningMode.Full` for purchase handling); `PLYPresentation { }.preload`, `interceptAction<…>`, `PLYPresentationOutcome`, presentation types in `io.purchasely.ext.presentation.*`; deps `io.purchasely:core/google-play/player:6.4.0`, Gradle 9.3.0+, Kotlin 2.2.x
+- v6 specifics: default running mode is **Observer** (set `PLYRunningMode.Full` for purchase handling); `PLYPresentation { }.preload`, `interceptAction<…>`, `PLYPresentationOutcome`, presentation types in `io.purchasely.ext.presentation.*`; deps `io.purchasely:core/google-play/player:6.4.1`, Gradle 9.3.0+, Kotlin 2.2.x
 
 ### 2. iOS (ios.md)
 - Language: **Swift only** (Objective-C is no longer documented — do NOT include `objectivec` blocks)

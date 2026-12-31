@@ -49,7 +49,7 @@ The Purchasely SDK follows the version naming convention `x.y.z`:
 * **Minor (y)**: Incremented for new features, compatible with the current major version.
 * **Patch (z)**: Incremented for backward-compatible bug fixes.
 
-The latest version is **6.4.0** on every platform. Pin the exact version, and do not use a floating range. Here is the pin for each platform:
+The latest version of the Android SDK is **6.4.1**. Pin the exact version, and do not use a floating range. Here is the pin for each platform:
 
 * **iOS (Swift Package Manager)**
   ```swift Package.swift
@@ -57,7 +57,7 @@ The latest version is **6.4.0** on every platform. Pin the exact version, and do
   ```
 * **Android (Kotlin, Gradle)**  
   ```groovy Gradle
-  implementation 'io.purchasely:core:6.4.0'
+  implementation 'io.purchasely:core:6.4.1'
   ```
 * **React Native**  
   ```json package.json
