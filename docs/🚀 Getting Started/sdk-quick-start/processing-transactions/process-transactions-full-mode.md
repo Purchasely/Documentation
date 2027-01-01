@@ -167,8 +167,8 @@ The app can close before the end of the purchase, or a parent must approve the p
 
 | Case | What the SDK does | What the user does |
 | :-- | :-- | :-- |
-| The app closes after the payment, before the SDK sends the purchase | On iOS, StoreKit gives the transaction again when the app starts, and the SDK sends it. On Android, the SDK asks Google Play for the purchases when the app starts and when it comes back to the foreground. Then it sends them. | Opens the app again |
-| The payment needs an approval (Ask to Buy, bank approval) | The SDK sends the event `IN_APP_DEFERRED` and shows a waiting screen. After the approval, it sends the purchase. If the app is closed at this time, it sends the purchase at the next start. | Waits for the approval |
+| The app closes after the payment, before the SDK sends the purchase | On iOS, [StoreKit gives the transaction again](https://developer.apple.com/documentation/storekit/transaction/updates) when the app starts, and the SDK sends it. On Android, the SDK asks Google Play for the purchases when the app starts and, from SDK 6.3.0, when it comes back to the foreground. Then it sends the purchases that are not complete. | Opens the app again |
+| The payment needs an approval (Ask to Buy, bank approval) | On iOS, the SDK sends the event `IN_APP_DEFERRED` and shows a waiting screen. On Android, the purchase stays pending in Google Play. After the approval, the SDK sends the purchase. If the app is closed at this time, it sends the purchase at the next start. | Waits for the approval |
 | The content is still locked after a payment | When the user taps **Restore**, the SDK reads the purchases of the store account and sends them. | Taps **Restore**, with the store account that paid |
 
 In these cases, the purchase can complete after the Screen closes. Do not use only the result of the Screen to unlock the content:

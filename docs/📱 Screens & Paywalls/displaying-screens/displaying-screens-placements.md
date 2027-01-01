@@ -80,7 +80,7 @@ If an [A/B test](ab-tests) runs on the row that applies, the user sees a variant
 
 ## Example: one Placement, four users
 
-The diagram below shows a Placement with the ID `onboarding`. Its first audience, Subscribers, is set to None. Its second audience, Hikers, has its own Screen. Select a user to see which row applies. In the next steps, change the order of the audiences, set a row to None, or change a Screen in the Console.
+The diagram below shows a Placement with the ID `onboarding`. Its first audience, Subscribers, is set to None. Its second audience, Hikers, has its own Screen. Select a user to see which row applies. In step 3, **Priority**, the user is in the two audiences: change their order to see the other result. In the next steps, set a row to None, or change a Screen in the Console.
 
 <HTMLBlock>{`
 <iframe
@@ -97,7 +97,7 @@ The diagram below shows a Placement with the ID `onboarding`. Its first audience
 | A hiker without a subscription | Hikers | The Screen of the hikers |
 | A subscriber | Subscribers, set to None | Nothing |
 | A new user | **Everyone else**, because no audience matches | The Screen of **Everyone else** |
-| A hiker with a subscription | Subscribers, because this row is above Hikers | Nothing. If you put Hikers first, this user sees the Screen of the hikers |
+| A hiker with a subscription (step 3) | Subscribers, because this row is above Hikers | Nothing. If you put Hikers first, this user sees the Screen of the hikers |
 
 <br />
 

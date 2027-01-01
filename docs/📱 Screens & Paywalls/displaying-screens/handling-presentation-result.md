@@ -32,7 +32,7 @@ next:
 
 When a Purchasely paywall (a **presentation**) closes, your app needs to know **what happened**: did the user purchase, restore, or simply dismiss the screen? That information is delivered as a single object — a **`PLYPresentationOutcome`** — that you can inspect to update your UI, unlock content, or fire your own analytics.
 
-In the diagram below, go to step 5, **Result**, and select what the user does. `purchaseResult` tells if the user purchased, restored or cancelled. Without a purchase, `closeReason` tells how the screen closed.
+In the diagram below, go to step 5, **Result**, and select what the user does. `purchaseResult` tells if the user purchased, restored or cancelled. It is also `cancelled` when the user closes the Screen without a purchase. In this case, `closeReason` tells how the Screen closed.
 
 <HTMLBlock>{`
 <iframe
