@@ -69,6 +69,8 @@ Natively.
 * A native **"Waiting for approval"** screen is shown, fully localizable through the `ply_modal_alert_in_app_deferred_*` strings — see [Localizing your app](localizing-your-app).
 * The entitlement is only opened when the purchase is actually approved.
 
+The event and the waiting screen are for iOS. On Android, the purchase [stays pending in Google Play](https://developer.android.com/google/play/billing/integrate#pending) until the approval.
+
 In the diagram below, go to step 5, **Approval**, then select **Approve the payment**. If the app is closed at the time of the approval, the SDK finds the purchase at the next start. The diagram shows [`full` mode](process-transactions-full-mode). In [`observer` mode](process-transactions-with-paywall-action-interceptor), your app processes the transactions.
 
 <HTMLBlock>{`
