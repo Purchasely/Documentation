@@ -73,6 +73,18 @@ The SDK does not keep its own copy of the last Screen to show when the network i
 
 Your app must handle the error branch. Show your own native paywall, or continue without a paywall.
 
+In the diagram below, go to step 4, **No network**, to compare these two choices.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#preload"
+  title="How to preload a Screen"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 ```swift Swift
 PLYPresentationBuilder
     .forPlacementId("onboarding")

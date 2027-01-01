@@ -39,6 +39,18 @@ Purchasely allows to segment your user base into different segments by creating 
 
 <AudiencePrioritizationRuleForAPlacement />
 
+The diagram below shows this rule. Select a user to see which row applies. In the next steps, change the order of the audiences or set a row to None.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#placements"
+  title="Which Screen each user sees"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 <br />
 
 [A/B tests](ab-tests) can also be configured specifically for a particular <Glossary>audience</Glossary>.

@@ -63,6 +63,21 @@ For this type of user:
 * An error occurred during the purchase (app closed during the purchase, network issue).
 * You are in [observer mode](observer-mode) and the transaction was completed **outside** the paywall action interceptor (for purchases handled inside the interceptor, the SDK now synchronizes automatically on a success result), without a manual [Purchasely.synchronize()](process-transactions-with-paywall-action-interceptor#processing-transactions-with-your-in-house-system) call to report it.
 
+The diagram below shows an interrupted purchase in `full` mode. In step 3, **App closes**, the store has the purchase but the app did not send it:
+
+* **From SDK 6.3.0**, the SDK registers the user when the purchase starts. Purchasely can then link a subscription to this user from the store notification.
+* **With an earlier SDK version**, the Console can show an unknown user until the app sends the purchase.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#interrupted-purchases"
+  title="What happens to an interrupted purchase"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 <br />
 
 ### Do they appear in the Purchasely Console?

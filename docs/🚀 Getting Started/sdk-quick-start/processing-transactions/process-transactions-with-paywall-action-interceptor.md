@@ -180,6 +180,18 @@ No `cancelled` or `pending` result exists: return `failed`.
 
 Always register a purchase interceptor and a restore interceptor. In observer mode, without an interceptor, the SDK stops the loading state and starts no store purchase.
 
+The diagram below shows a button with two actions: a purchase, then a welcome screen. Select each result to see if the welcome screen opens. In step 5, **Not handled**, select **Observer mode** to see why `notHandled` is not correct for a purchase: the SDK starts no purchase, but it runs the next action.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#interceptor"
+  title="How your app answers an action"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 # Implementing the Action Interceptor
 
 You register one interceptor per action with `Purchasely.interceptAction`. The samples below show the `purchase` and `restore` interceptors.

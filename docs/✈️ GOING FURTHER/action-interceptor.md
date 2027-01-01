@@ -64,7 +64,21 @@ In the Screen Composer, a single component (a button, for instance) can be confi
 2. if the purchase completes successfully, the SDK moves on and runs `open_screen` (e.g. a "thank you" or onboarding screen);
 3. if the purchase fails or is cancelled, `open_screen` is **not** executed.
 
-This is exactly why returning the right result matters: returning `SUCCESS` too early would open the follow-up screen even though nothing was purchased, while returning `FAILED` / `NOT_HANDLED` by mistake would break the chain.
+The diagram below shows this button. Select the result that your app returns to see if the next Screen opens. The last step compares `NOT_HANDLED` in `full` mode and in `observer` mode.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#interceptor"
+  title="How your app answers an action"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+This is exactly why returning the right result matters: returning `SUCCESS` too early would open the follow-up screen even though nothing was purchased, while returning `FAILED` by mistake would break the chain. With `NOT_HANDLED`, the SDK does the action itself: in `full` mode, it starts its own purchase, even if your app already made one.
+
+The SDK waits for your result, and the button shows its loading state during this time. Return one result for each call, also when your own code has an error.
 
 # Intercepting an action
 

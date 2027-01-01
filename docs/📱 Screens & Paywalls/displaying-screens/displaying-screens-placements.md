@@ -78,6 +78,27 @@ flowchart TD
 
 If an [A/B test](ab-tests) runs on the row that applies, the user sees a variant of the A/B test and not the Screen of the row.
 
+## Example: one Placement, four users
+
+The diagram below shows a Placement with the ID `onboarding`. Its first audience, Subscribers, is set to None. Its second audience, Hikers, has its own Screen. Select a user to see which row applies. In the next steps, change the order of the audiences, set a row to None, or change a Screen in the Console.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#placements"
+  title="Which Screen each user sees"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+| User | Row that applies | Result |
+| :-- | :-- | :-- |
+| A hiker without a subscription | Hikers | The Screen of the hikers |
+| A subscriber | Subscribers, set to None | Nothing |
+| A new user | **Everyone else**, because no audience matches | The Screen of **Everyone else** |
+| A hiker with a subscription | Subscribers, because this row is above Hikers | Nothing. If you put Hikers first, this user sees the Screen of the hikers |
+
 <br />
 
 # Show nothing: None

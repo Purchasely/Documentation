@@ -106,6 +106,28 @@ Randomization is crucial for the following reasons:
 
 In Purchasely, when an end user is exposed to an A/B test, the cohort is assigned to the user by leveraging the `user ID` (if the user is logged-in) or the `anonymous user ID` otherwise. The Purchasely Platform is in charge of this assignment.
 
+The assignment has three steps:
+
+1. Purchasely calculates a number between 0 and 99 from the campaign and the ID of the user. This number is the `user bucket value`.
+2. The weights of the variants divide the range from 0 to 99. With the weights 50/50, the numbers from 0 to 49 give variant A and the numbers from 50 to 99 give variant B.
+3. The user gets the variant of their number. The same ID always gives the same number, so the user sees the same variant each time.
+
+The diagram below shows these steps with example users. The numbers are the real results of the calculation. The next steps show what happens when a user signs in, and in a second A/B test.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#variants"
+  title="How a user gets a variant"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+> 📘 A small number of users does not give the exact weights
+>
+> Purchasely does not count the users to balance the variants. Go to step 3 of the diagram, **Split**: with the weights 50/50, 100 visitors give 54 users in variant A and 46 in variant B. This is normal. With more users, the result comes closer to the weights.
+
 The `user bucket value` is a number between 0 and 99, associated with the current `user ID` / `anonymous ID`, computed as follows. The example hashes the `user ID` alone to show the computation; the value actually hashed also contains an identifier of the campaign: see [How does randomization work with multiple A/B tests?](#how-does-randomization-work-with-multiple-ab-tests).
 
 ```php User bucket value computation
@@ -152,7 +174,9 @@ Case 2/
 
 Since the randomization process depends on different IDs based on whether the user is signed in (`user ID`) or not (`anonymous user ID`), an anonymous user who later signs in may be assigned a new `user bucket value`, potentially placing them in a different variant group.
 
-To prevent this and ensure that the user consistently remains in the same cohort, regardless of their login status, you can set a custom value using a [Custom User Attribute](custom-user-attributes) called `ply_ab_test_user_id` (no need to declare it in the Console):
+**With SDK 6.3.0 and later, the user keeps their variant at sign-in.** The SDK stores the variant and sends it with each request until the A/B test ends. The SDK erases it when the user logs out or when another user signs in. A reinstall of the app also erases it.
+
+**With an earlier SDK version, or to follow a third-party A/B testing platform**, set the [Custom User Attribute](custom-user-attributes) `ply_ab_test_user_id`. You do not need to declare it in the Console:
 
 * If you are using a third-party A/B testing platform, you can set the attribute `ply_ab_test_user_id` with the value of the `3rd-party user ID` or `3rd-party variant ID`.
 * If you wish to continue using the `anonymous user ID` even after the user signs in, you can assign the Purchasely `anonymous user ID` to it:

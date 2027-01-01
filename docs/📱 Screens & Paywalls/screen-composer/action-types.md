@@ -36,6 +36,25 @@ This Action can be defined in the **On tap** section of the component, in the fi
   *
 </Callout>
 
+## How several actions run
+
+The SDK runs the actions of a component in order. It starts the next action only when the previous one succeeds. For example, a button makes a purchase, then opens a welcome Screen:
+
+* If the purchase succeeds, the welcome Screen opens.
+* If the purchase fails, or if the user cancels it, the welcome Screen does not open. The user stays on the same Screen and can try again.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#interceptor"
+  title="How your app answers an action"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+Your app can also do an action itself, for example the purchase in `observer` mode. It then tells the SDK if the next action can start. See [Action Interceptor](action-interceptor).
+
 <br />
 
 # Types of Actions available

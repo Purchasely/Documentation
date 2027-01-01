@@ -81,6 +81,18 @@ The section **7 · Advanced parameters** sets how this A/B test interacts with t
 * **Independent** (default, and right for most tests): the test uses its own randomization key. Where a user lands in this test is unrelated to where they land in any other test.
 * **Synchronized with a group**: all the tests of the group share the same randomization key. With the same split, a user lands in the same variant across those tests. Use it when tests must be read together, like a price test and its paywall test.
 
+In the diagram below, go to step 5, **Next test**, to compare the two choices. With **Independent**, a user has one number for each test. With **Same group**, a user has one number for all the tests of the group.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#variants"
+  title="How a user gets a variant"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 **Exclusions**: the A/B tests whose users must not enter this one. Select all the tests that you consider not compatible with it, running or finished.
 
 * The exclusion is mutual: the users exposed to this campaign are also excluded from the selected campaigns.

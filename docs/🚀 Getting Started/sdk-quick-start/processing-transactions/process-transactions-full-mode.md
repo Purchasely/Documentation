@@ -148,3 +148,34 @@ Purchasely.presentPresentationForPlacement(
 <br />
 
 Once you get the information that the purchase has been processed, you can update the entitlements to unlock the access to the premium contents
+
+<br />
+
+# When a purchase does not complete immediately
+
+The app can close before the end of the purchase, or a parent must approve the payment. In `full` mode, the SDK continues these purchases. You write no code to send them to Purchasely.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#interrupted-purchases"
+  title="What happens to an interrupted purchase"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+| Case | What the SDK does | What the user does |
+| :-- | :-- | :-- |
+| The app closes after the payment, before the SDK sends the purchase | On iOS, StoreKit gives the transaction again when the app starts, and the SDK sends it. On Android, the SDK asks Google Play for the purchases when the app starts and when it comes back to the foreground. Then it sends them. | Opens the app again |
+| The payment needs an approval (Ask to Buy, bank approval) | The SDK sends the event `IN_APP_DEFERRED` and shows a waiting screen. After the approval, it sends the purchase. If the app is closed at this time, it sends the purchase at the next start. | Waits for the approval |
+| The content is still locked after a payment | When the user taps **Restore**, the SDK reads the purchases of the store account and sends them. | Taps **Restore**, with the store account that paid |
+
+In these cases, the purchase can complete after the Screen closes. Do not use only the result of the Screen to unlock the content:
+
+* In your app, use the [subscription status listener](subscription-status-listener) (SDK 6.3.0 and later). It tells your app when the user has an active subscription.
+* On your server, use the `ACTIVATE` event of the [webhook](backend-entitlements).
+
+> 🚧 Google Play: the user must open the app within three days
+>
+> Google Play refunds and revokes a purchase that is not acknowledged [within three days](https://developer.android.com/google/play/billing/lifecycle/subscriptions). In `full` mode, Purchasely acknowledges the purchase after the app sends it.

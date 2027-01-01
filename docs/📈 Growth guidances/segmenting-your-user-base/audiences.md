@@ -108,4 +108,21 @@ To delete an existing <Glossary>audience</Glossary>:
 
 # Leveraging Audiences
 
+An audience changes nothing for your users until you add it to a [Placement](displaying-screens-placements) or to a [campaign](campaign-configuration). Each row of a Placement associates an audience with a Screen, a Flow or None. When your app calls the Placement, Purchasely reads the rows from the top and uses the first one that matches the user.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#placements"
+  title="Which Screen each user sees"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+Check these two points before you publish:
+
+* **The order of the audiences.** A user can belong to several audiences, but only the first row that matches applies. Put a specific audience above a general one. If not, the users of the specific audience get the result of the general one.
+* **None or no row.** With None, Purchasely stops at this row and the user sees nothing. If you remove the audience from the Placement, Purchasely reads the next rows.
+
 [More details on how to leverage Audiences to display different Screens and how to find them in Purchasely Analytics](leveraging-audiences)

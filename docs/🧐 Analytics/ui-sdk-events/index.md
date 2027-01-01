@@ -42,6 +42,29 @@ They are sent to the Purchasely Platform to compute [Paywall Conversion Rates](s
 
 <br />
 
+# How do they reach the Purchasely Platform?
+
+1. **The SDK saves the event on the phone**, for example when a Screen opens or when the user taps a button. If the app closes, the event is still there at the next start.
+2. **The SDK sends the events** in small groups when the network is available.
+3. **The event leaves the phone when Purchasely answers.** Without an answer, the SDK keeps the event and tries again later.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#event-delivery"
+  title="How an event reaches Purchasely"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+Two things can make a number lower than you expect:
+
+* **An event is late**, for example because the phone was offline. A late event keeps its first date in [`event_created_at`](ui-sdk-events-attributes), so your dashboards show the action when it happened. Look at the same period again a few hours later before you compare two tools.
+* **An event does not exist.** If your app calls [`revokeDataProcessingConsent`](privacy-settings) for analytics, the SDK does not record the events of this user. Revenue does not change, because it comes from the [Server Events](server-events).
+
+<br />
+
 # How to leverage them by implementing an Event delegate inside the app?
 
 <UISDKEventsEventDelegatedEventListener />

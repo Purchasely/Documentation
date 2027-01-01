@@ -57,12 +57,25 @@ Our platform retries any event you do not acknowledge with an HTTP 200, so a tem
 Before assuming a bug, check these in order:
 
 1. **Which event family the metric is built on.** Paywall views, conversion rates and A/B test exposure come from UI / SDK events. If those events are not being collected — for example because [`revokeDataProcessingConsent([.analytics])`](privacy-settings) is set — the numbers are structurally incomplete while revenue stays correct.
-2. **Unknown users.** Purchases that arrive only through store notifications appear in subscription listings but not in paywall dashboards, and generate no webhook. See [Understanding user types](understanding-user-types).
-3. **Time zone and granularity.** Dashboards aggregate on their own period boundaries; a daily comparison against your own UTC-based query will drift at the edges.
-4. **Unique viewer counts.** Unique-user metrics are approximate by construction at scale, so they will not reconcile to the exact row count of a raw event export.
-5. **Filters still applied.** Exports respect the filters visible on screen, which is easy to miss when comparing two exports.
+2. **Events that arrive late.** The SDK saves each UI / SDK event on the phone and sends it when the network is available. A late event keeps its first date in `event_created_at`, so a past day can still get new events. Look at the same period again a few hours later.
+3. **Unknown users.** Purchases that arrive only through store notifications appear in subscription listings but not in paywall dashboards, and generate no webhook. See [Understanding user types](understanding-user-types).
+4. **Time zone and granularity.** Dashboards aggregate on their own period boundaries; a daily comparison against your own UTC-based query will drift at the edges.
+5. **Unique viewer counts.** Unique-user metrics are approximate by construction at scale, so they will not reconcile to the exact row count of a raw event export.
+6. **Filters still applied.** Exports respect the filters visible on screen, which is easy to miss when comparing two exports.
 
-If the gap survives all five, open a support request with the dashboard, the date range, the filters and your own figure — a screenshot of the dashboard plus the query you compared it against is what makes it reproducible.
+The diagram below shows the path of an event, from the app to your dashboard. Go to step 5, **Check**, to see why an event is late or missing.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#event-delivery"
+  title="How an event reaches Purchasely"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+If the gap survives all six, open a support request with the dashboard, the date range, the filters and your own figure — a screenshot of the dashboard plus the query you compared it against is what makes it reproducible.
 
 <br />
 
@@ -91,6 +104,18 @@ Several reasons, and most of them are by design:
 - **Assignment is deterministic, not balanced in real time.** A user is bucketed by a hash of their identifier (0–99), so a given user always sees the same variant. Over a small sample that hash does not produce an exactly even split.
 - **Unique Viewers counts&#x20;**`PRESENTATION_VIEWED`**&#x20;events**, not assignments. If one variant is a Flow and the other a single Screen, or if one variant is slower to render, exposure counts can diverge even with identical weights.
 - **Anonymous users reinstalling** get a new identifier, and therefore a new bucket.
+
+In the diagram below, go to step 3, **Split**: 100 visitors with the weights 50/50 give 54 and 46. Step 4, **Sign-in**, shows when a user changes variant.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#variants"
+  title="How a user gets a variant"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
 
 A large, persistent imbalance that none of the above explains is worth reporting with the test ID, the weights configured and the observed counts.
 

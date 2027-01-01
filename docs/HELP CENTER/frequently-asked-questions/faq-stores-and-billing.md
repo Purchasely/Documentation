@@ -69,6 +69,18 @@ Natively.
 * A native **"Waiting for approval"** screen is shown, fully localizable through the `ply_modal_alert_in_app_deferred_*` strings — see [Localizing your app](localizing-your-app).
 * The entitlement is only opened when the purchase is actually approved.
 
+In the diagram below, go to step 5, **Approval**, then select **Approve the payment**. If the app is closed at the time of the approval, the SDK finds the purchase at the next start. The diagram shows [`full` mode](process-transactions-full-mode). In [`observer` mode](process-transactions-with-paywall-action-interceptor), your app processes the transactions.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#interrupted-purchases"
+  title="What happens to an interrupted purchase"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
 <br />
 
 # How does family sharing work?

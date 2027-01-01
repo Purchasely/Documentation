@@ -23,6 +23,29 @@ Using the `PLYPresentation` builder with its `preload` method (iOS: `PLYPresenta
 * Choose [not to display a Screen](displaying-screens-placements) for a specific placement
 * Display [your own Screen](byos)
 
+## When to preload a Screen
+
+* **A direct display** is the default. Your app makes one call, and the SDK shows the loading indicator until the Screen is ready.
+* **A preload** is better when the user will reach the Placement soon. It is also better when your app must know the type of the presentation first.
+
+The diagram below compares the two methods. The next steps show when to call `preload`, the four types of presentation, what happens without a network, and the result when the Screen closes.
+
+<HTMLBlock>{`
+<iframe
+  src="https://www.purchasely.com/technical-architecture?embed=1#preload"
+  title="How to preload a Screen"
+  loading="lazy"
+  allowfullscreen
+  style="display:block;width:100%;height:510px;border:0;border-radius:16px;margin:0 0 24px;">
+</iframe>
+`}</HTMLBlock>
+
+To preload a Screen:
+
+1. Call `preload` during the step before the Placement, for example while the user is in your onboarding. The user stays in your app while the SDK loads the Screen.
+2. Keep the presentation that `preload` returns.
+3. When the user reaches the Placement, read the type of the presentation and follow the table below. To show a Purchasely Screen, call `display()` on this presentation.
+
 ## Implementation
 
 Build a `PLYPresentation` (Android) / `PLYPresentationBuilder` (iOS) **for** a placement or **with** a presentation id, then call `preload`
